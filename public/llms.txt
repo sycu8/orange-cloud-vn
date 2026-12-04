@@ -2,6 +2,14 @@
 
 > Personal project by Cường Lê Sỹ (GitHub @sycu8): demos and Vietnamese learning resources built on the Cloudflare Developer Platform. Not a publication of Cloudflare, Inc.; not endorsed or reviewed by Cloudflare.
 
+## Community initiative
+- [Impact](https://orangecloud.vn/impact/)
+- [Support](https://orangecloud.vn/support/)
+- [Transparency](https://orangecloud.vn/transparency/)
+- [Submit an Idea](https://orangecloud.vn/submit-idea/)
+- [VNciv](https://orangecloud.vn/projects/vnciv/)
+- [Contribute on GitHub](https://github.com/sycu8/orange-cloud-vn/blob/main/CONTRIBUTING.md)
+
 ## About
 - [Giới thiệu / About](https://orangecloud.vn/about/): who maintains the site, professional-context disclosure, contact
 - [Status](https://orangecloud.vn/status/): live domain status and rolling uptime

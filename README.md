@@ -49,3 +49,16 @@ npm run deploy
 ## Tài trợ
 
 [Buy Me a Coffee](https://buymeacoffee.com/sycule) — lời mời ủng hộ cá nhân, tự nguyện.
+
+## Community initiative
+
+Orange Cloud is an independent nonprofit-oriented personal initiative building AI/ML tools and educational, social and humanitarian technology projects. Development uses AI-assisted vibe coding with human review and deployment on Cloudflare; there is no official Cloudflare affiliation.
+
+- [VNciv](https://vnciv.orangecloud.vn/)
+- [Impact](https://orangecloud.vn/impact/)
+- [Support & Partners](https://orangecloud.vn/support/)
+- [Transparency](https://orangecloud.vn/transparency/)
+- [Submit an Idea](https://orangecloud.vn/submit-idea/) through public GitHub Issues
+- [Contributing](CONTRIBUTING.md) through GitHub
+
+Public roadmap deferred. No D1/Turnstile submission backend claimed or enabled.

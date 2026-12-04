@@ -192,7 +192,7 @@
           <span>Orange Cloud</span>
         </a>
         <nav id="site-nav" class="nav-links">
-          <a href="#projects" data-en="Projects">Dự án</a>
+          <a href="#projects" data-en="Projects">Dự án</a><a href="/impact/" data-en="Impact">Tác động</a><a href="/support/" data-en="Support">Đồng hành</a><a href="/transparency/" data-en="Transparency">Minh bạch</a><a href="/submit-idea/" data-en="Submit idea">Gửi ý tưởng</a><a class="ext" href="https://github.com/sycu8/orange-cloud-vn/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-en="Join on GitHub">Tham gia</a><a class="ext" href="https://buymeacoffee.com/sycule" target="_blank" rel="noopener noreferrer" data-en="Donate">Ủng hộ</a>
           <a href="#faq" data-en="FAQ">Hỏi đáp</a>
           <a href="/about/" data-en="About">Giới thiệu</a>
           <a href="/status/" data-en="Status">Trạng thái</a>
@@ -234,9 +234,9 @@
     <main id="content">
       <section class="hero" id="top">
         <div class="wrap-wide">
-          <p class="eyebrow">Personal project · Cloudflare · 2026</p>
+          <p class="eyebrow" data-en="Independent nonprofit-oriented initiative · 2026">Sáng kiến độc lập định hướng phi lợi nhuận · 2026</p>
           <h1 class="wordmark"><span>Orange</span><span>Cloud</span></h1>
-          <div class="hero-copy">
+          <div class="hero-copy"><p class="community-tagline" data-en="Technology for Community · Build with AI · Create positive impact">Công nghệ vì cộng đồng · Xây dựng với AI · Lan tỏa giá trị</p>
             <p class="manifesto" data-en="A personal showcase on the Cloudflare Developer Platform.">
               Showcase cá nhân trên Cloudflare Developer Platform.
             </p>
@@ -248,7 +248,7 @@
               <a class="btn" href="#projects" data-en="View projects">Xem dự án</a>
               <a class="btn" href="/about/" data-en="About">Giới thiệu</a>
             </div>
-            <p class="notice" data-en="A personal project. This is not a publication of Cloudflare, Inc. Not affiliated with Cloudflare, Inc.">
+            <p data-en="Orange Cloud develops AI/ML tools and community projects serving education, society and humanitarian needs. Built with AI-assisted vibe coding and deployed on Cloudflare. We welcome additional resources to build more and support communities.">Orange Cloud phát triển công cụ AI/ML và các dự án cộng đồng phục vụ giáo dục, xã hội và nhân văn. Dự án sử dụng vibe coding có hỗ trợ AI, triển khai trên Cloudflare. Chúng tôi mong nhận thêm nguồn lực để xây dựng nhiều hơn và hỗ trợ cộng đồng tốt hơn.</p><p class="notice" data-en="A personal project. This is not a publication of Cloudflare, Inc. Not affiliated with Cloudflare, Inc.">
               Dự án cá nhân. Đây không phải ấn phẩm của Cloudflare, Inc. Không liên kết với Cloudflare, Inc.
             </p>
           </div>
@@ -381,7 +381,12 @@
         </dl>
       </section>
 
-      <section id="projects">
+      <section class="community-section" id="mission"><div class="wrap"><div class="section-head"><div><p class="kicker">Community first</p><h2 data-en="Technology for Community">Công nghệ vì cộng đồng</h2></div></div><p class="lede" data-en="An independent nonprofit-oriented personal initiative: AI/ML, education, civic technology and humanitarian projects. Built using AI-assisted vibe coding and deployed on Cloudflare.">Sáng kiến cá nhân độc lập định hướng phi lợi nhuận: AI/ML, giáo dục, công nghệ cộng đồng và dự án nhân văn. Vibe coding có hỗ trợ AI, triển khai trên Cloudflare.</p><div class="community-links">
+<a class="community-link" href="/impact/"><strong data-en="Community impact">Tác động cộng đồng</strong><span data-en="Explore project value and verified outcomes.">Giá trị dự án và kết quả có kiểm chứng.</span></a>
+<a class="community-link" href="/support/"><strong data-en="Support & partners">Hỗ trợ &amp; đồng hành</strong><span data-en="AI credits, cloud resources and volunteer expertise.">AI credits, hạ tầng và đóng góp chuyên môn.</span></a>
+<a class="community-link" href="/transparency/"><strong data-en="Open transparency">Minh bạch nguồn lực</strong><span data-en="Evidence-based resource disclosures.">Công khai nguồn lực dựa trên chứng từ.</span></a>
+<a class="community-link" href="/submit-idea/"><strong data-en="Submit an idea">Gửi ý tưởng</strong><span data-en="Propose projects through GitHub Issues.">Đề xuất dự án thông qua GitHub Issues.</span></a></div><div class="actions"><a class="btn btn-solid ext" target="_blank" rel="noopener noreferrer" href="https://github.com/sycu8/orange-cloud-vn/blob/main/CONTRIBUTING.md" data-en="Join on GitHub">Tham gia trên GitHub</a><a class="btn ext" target="_blank" rel="noopener noreferrer" href="https://buymeacoffee.com/sycule" data-en="Support Orange Cloud">Ủng hộ Orange Cloud</a></div></div></section>
+<section id="projects">
         <div class="wrap">
           <div class="section-head">
             <div>
@@ -402,9 +407,10 @@
             </div>
             <input id="search" class="search" type="search" placeholder="Tìm tên, stack, miền" data-en-placeholder="Search name, stack, domain" aria-label="Tìm dự án" data-en-aria="Search projects" />
           </div>
-          <p class="count"><span id="project-count">17</span> <span data-en="projects">dự án</span></p>
+          <p class="count"><span id="project-count">18</span> <span data-en="projects">dự án</span></p>
           <p class="empty" id="empty" data-en="No matching projects.">Không có dự án khớp.</p>
-          <div class="projects">
+          <div class="projects"><details class="project" id="vnciv" data-tags="live product"><summary><span class="idx">18</span><span class="id"><span class="name">VNciv</span><span class="lede" data-en="Explore Vietnam's 34 provinces and municipalities on an interactive hexagonal map.">Khám phá 34 tỉnh, thành phố Việt Nam trên bản đồ lục giác tương tác.</span></span><span class="pill pill-live" data-en="Live">Đang chạy</span></summary><div class="dossier"><div class="dossier-inner"><div class="dossier-grid"><div class="dossier-copy"><p data-en="A civic education project visualizing Vietnam's administrative geography with a tactical-style interactive map.">Dự án giáo dục cộng đồng trực quan hóa địa lý hành chính Việt Nam bằng bản đồ tương tác phong cách chiến thuật.</p><p class="note" data-en="An independent educational tool, not an official government map.">Dự án giáo dục độc lập, không phải bản đồ chính thức của cơ quan nhà nước.</p><div class="actions"><a class="btn" href="/projects/vnciv/" data-en="Project page">Trang dự án</a><a class="btn btn-solid ext" href="https://vnciv.orangecloud.vn/" target="_blank" rel="noopener noreferrer" data-en="Explore VNciv">Khám phá VNciv</a></div></div><div><h3>Stack</h3><ul class="stack"><li>Vibe Coding</li><li>Cloudflare</li><li>Geospatial</li><li>Education</li></ul></div></div></div></div></details>
+
 
             <details class="project" id="edge" data-tags="live platform">
               <summary>
@@ -1270,7 +1276,7 @@
             Nếu các bản demo hữu ích, có thể ủng hộ bằng một ly cà phê. Việc này là tự nguyện.
           </p>
           <nav class="legal-links" aria-label="Chân trang" data-en-aria="Footer">
-            <a href="#projects" data-en="Projects">Dự án</a>
+            <a href="#projects" data-en="Projects">Dự án</a><a href="/impact/" data-en="Impact">Tác động</a><a href="/support/" data-en="Support">Đồng hành</a><a href="/transparency/" data-en="Transparency">Minh bạch</a><a href="/submit-idea/" data-en="Submit idea">Gửi ý tưởng</a>
             <a href="/about/" data-en="About">Giới thiệu</a>
             <a href="#legal" data-en="Legal notice">Tuyên bố pháp lý</a>
             <a class="ext" href="https://blog.orangecloud.vn/" target="_blank" rel="noopener noreferrer">Blog</a>
