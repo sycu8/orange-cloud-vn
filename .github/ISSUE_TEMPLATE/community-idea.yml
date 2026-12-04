@@ -1,0 +1,49 @@
+name: Community project idea
+description: Suggest a social or educational technology project (public GitHub issue)
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: "This issue will be PUBLIC. Never include sensitive personal, medical or financial information."
+  - type: input
+    id: title
+    attributes:
+      label: Idea title / Tên ý tưởng
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Area / Lĩnh vực
+      options:
+        - Education / Giáo dục
+        - AI / ML
+        - Civic technology / Cộng đồng
+        - Social and humanitarian / Nhân văn
+        - Environment / Môi trường
+        - Other / Khác
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Vấn đề
+    validations:
+      required: true
+  - type: textarea
+    id: beneficiaries
+    attributes:
+      label: Beneficiaries / Đối tượng hưởng lợi
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution / Giải pháp đề xuất
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public issue acknowledgement
+      options:
+        - label: I understand this issue is public and contains no sensitive private data.
+          required: true
