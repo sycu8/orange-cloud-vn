@@ -342,7 +342,7 @@ test("legacy and canonical redirects match the apex map", () => {
 
 function assetEnv(softHtml) {
   const files = new Map([
-    ["/", "<!doctype html><title>home</title>"],
+    ["/", '<!doctype html><head><title>home</title><script src="/theme.js"></script></head>'],
     ["/index.html", "<!doctype html><title>home</title>"],
     ["/about/index.html", "<!doctype html><title>about</title>"],
     ["/tools/edge-coverage/index.html", "<!doctype html><title>edge</title>"],
@@ -397,6 +397,15 @@ test("unknown paths return a real 404 and canonical aliases redirect", async () 
   const homeRes = await worker.fetch(new Request("https://orangecloud.vn/"), env);
   assert.equal(homeRes.status, 200);
   assert.match(homeRes.headers.get("content-type"), /text\/html;\s*charset=utf-8/i);
+
+  const html = await homeRes.text();
+  assert.equal(html.match(/adsbygoogle\.js\?client=ca-pub-6538893349343636/g)?.length, 1);
+  const policy = homeRes.headers.get("content-security-policy");
+  const nonce = policy.match(/'nonce-([a-f0-9]+)'/)?.[1];
+  assert.ok(nonce);
+  assert.equal(html.split(`nonce="${nonce}"`).length, 3);
+  const repeat = await worker.fetch(new Request("https://orangecloud.vn/"), env);
+  assert.ok(!repeat.headers.get("content-security-policy").includes(nonce));
 
   const aboutRes = await worker.fetch(new Request("https://orangecloud.vn/about/"), env);
   assert.equal(aboutRes.status, 200);

@@ -34,6 +34,26 @@ const BASE_CSP = [
   "connect-src 'self'",
 ].join("; ");
 
+async function publicPage(response: Response): Promise<Response> {
+  const nonce = crypto.randomUUID().replaceAll("-", "");
+  const ad = `<script nonce="${nonce}" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6538893349343636" crossorigin="anonymous"></script>`;
+  const headers = new Headers(response.headers);
+  // Validators from the immutable source must not outlive this response's nonce.
+  for (const key of ["etag", "last-modified", "content-length"]) headers.delete(key);
+  headers.set("cache-control", "private, no-store");
+  const adOrigins = "https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://www.google.com https://*.googleusercontent.com https://*.googleapis.com";
+  const policy = headers.get("content-security-policy") ?? BASE_CSP;
+  headers.set("content-security-policy", policy
+    .replace("script-src 'self'", `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://pagead2.googlesyndication.com`)
+    .replace("connect-src 'self'", `connect-src 'self' ${adOrigins}; frame-src 'self' ${adOrigins}`)
+    .replace("img-src 'self'", `img-src 'self' ${adOrigins}`));
+  // Only trusted, packaged HTML assets pass through this transform.
+  const html = (await response.text())
+    .replace(/<script\b/g, `<script nonce="${nonce}"`)
+    .replace("</head>", ad + "</head>");
+  return new Response(html, { headers });
+}
+
 /** Refresh on demand when the snapshot is older than this. */
 const STALE_MS = 10 * 60 * 1000;
 
@@ -288,7 +308,13 @@ export default {
 
       const secured = withSecurity(response, secure);
       // Apex is the only indexable host. lookup, workers.dev, and preview hosts stay noindex.
-      if (url.hostname.toLowerCase() === "orangecloud.vn") return secured;
+      if (url.hostname.toLowerCase() === "orangecloud.vn") {
+        if (method === "GET" && secured.status === 200 && url.pathname !== "/404.html" &&
+            secured.headers.get("content-type")?.toLowerCase().startsWith("text/html")) {
+          return await publicPage(secured);
+        }
+        return secured;
+      }
       const type = secured.headers.get("content-type") ?? "";
       if (!type.toLowerCase().includes("text/html")) return secured;
       const headers = new Headers(secured.headers);
