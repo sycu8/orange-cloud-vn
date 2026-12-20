@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Doanh thu AdSense · Orange Cloud</title>
+<link rel="stylesheet" href="/adsense/report.css">
+<script defer src="/adsense/report.js"></script>
+</head>
+<body>
+<header><div><a href="/">Orange Cloud</a><span>Quản trị</span><a href="/cdn-cgi/access/logout">Đăng xuất</a></div></header>
+<main>
+<p class="label">GOOGLE ADSENSE &nbsp; / &nbsp; pub-6538893349343636</p>
+<h1>Doanh thu quảng cáo</h1>
+<div class="controls">
+<select id="range" aria-label="Kỳ báo cáo"><option value="LAST_7_DAYS">7 ngày qua</option><option value="LAST_30_DAYS">30 ngày qua</option><option value="MONTH_TO_DATE">Tháng này</option><option value="YESTERDAY">Hôm qua</option><option value="TODAY">Hôm nay</option></select>
+<button id="connect" disabled>Kết nối Google</button><button id="refresh" disabled>Làm mới</button>
+<label class="file">Nhập CSV<input id="csv" type="file" accept=".csv,text/csv"></label>
+<button id="clear" hidden>Xóa dữ liệu trên màn hình</button>
+</div>
+<p id="notice" role="status">Đang đọc cấu hình…</p>
+<section class="cards" id="cards" aria-label="Tổng quan"></section>
+<section class="panel"><h2>Hiệu quả từng website</h2>
+<div class="scroll"><table><thead><tr><th>Website</th><th>Thu nhập ước tính</th><th>Lượt xem trang</th><th>Hiển thị</th><th>Nhấp</th><th>CTR quảng cáo</th><th>RPM trang</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="source">Dấu — nghĩa là chưa có dữ liệu. Google có thể điều chỉnh thu nhập ước tính.</p>
+</section>
+<section class="panel" id="trend" hidden><h2>Thu nhập theo ngày</h2><div id="chart"></div></section>
+<details class="panel" id="settings"><summary>Kết nối và vị trí quảng cáo</summary>
+<p>Nhập OAuth Client ID loại Web đã bật AdSense Management API với nguồn JavaScript <strong>https://orangecloud.vn</strong>. Chỉ yêu cầu quyền đọc. Token và báo cáo chỉ ở trong bộ nhớ của thẻ trình duyệt.</p>
+<label>OAuth Client ID<input id="client" autocomplete="off" placeholder="…apps.googleusercontent.com" maxlength="140"></label>
+<h3>Quảng cáo Display responsive</h3>
+<p>Nhập 10 chữ số trong data-ad-slot. Để trống để tắt vị trí thủ công. Thay đổi có thể mất vài phút để áp dụng. Auto ads được quản lý riêng trong Google AdSense.</p>
+<div id="sites"></div><button id="save" disabled>Lưu cấu hình</button> <span id="saved" role="status"></span>
+</details>
+<details class="panel"><summary>Nhập báo cáo CSV</summary><p>Dùng tệp UTF-8 với tên cột tiếng Anh, dấu phẩy phân cách và dấu chấm thập phân. Tiêu đề mẫu</p>
+<code>Date,Domain,Estimated earnings (USD),Page views,Impressions,Clicks</code>
+<p>Mỗi ngày và tên miền chỉ có một dòng. Dùng ngày YYYY-MM-DD. Tệp được đọc ngay trên máy. Chỉ dữ liệu trùng khớp 5 tên miền được tính.</p></details>
+</main></body></html>
