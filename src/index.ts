@@ -1,3 +1,4 @@
+import { revenue } from "./revenue.ts";
 import { handleEdgeCheck, handleEdgeContact } from "./edge-check.ts";
 import {
   apexHostRedirect,
@@ -34,9 +35,9 @@ const BASE_CSP = [
   "connect-src 'self'",
 ].join("; ");
 
-async function publicPage(response: Response): Promise<Response> {
+async function publicPage(response: Response, project: boolean): Promise<Response> {
   const nonce = crypto.randomUUID().replaceAll("-", "");
-  const ad = `<script nonce="${nonce}" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6538893349343636" crossorigin="anonymous"></script>`;
+  const ad = `<script nonce="${nonce}" async fetchpriority="low" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6538893349343636" crossorigin="anonymous"></script>`;
   const headers = new Headers(response.headers);
   // Validators from the immutable source must not outlive this response's nonce.
   for (const key of ["etag", "last-modified", "content-length"]) headers.delete(key);
@@ -50,7 +51,8 @@ async function publicPage(response: Response): Promise<Response> {
   // Only trusted, packaged HTML assets pass through this transform.
   const html = (await response.text())
     .replace(/<script\b/g, `<script nonce="${nonce}"`)
-    .replace("</head>", ad + "</head>");
+    .replace("</head>", ad + "</head>")
+    .replace("</main>", project ? `<div data-oc-display></div><script nonce="${nonce}" src="/article-ad.js" defer></script></main>` : "</main>");
   return new Response(html, { headers });
 }
 
@@ -184,6 +186,8 @@ export default {
     const method = request.method.toUpperCase();
 
     try {
+      if (url.pathname === "/adsense" || url.pathname.startsWith("/adsense/") ||
+          url.pathname === "/api/ads/config") return await revenue(request, env);
       if (method === "TRACE" || method === "TRACK") {
         return methodNotAllowed("GET, HEAD", secure);
       }
@@ -311,7 +315,7 @@ export default {
       if (url.hostname.toLowerCase() === "orangecloud.vn") {
         if (method === "GET" && secured.status === 200 && url.pathname !== "/404.html" &&
             secured.headers.get("content-type")?.toLowerCase().startsWith("text/html")) {
-          return await publicPage(secured);
+          return await publicPage(secured, url.pathname.startsWith("/projects/"));
         }
         return secured;
       }
