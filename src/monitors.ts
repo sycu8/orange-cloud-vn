@@ -67,7 +67,7 @@ export const MONITORS: readonly Monitor[] = [
     id: "wcstat",
     name: "PitchIntel",
     nameEn: "PitchIntel",
-    url: "https://wcstat.orangecloud.vn/",
+    url: "https://pitchintel.orangecloud.vn/",
     projectId: "pitch",
   },
   {
@@ -81,7 +81,7 @@ export const MONITORS: readonly Monitor[] = [
     id: "firetrace",
     name: "FireTrace",
     nameEn: "FireTrace",
-    url: "https://firetrace.orangecloud.vn/",
+    url: "https://chayrung.vn/",
     projectId: "firetrace",
   },
   {

@@ -86,7 +86,7 @@ test("homepage declares vi and en hreflang and a bilingual FAQ", () => {
   assert.ok(questions.includes("What is Orange Cloud?"));
   assert.match(home, /id="faq"/);
   assert.match(home, /https:\/\/orangecloud\.vn\//);
-  assert.match(home, /https:\/\/firetrace\.orangecloud\.vn\//);
+  assert.match(home, /https:\/\/chayrung\.vn\//);
   assert.match(home, /https:\/\/home\.orangecloud\.vn\//);
   assert.match(home, /https:\/\/pregnancymeal\.tips\//);
   assert.match(home, /https:\/\/onboarding\.orangecloud\.vn/);
@@ -219,14 +219,14 @@ test("llms.txt, robots.txt, and favicon follow the apex audit", () => {
   const onboardingOrigin = new URL(onboarding.links[0].href).origin;
   assert.match(robots, new RegExp(`Sitemap: ${onboardingOrigin}/sitemap\\.xml`));
   assert.doesNotMatch(robots, new RegExp(`Sitemap: ${onboardingOrigin}/sitemap-index\\.xml`));
-  assert.match(robots, /Sitemap: https:\/\/firetrace\.orangecloud\.vn\/sitemap\.xml/);
+  assert.match(robots, /Sitemap: https:\/\/chayrung\.vn\/sitemap\.xml/);
   assert.match(robots, /Sitemap: https:\/\/home\.orangecloud\.vn\/sitemap\.xml/);
   assert.match(robots, /Sitemap: https:\/\/reputation\.orangecloud\.vn\/sitemap\.xml/);
   assert.match(robots, /Sitemap: https:\/\/stocknews\.orangecloud\.vn\/sitemap\.xml/);
   assert.match(robots, /Sitemap: https:\/\/ready\.orangecloud\.vn\/sitemap\.xml/);
   assert.match(robots, /Sitemap: https:\/\/launch\.orangecloud\.vn\/sitemap\.xml/);
   assert.match(robots, /Sitemap: https:\/\/bhxh\.orangecloud\.vn\/sitemap\.xml/);
-  assert.match(robots, /Sitemap: https:\/\/wcstat\.orangecloud\.vn\/sitemap\.xml/);
+  assert.match(robots, /Sitemap: https:\/\/pitchintel\.orangecloud\.vn\/sitemap\.xml/);
   assert.match(robots, /Sitemap: https:\/\/poker\.orangecloud\.vn\/sitemap\.xml/);
   assert.match(robots, /Sitemap: https:\/\/sycule\.orangecloud\.vn\/sitemap\.xml/);
   assert.doesNotMatch(robots, /Sitemap: https:\/\/pregnancymeal\.tips\/sitemap\.xml/);

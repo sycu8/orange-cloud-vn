@@ -49,10 +49,21 @@ async function publicPage(response: Response, project: boolean): Promise<Respons
     .replace("connect-src 'self'", `connect-src 'self' ${adOrigins}; frame-src 'self' ${adOrigins}`)
     .replace("img-src 'self'", `img-src 'self' ${adOrigins}`));
   // Only trusted, packaged HTML assets pass through this transform.
+  const footer = `<div data-oc-display></div><script nonce="${nonce}" src="/article-ad.js" defer></script>`;
+  // Stream the document on Workers so the browser can start parsing the head
+  // while the rest of the asset is still arriving. Never cache nonce-bearing HTML.
+  if (typeof HTMLRewriter !== "undefined") {
+    const rewriter = new HTMLRewriter()
+      .on("script", { element(script) { script.setAttribute("nonce", nonce); } })
+      .on("head", { element(head) { head.append(ad, { html: true }); } });
+    if (project) rewriter.on("main", { element(main) { main.append(footer, { html: true }); } });
+    return rewriter.transform(new Response(response.body, { headers }));
+  }
+  // The Node test harness does not implement Workers HTMLRewriter.
   const html = (await response.text())
     .replace(/<script\b/g, `<script nonce="${nonce}"`)
     .replace("</head>", ad + "</head>")
-    .replace("</main>", project ? `<div data-oc-display></div><script nonce="${nonce}" src="/article-ad.js" defer></script></main>` : "</main>");
+    .replace("</main>", project ? `${footer}</main>` : "</main>");
   return new Response(html, { headers });
 }
 
