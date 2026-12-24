@@ -220,7 +220,7 @@ ${actionLinks}
           <a href="https://orangecloud.vn/">Orange Cloud</a>
           <a class="ext" href="https://blog.orangecloud.vn/" target="_blank" rel="noopener noreferrer">Blog</a>
           <a class="ext" href="https://onboarding.orangecloud.vn/" target="_blank" rel="noopener noreferrer">Onboarding</a>
-          <a class="ext" href="https://firetrace.orangecloud.vn/" target="_blank" rel="noopener noreferrer">FireTrace</a>
+          <a class="ext" href="https://chayrung.vn/" target="_blank" rel="noopener noreferrer">FireTrace</a>
         </nav>
       </div>
     </footer>

@@ -1,0 +1,11 @@
+(http.request.method in {"GET" "HEAD"} and (
+  (http.host in {"docops.orangecloud.vn" "workspace.orangecloud.vn" "roadster.orangecloud.vn" "thanbai.orangecloud.vn"} and http.request.uri.path in {"/" "/robots.txt" "/sitemap.xml"}) or
+  (http.host eq "docops.orangecloud.vn" and http.request.uri.path eq "/privacy") or
+  (http.host in {"bhxh.orangecloud.vn" "stocknews.orangecloud.vn" "vivaage.orangecloud.vn" "poker.orangecloud.vn"} and http.request.uri.path eq "/sitemap.xml") or
+  (http.host in {"poker.orangecloud.vn" "thtcsec.orangecloud.vn"} and http.request.uri.path eq "/") or
+  (http.host eq "launch.orangecloud.vn" and http.request.uri.path in {"/discover" "/docs/api"}) or
+  (http.host eq "stocknews.orangecloud.vn" and http.request.uri.path in {"/calendar" "/docs/api"}) or
+  (http.host eq "home.orangecloud.vn" and (http.request.uri.path in {"/projects" "/map" "/compare" "/tools" "/tools/loan" "/tools/investment" "/blog"} or starts_with(http.request.uri.path, "/blog/"))) or
+  (http.host eq "vivaage.orangecloud.vn" and (http.request.uri.path in {"/blog" "/thu-vien"} or starts_with(http.request.uri.path, "/blog/") or starts_with(http.request.uri.path, "/thu-vien/"))) or
+  (http.host eq "bhxh.orangecloud.vn" and (http.request.uri.path in {"/" "/faq" "/bao-hiem" "/developers" "/nguon-phap-luat" "/cong-cu-luong-thue" "/hoi-dap" "/topics" "/legal-updates" "/calculators"} or starts_with(http.request.uri.path, "/hoi-dap/") or starts_with(http.request.uri.path, "/topics/") or starts_with(http.request.uri.path, "/legal-updates/") or starts_with(http.request.uri.path, "/calculators/")))
+))

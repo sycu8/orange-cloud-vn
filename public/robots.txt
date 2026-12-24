@@ -2,7 +2,7 @@ User-agent: *
 Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
 
-# Hub sitemap, then each orangecloud.vn host that publishes its own XML.
+# Hub sitemap, then preferred project sitemap URLs.
 # lookup.orangecloud.vn serves this same hub, so its sitemap is not listed again.
 # hrm.orangecloud.vn currently returns the app shell for /sitemap.xml, so it is omitted.
 Sitemap: https://orangecloud.vn/sitemap.xml
@@ -12,9 +12,11 @@ Sitemap: https://ready.orangecloud.vn/sitemap.xml
 Sitemap: https://launch.orangecloud.vn/sitemap.xml
 Sitemap: https://bhxh.orangecloud.vn/sitemap.xml
 Sitemap: https://reputation.orangecloud.vn/sitemap.xml
-Sitemap: https://wcstat.orangecloud.vn/sitemap.xml
+Sitemap: https://pitchintel.orangecloud.vn/sitemap.xml
 Sitemap: https://poker.orangecloud.vn/sitemap.xml
-Sitemap: https://firetrace.orangecloud.vn/sitemap.xml
+Sitemap: https://chayrung.vn/sitemap.xml
 Sitemap: https://home.orangecloud.vn/sitemap.xml
 Sitemap: https://sycule.orangecloud.vn/sitemap.xml
 Sitemap: https://stocknews.orangecloud.vn/sitemap.xml
+Sitemap: https://vivaage.orangecloud.vn/sitemap.xml
+Sitemap: https://vnciv.orangecloud.vn/sitemap.xml

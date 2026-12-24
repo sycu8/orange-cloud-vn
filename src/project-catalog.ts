@@ -208,7 +208,7 @@ export const PROJECT_PAGES: readonly ProjectPage[] = [
     noteEn: "A probability model. Not a bookmaker and not an official statistics feed.",
     github: "https://github.com/sycu8/world-cup-intelligence",
     links: [
-      { href: "https://wcstat.orangecloud.vn/", labelVi: "Mở trang", labelEn: "Open site" },
+      { href: "https://pitchintel.orangecloud.vn/", labelVi: "Mở trang", labelEn: "Open site" },
     ],
   },
   {
@@ -308,13 +308,13 @@ export const PROJECT_PAGES: readonly ProjectPage[] = [
     ledeVi: "Bản đồ điểm nhiệt vệ tinh tại Việt Nam.",
     ledeEn: "A map of satellite hotspots in Vietnam.",
     bodyVi:
-      "FireTrace hiện điểm nhiệt vệ tinh trên bản đồ Việt Nam, tại firetrace.orangecloud.vn. Trang này chỉ liên kết tới bản đang chạy.",
+      "FireTrace hiện điểm nhiệt vệ tinh trên bản đồ Việt Nam, tại chayrung.vn. Trang này chỉ liên kết tới bản đang chạy.",
     bodyEn:
-      "FireTrace shows satellite hotspots on a map of Vietnam, at firetrace.orangecloud.vn. This page links the live site only.",
+      "FireTrace shows satellite hotspots on a map of Vietnam, at chayrung.vn. This page links the live site only.",
     noteVi: "Điểm nhiệt không phải đám cháy đã xác nhận.",
     noteEn: "A hotspot is not a confirmed fire.",
     links: [
-      { href: "https://firetrace.orangecloud.vn/", labelVi: "Mở trang", labelEn: "Open site" },
+      { href: "https://chayrung.vn/", labelVi: "Mở trang", labelEn: "Open site" },
     ],
   },
   {
