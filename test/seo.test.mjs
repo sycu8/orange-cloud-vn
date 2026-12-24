@@ -496,3 +496,16 @@ test("unknown paths return a real 404 and canonical aliases redirect", async () 
   const bytes = new Uint8Array(await og.arrayBuffer());
   assert.equal(Buffer.from(bytes.subarray(0, 8)).toString("hex"), "89504e470d0a1a0a");
 });
+
+test("bilingual privacy notice and utility routes do not request ads", async () => {
+  for (const path of ["/privacy/", "/status/", "/support/", "/submit-idea/", "/tools/edge-coverage/", "/?token=test"]) {
+    const response = await worker.fetch(new Request("https://orangecloud.vn"+path), assetEnv(true));
+    const body = await response.text();
+    assert.doesNotMatch(body, /adsbygoogle|article-ad\.js/);
+    if (path === "/privacy/") {
+      assert.equal(response.status, 200);
+      assert.match(body, /myadcenter.google.com/);
+      assert.match(body, /Quyền riêng tư/);
+    }
+  }
+});

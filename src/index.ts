@@ -1,3 +1,4 @@
+import { adPage, privacyLink, privacyPage } from "./privacy.ts";
 import { revenue } from "./revenue.ts";
 import { handleEdgeCheck, handleEdgeContact } from "./edge-check.ts";
 import {
@@ -35,14 +36,14 @@ const BASE_CSP = [
   "connect-src 'self'",
 ].join("; ");
 
-async function publicPage(response: Response, project: boolean): Promise<Response> {
+async function publicPage(response: Response, project: boolean, showAds: boolean): Promise<Response> {
   const nonce = crypto.randomUUID().replaceAll("-", "");
-  const ad = `<script nonce="${nonce}" async fetchpriority="low" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6538893349343636" crossorigin="anonymous"></script>`;
+  const ad = !showAds ? "" : `<script nonce="${nonce}" async fetchpriority="low" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6538893349343636" crossorigin="anonymous"></script>`;
   const headers = new Headers(response.headers);
   // Validators from the immutable source must not outlive this response's nonce.
   for (const key of ["etag", "last-modified", "content-length"]) headers.delete(key);
   headers.set("cache-control", "private, no-store");
-  const adOrigins = "https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://www.google.com https://*.googleusercontent.com https://*.googleapis.com";
+  const adOrigins = "https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://www.google.com https://*.googleusercontent.com https://*.googleapis.com";
   const policy = headers.get("content-security-policy") ?? BASE_CSP;
   headers.set("content-security-policy", policy
     .replace("script-src 'self'", `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://pagead2.googlesyndication.com`)
@@ -54,6 +55,7 @@ async function publicPage(response: Response, project: boolean): Promise<Respons
   // while the rest of the asset is still arriving. Never cache nonce-bearing HTML.
   if (typeof HTMLRewriter !== "undefined") {
     const rewriter = new HTMLRewriter()
+      .on("body", { element(body) { body.append(privacyLink, { html: true }); } })
       .on("script", { element(script) { script.setAttribute("nonce", nonce); } })
       .on("head", { element(head) { head.append(ad, { html: true }); } });
     if (project) rewriter.on("main", { element(main) { main.append(footer, { html: true }); } });
@@ -62,6 +64,7 @@ async function publicPage(response: Response, project: boolean): Promise<Respons
   // The Node test harness does not implement Workers HTMLRewriter.
   const html = (await response.text())
     .replace(/<script\b/g, `<script nonce="${nonce}"`)
+    .replace("</body>", privacyLink + "</body>")
     .replace("</head>", ad + "</head>")
     .replace("</main>", project ? `${footer}</main>` : "</main>");
   return new Response(html, { headers });
@@ -197,6 +200,12 @@ export default {
     const method = request.method.toUpperCase();
 
     try {
+      if (url.hostname === "orangecloud.vn" && (method === "GET" || method === "HEAD") &&
+          (url.pathname === "/privacy" || url.pathname === "/privacy/")) {
+        return withSecurity(new Response(method === "HEAD" ? null : privacyPage, {
+          headers: {"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=300"},
+        }), secure);
+      }
       if (url.pathname === "/adsense" || url.pathname.startsWith("/adsense/") ||
           url.pathname === "/api/ads/config") return await revenue(request, env);
       if (method === "TRACE" || method === "TRACK") {
@@ -326,7 +335,8 @@ export default {
       if (url.hostname.toLowerCase() === "orangecloud.vn") {
         if (method === "GET" && secured.status === 200 && url.pathname !== "/404.html" &&
             secured.headers.get("content-type")?.toLowerCase().startsWith("text/html")) {
-          return await publicPage(secured, url.pathname.startsWith("/projects/"));
+          const showAds = adPage(url, request);
+          return await publicPage(secured, showAds && url.pathname.startsWith("/projects/"), showAds);
         }
         return secured;
       }
