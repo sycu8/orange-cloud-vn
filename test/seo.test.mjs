@@ -342,6 +342,7 @@ test("legacy and canonical redirects match the apex map", () => {
 
 function assetEnv(softHtml) {
   const files = new Map([
+    ["/projects/pitchintel/index.html", "<!doctype html><head></head><body><main>Project</main></body>"],
     ["/", '<!doctype html><head><title>home</title><script src="/theme.js"></script></head>'],
     ["/index.html", "<!doctype html><title>home</title>"],
     ["/about/index.html", "<!doctype html><title>about</title>"],
@@ -507,5 +508,23 @@ test("bilingual privacy notice and utility routes do not request ads", async () 
       assert.match(body, /myadcenter.google.com/);
       assert.match(body, /Quyền riêng tư/);
     }
+  }
+});
+
+test("public project URLs with private context skip both ad loaders", async () => {
+  for (const [suffix, headers] of [
+    ["?q=private", {}], ["?signature=example", {}],
+    ["", {cookie: "theme=light; session_id=example"}],
+    ["", {cookie: "CF_Authorization=example"}],
+    ["", {authorization: "Bearer example"}],
+    ["", {"cf-access-jwt-assertion": "example"}],
+  ]) {
+    const response = await worker.fetch(new Request(
+      "https://orangecloud.vn/projects/pitchintel/" + suffix, {headers}
+    ), assetEnv(true));
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.doesNotMatch(html, /adsbygoogle|article-ad\.js|data-oc-display/);
+    assert.match(html, /href="\/privacy\/"/);
   }
 });

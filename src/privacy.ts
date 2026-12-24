@@ -23,7 +23,10 @@ export const privacyPage = `<!doctype html><html lang="vi"><head><meta charset="
 <p>Liên hệ · Contact — <a href="https://github.com/sycu8">Lê Sỹ Cường</a></p></main></body></html>`;
 
 export function adPage(url: URL, request: Request) {
+  // Query strings and authenticated sessions can carry private information,
+  // even on a public project URL. Apply the same rule as the zone snippet.
   return /^\/(?:about\/|impact\/|transparency\/|projects\/[a-z0-9-]+\/)?$/.test(url.pathname)
+    && !url.search
     && !request.headers.has("authorization") && !request.headers.has("cf-access-jwt-assertion")
-    && ![...url.searchParams.keys()].some(k => /token|key|password|email|invite|session|code|auth|preview/i.test(k));
+    && !/(?:^|;\s*)[^=;]*(?:session|auth|jwt|access_token)[^=;]*=/i.test(request.headers.get("cookie") ?? "");
 }
