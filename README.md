@@ -1,14 +1,14 @@
 # Orange Cloud
 
-Trang chủ studio cá nhân của **Cường Lê Sỹ** (GitHub [@sycu8](https://github.com/sycu8)).
+[**Mở trang chủ**](https://orangecloud.vn/) &nbsp; · &nbsp; [Chạy local](#chạy-local) · [Deploy](#deploy) · [Tài trợ](#tài-trợ)
 
-**Đang chạy:** https://orangecloud.vn
+Khám phá các dự án của Cường Lê Sỹ, xem trạng thái dịch vụ và kiểm tra cách một website phân phối nội dung.
 
-Trường homepage trên GitHub (About → Website) nên là `https://orangecloud.vn`.
+Orange Cloud is a directory of independent projects built on Cloudflare, with project profiles, live service status and an edge coverage tool.
 
-Các hồ sơ sản phẩm — giới thiệu ngắn, mốc, và stack — cho thấy Cloudflare Developer Platform khi được giao việc thật. Trang có tiếng Việt và tiếng Anh. Mỗi dự án có một trang riêng dưới `/projects/`, khai trong sitemap.
+> **Bắt đầu** · Chọn một dự án để xem công nghệ sử dụng. Với một tên miền cụ thể, mở [công cụ kiểm tra edge](https://lookup.orangecloud.vn/) để đối chiếu DNS và CDN.
 
-**Đây là dự án cá nhân.** Không phải ấn phẩm, sản phẩm, hay kênh của Cloudflare, Inc. Monogram trên trang là dấu gốc. Tuyên bố đầy đủ nằm ở mục Pháp lý trên chính trang.
+Trang cá nhân của [Cường Lê Sỹ](https://github.com/sycu8). **Đây là dự án cá nhân.** Không phải ấn phẩm, sản phẩm, hay kênh của Cloudflare, Inc. Monogram trên trang là dấu gốc. Tuyên bố đầy đủ nằm ở mục Pháp lý trên chính trang.
 
 ## Chạy local
 
