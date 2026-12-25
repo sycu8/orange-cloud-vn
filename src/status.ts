@@ -53,6 +53,50 @@ export type StatusSnapshot = {
   monitors: MonitorStatus[];
 };
 
+const DAILY_KEY = "status:daily:v1";
+const DAY_MS = 86_400_000;
+type DailyArchive = {
+  asOf: string;
+  byId: Record<string, DayBar[]>;
+};
+
+// Keep only closed UTC days. The live snapshot owns today and any corrections
+// to recent history. Missing dates are gaps, never successful checks.
+async function archiveDays(
+  kv: KVNamespace, snapshot: StatusSnapshot, samples: Map<string, HistorySample[]>,
+) {
+  const today = snapshot.checkedAt.slice(0, 10);
+  const previous = await kv.get<DailyArchive>(DAILY_KEY, "json");
+  if (previous && previous.asOf >= today) return;
+  const byId: DailyArchive["byId"] = {};
+  for (const monitor of snapshot.monitors) {
+    const saved = new Map((previous?.byId[monitor.id] ?? []).map(day => [day.date, day]));
+    // Bootstrap from every retained check, including the oldest partial day.
+    // Never replace a full archived day with the tail of the rolling raw window.
+    const bars = dailyHistory(samples.get(monitor.id) ?? [], 90, Date.parse(snapshot.checkedAt));
+    byId[monitor.id] = bars.slice(0, -1).map(day =>
+      day.date < monitor.history[0]!.date || !day.total ? saved.get(day.date) ?? day : day
+    ).filter(day => day.total > 0);
+  }
+  await kv.put(DAILY_KEY, JSON.stringify({ asOf: today, byId }));
+}
+
+export async function withHistoryRange(
+  kv: KVNamespace, snapshot: StatusSnapshot, range: string | null,
+): Promise<StatusSnapshot> {
+  if (range !== "30" && range !== "90") return snapshot;
+  const calendar = dailyHistory([], Number(range), Date.parse(snapshot.checkedAt));
+  const archive = await kv.get<DailyArchive>(DAILY_KEY, "json").catch(() => null);
+  const monitors = snapshot.monitors.map(monitor => {
+    const days = new Map<string, DayBar>();
+    for (const day of [...(archive?.byId[monitor.id] ?? []), ...monitor.history]) {
+      if (day.total) days.set(day.date, day);
+    }
+    return { ...monitor, history: calendar.map(day => days.get(day.date) ?? day) };
+  });
+  return { ...snapshot, monitors };
+}
+
 function hostOf(url: string): string {
   try {
     return new URL(url).hostname;
@@ -87,30 +131,18 @@ export function dailyHistory(
   days: number,
   now: number,
 ): DayBar[] {
-  const nowDate = new Date(now);
-  const startOfToday = Date.UTC(
-    nowDate.getUTCFullYear(),
-    nowDate.getUTCMonth(),
-    nowDate.getUTCDate(),
-  );
-  const bars: DayBar[] = [];
-  for (let i = days - 1; i >= 0; i -= 1) {
-    const dayStart = startOfToday - i * 86_400_000;
-    const dayEnd = dayStart + 86_400_000;
-    let up = 0;
-    let total = 0;
-    for (const sample of samples) {
-      if (sample.t < dayStart || sample.t >= dayEnd) continue;
-      total += 1;
-      if (sample.ok) up += 1;
-    }
-    bars.push({
-      date: new Date(dayStart).toISOString().slice(0, 10),
-      uptime: roundPct(up, total),
-      up,
-      total,
-    });
+  const start = (Math.floor(now / DAY_MS) - days + 1) * DAY_MS;
+  const bars: DayBar[] = Array.from({ length: days }, (_, i) => ({
+    date: new Date(start + i * DAY_MS).toISOString().slice(0, 10),
+    up: 0, total: 0, uptime: null,
+  }));
+  for (const sample of samples) {
+    const bar = bars[Math.floor((sample.t - start) / DAY_MS)];
+    if (!bar || sample.t > now) continue;
+    bar.total++;
+    if (sample.ok) bar.up++;
   }
+  for (const bar of bars) bar.uptime = roundPct(bar.up, bar.total);
   return bars;
 }
 
@@ -231,6 +263,7 @@ export async function runStatusChecks(
   now = Date.now(),
 ): Promise<StatusSnapshot> {
   const checkedAt = new Date(now).toISOString();
+  const samples = new Map<string, HistorySample[]>();
   const results = await Promise.all(
     MONITORS.map(async (monitor) => {
       const probe = await probeMonitor(monitor, fetchImpl);
@@ -240,6 +273,7 @@ export async function runStatusChecks(
         ms: probe.ms,
       });
       await kv.put(`${HISTORY_PREFIX}${monitor.id}`, JSON.stringify(history));
+      samples.set(monitor.id, history);
       return toMonitorStatus(monitor, probe, history, checkedAt, now);
     }),
   );
@@ -261,6 +295,8 @@ export async function runStatusChecks(
   };
 
   await kv.put(SNAPSHOT_KEY, JSON.stringify(snapshot));
+  // An archive failure must not interrupt health checks. Retry next run.
+  await archiveDays(kv, snapshot, samples).catch(error => console.error("Daily uptime archive failed", error));
   return snapshot;
 }
 

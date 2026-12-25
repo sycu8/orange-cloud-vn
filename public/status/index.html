@@ -169,9 +169,17 @@
 
       <section class="spage-card" id="history" aria-labelledby="history-label" hidden data-spage-history>
         <div class="spage-card-head">
-          <h2 id="history-label" data-en="Uptime history (7 days)">Lịch sử uptime (7 ngày)</h2>
-          <p class="spage-meta" data-en="One bar per UTC day. Gray means no samples yet.">
-            Mỗi cột là một ngày UTC. Xám nghĩa là chưa có mẫu.
+          <div class="spage-history-head">
+            <h2 id="history-label" data-en="Uptime history">Lịch sử hoạt động</h2>
+            <div class="spage-period" role="group" aria-labelledby="history-label">
+              <button type="button" data-days="7" aria-pressed="false" data-en="7 days">7 ngày</button>
+              <button type="button" data-days="30" aria-pressed="true" data-en="30 days">30 ngày</button>
+              <button type="button" data-days="90" aria-pressed="false" data-en="90 days">90 ngày</button>
+            </div>
+          </div>
+          <p class="spage-meta" data-history-summary aria-live="polite"></p>
+          <p class="spage-key" data-en="Each bar represents a UTC day. Drag or use arrow keys to inspect a day. Gray days have no checks and are excluded from uptime.">
+            Mỗi cột là một ngày theo giờ UTC. Kéo hoặc dùng phím mũi tên để xem từng ngày. Ngày màu xám chưa có dữ liệu nên không tính vào tỷ lệ hoạt động.
           </p>
         </div>
         <ul class="spage-history" data-spage-history-list></ul>
