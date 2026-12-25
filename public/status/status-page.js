@@ -190,6 +190,9 @@ function renderList(monitors) {
 }
 
 const periodButtons = document.querySelectorAll(".spage-period [data-days]");
+const viewButtons = document.querySelectorAll(".spage-views [data-view]");
+const domainFilter = document.querySelector("[data-incident-domain]");
+let historyView = "uptime";
 let period = 30;
 
 function calendarDays(history, end) {
@@ -202,6 +205,8 @@ function calendarDays(history, end) {
 
 function historyChart(days, name) {
   const en = lang() === "en";
+  const response = historyView === "response";
+  const peak = Math.max(1, ...days.map(day => day.responseMs ?? 0));
   const chart = document.createElement("div");
   chart.className = "spage-chart";
   const bars = document.createElement("div");
@@ -213,6 +218,11 @@ function historyChart(days, name) {
     bar.dataset.tone = !day.total ? "empty" : day.uptime === 100 ? "up"
       : day.uptime >= 90 ? "degraded" : "down";
     bar.style.setProperty("--h", day.total ? Math.max(18, day.uptime) + "%" : "26%");
+    if (response) {
+      const measured = Number.isFinite(day.responseMs);
+      bar.dataset.tone = measured ? "response" : "empty";
+      bar.style.setProperty("--h", measured ? 100 * day.responseMs / peak + "%" : "8%");
+    }
     bars.append(bar);
     return bar;
   });
@@ -221,7 +231,9 @@ function historyChart(days, name) {
   cursor.type = "range";
   cursor.min = "0";
   cursor.max = String(days.length - 1);
-  cursor.setAttribute("aria-label", name + (en ? " · Daily uptime" : " · Hoạt động từng ngày"));
+  const metric = response ? (en ? "Response time" : "Thời gian phản hồi")
+    : (en ? "Daily uptime" : "Hoạt động từng ngày");
+  cursor.setAttribute("aria-label", name + " · " + metric);
   const detail = document.createElement("div");
   detail.className = "spage-history-detail";
   let selected;
@@ -232,10 +244,15 @@ function historyChart(days, name) {
     columns[index].classList.add("is-selected");
     const day = days[index];
     cursor.value = String(index);
-    const text = day.total
+    let text = day.total
       ? formatPct(day.uptime) + " · " + day.up + "/" + day.total +
         (en ? " checks passed" : " lượt thành công")
       : en ? "No checks" : "Chưa có dữ liệu";
+    if (response) {
+      text = Number.isFinite(day.responseMs)
+        ? day.responseMs + " ms · " + day.up + (en ? " successful checks" : " lượt thành công")
+        : en ? "No response data" : "Chưa có số đo";
+    }
     detail.textContent = day.date + " · " + text;
     cursor.setAttribute("aria-valuetext", detail.textContent);
   }
@@ -249,6 +266,55 @@ function historyChart(days, name) {
   select(days.length - 1);
   chart.append(bars, cursor, detail);
   return chart;
+}
+
+function renderIncidents(monitors, first) {
+  const en = lang() === "en";
+  const previous = domainFilter.value;
+  clear(domainFilter);
+  domainFilter.add(new Option(en ? "All domains" : "Tất cả tên miền", ""));
+  for (const m of monitors) domainFilter.add(new Option(m.host, m.id));
+  if (monitors.some(m => m.id === previous)) domainFilter.value = previous;
+  const selected = monitors.filter(m => !domainFilter.value || domainFilter.value === m.id);
+  const start = Date.parse(first);
+  const events = selected.flatMap(m => (m.incidents ?? [])
+    .filter(event => (event.recoveredAt ?? event.lastFailureAt) >= start)
+    .map(event => ({ ...event, host: m.host })))
+    .sort((a, b) => b.startedAt - a.startedAt);
+  const stamp = t => new Date(t).toISOString().slice(0, 16).replace("T", " ");
+  if (!events.length) {
+    const empty = document.createElement("li");
+    empty.className = "spage-list-empty";
+    const measured = selected.some(m => m.incidents && m.history?.slice(-period).some(d => d.total));
+    empty.textContent = measured
+      ? en ? "No incidents in available checks." : "Không ghi nhận sự cố trong các lượt đã kiểm tra."
+      : en ? "Incident data unavailable." : "Chưa có dữ liệu sự cố.";
+    historyList.append(empty);
+  }
+  for (const event of events) {
+    const row = document.createElement("li");
+    row.className = "spage-incident";
+    row.dataset.state = event.state;
+    const host = document.createElement("strong");
+    host.textContent = event.host;
+    const state = document.createElement("strong");
+    const times = document.createElement("span");
+    const count = event.failures + (en ? " failed checks" : " lượt lỗi");
+    if (event.state === "recovered") {
+      const mins = Math.round((event.recoveredAt - event.startedAt) / 60000);
+      state.textContent = (en ? "Recovered · " : "Đã khôi phục · ") +
+        (mins || "<1") + (en ? " min" : " phút");
+      times.textContent = stamp(event.startedAt) + " → " + stamp(event.recoveredAt);
+    } else {
+      state.textContent = event.state === "ongoing"
+        ? en ? "Ongoing" : "Đang gặp sự cố"
+        : en ? "Recovery unconfirmed" : "Chưa rõ lúc khôi phục";
+      times.textContent = (en ? "First failure " : "Lỗi đầu tiên ") + stamp(event.startedAt);
+    }
+    times.textContent += " UTC · " + count;
+    row.append(host, state, times);
+    historyList.append(row);
+  }
 }
 
 function renderHistory(monitors) {
@@ -265,6 +331,14 @@ function renderHistory(monitors) {
   periodButtons.forEach(button => {
     button.setAttribute("aria-pressed", String(Number(button.dataset.days) === period));
   });
+  viewButtons.forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.view === historyView));
+  });
+  historySection.querySelectorAll("[data-help]").forEach(note => {
+    note.hidden = note.dataset.help !== historyView;
+  });
+  domainFilter.parentElement.hidden = historyView !== "incidents";
+  if (historyView === "incidents") return renderIncidents(monitors, first);
   for (const monitor of monitors) {
     const days = calendarDays(monitor.history, end);
     const count = days.filter(day => day.total > 0).length;
@@ -287,11 +361,28 @@ function renderHistory(monitors) {
       ? "<100%" : (100 * up / total).toFixed(2) + "%";
     const coverage = document.createElement("small");
     coverage.textContent = count + "/" + period + (en ? " days measured" : " ngày có dữ liệu");
+    if (historyView === "response") {
+      const measured = days.filter(day => Number.isFinite(day.responseMs) && day.up);
+      const checks = measured.reduce((sum, day) => sum + day.up, 0);
+      const sumMs = measured.reduce((sum, day) => sum + day.responseMs * day.up, 0);
+      pct.textContent = checks ? Math.round(sumMs / checks) + " ms" : "—";
+      coverage.textContent = measured.length + "/" + period + (en ? " days measured" : " ngày có dữ liệu");
+    }
     stats.append(pct, coverage);
     item.append(title, stats, historyChart(days, name.textContent));
     historyList.append(item);
   }
 }
+
+viewButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    historyView = button.dataset.view;
+    if (pagePayload) renderHistory(pagePayload.monitors);
+  });
+});
+domainFilter.addEventListener("change", () => {
+  if (pagePayload) renderHistory(pagePayload.monitors);
+});
 
 periodButtons.forEach(button => {
   button.addEventListener("click", () => {

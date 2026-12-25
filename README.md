@@ -40,6 +40,10 @@ Trang [trạng thái](https://orangecloud.vn/status/) hiển thị lịch sử 7
 
 API `/api/status` giữ nguyên 7 cột mỗi tên miền và các chỉ số 24 giờ, 7 ngày gần nhất. Thêm `?days=30` hoặc `?days=90` để mở rộng `history`. Worker lưu số liệu các ngày đã kết thúc trong `STATUS_KV` tại `status:daily:v1`, cập nhật khi sang ngày UTC mới. Lần đầu dùng lịch sử sẵn có. Dữ liệu chi tiết vẫn giới hạn ở 2.016 lượt mỗi tên miền.
 
+Thời gian phản hồi (`responseMs`) là trung bình các lượt kiểm tra thành công trong ngày, làm tròn theo mili giây. Biểu đồ của mỗi tên miền có thang đo riêng. Các ngày không có lượt thành công trả về `null`. Tỷ lệ hoạt động vẫn tính cả lượt lỗi.
+
+Tham số `days=7`, `days=30` hoặc `days=90` bổ sung `incidents` cho từng tên miền. Một sự cố bắt đầu từ lượt lỗi đầu tiên quan sát được trong dữ liệu và kết thúc khi có lượt thành công kế tiếp. Nếu cách nhau hơn 7 phút 30 giây, các lượt đo mất tính liên tục và thời điểm khôi phục được đánh dấu chưa xác định. Các mốc là thời gian kiểm tra, không phải thời điểm gián đoạn chính xác. Bảng sự cố có thể bao gồm lỗi riêng của trình giám sát.
+
 Host chính thức là https://orangecloud.vn. `workers_dev` và preview URL đang tắt, nên `*.workers.dev` không phải bản công khai. HTML trên host khác apex vẫn gửi `X-Robots-Tag: noindex`.
 
 Deploy tay, khi đã có token trong môi trường:

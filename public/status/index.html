@@ -170,7 +170,7 @@
       <section class="spage-card" id="history" aria-labelledby="history-label" hidden data-spage-history>
         <div class="spage-card-head">
           <div class="spage-history-head">
-            <h2 id="history-label" data-en="Uptime history">Lịch sử hoạt động</h2>
+            <h2 id="history-label" data-en="Monitoring history">Lịch sử giám sát</h2>
             <div class="spage-period" role="group" aria-labelledby="history-label">
               <button type="button" data-days="7" aria-pressed="false" data-en="7 days">7 ngày</button>
               <button type="button" data-days="30" aria-pressed="true" data-en="30 days">30 ngày</button>
@@ -178,9 +178,24 @@
             </div>
           </div>
           <p class="spage-meta" data-history-summary aria-live="polite"></p>
-          <p class="spage-key" data-en="Each bar represents a UTC day. Drag or use arrow keys to inspect a day. Gray days have no checks and are excluded from uptime.">
+          <div class="spage-views" role="group" aria-labelledby="history-label">
+            <button type="button" data-view="uptime" aria-pressed="true" data-en="Uptime">Hoạt động</button>
+            <button type="button" data-view="response" aria-pressed="false" data-en="Response time">Phản hồi</button>
+            <button type="button" data-view="incidents" aria-pressed="false" data-en="Incidents">Sự cố</button>
+          </div>
+          <p class="spage-key" data-help="uptime" data-en="Each bar represents a UTC day. Drag or use arrow keys to inspect a day. Gray days have no checks and are excluded from uptime.">
             Mỗi cột là một ngày theo giờ UTC. Kéo hoặc dùng phím mũi tên để xem từng ngày. Ngày màu xám chưa có dữ liệu nên không tính vào tỷ lệ hoạt động.
           </p>
+          <p class="spage-key" data-help="response" hidden data-en="Each bar shows the daily average of successful checks in milliseconds. Each chart uses its own scale. Gray indicates no successful measurements.">
+            Mỗi cột thể hiện thời gian phản hồi trung bình trong ngày, tính bằng mili giây cho các lượt thành công. Mỗi biểu đồ có thang đo riêng. Cột xám là ngày chưa có số đo.
+          </p>
+          <p class="spage-key" data-help="incidents" hidden data-en="Times are in UTC. Recovery is estimated from the first failed check to the next successful check. Checks run every five minutes. Gaps leave recovery unconfirmed.">
+            Thời gian khôi phục ước tính từ lần kiểm tra lỗi đầu tiên đến lần thành công kế tiếp. Hệ thống kiểm tra mỗi 5 phút. Khi thiếu dữ liệu, thời điểm khôi phục chưa thể xác định. Các mốc giờ tính theo UTC.
+          </p>
+          <label class="spage-domain-filter" hidden>
+            <span data-en="Domain">Tên miền</span>
+            <select data-incident-domain></select>
+          </label>
         </div>
         <ul class="spage-history" data-spage-history-list></ul>
       </section>
