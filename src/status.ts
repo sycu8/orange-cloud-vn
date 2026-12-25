@@ -22,7 +22,49 @@ export type DayBar = {
   uptime: number | null;
   up: number;
   total: number;
+  responseMs?: number | null;
+  // Consecutive outcomes compressed within a UTC day. Absent on legacy bars.
+  runs?: CheckRun[];
 };
+
+type CheckRun = { first: number; last: number; ok: boolean; count: number };
+type Incident = {
+  startedAt: number;
+  lastFailureAt: number;
+  recoveredAt: number | null;
+  failures: number;
+  state: "ongoing" | "recovered" | "unknown";
+};
+
+// A missed five-minute check breaks continuity. Allow scheduling jitter.
+const MAX_CHECK_GAP = 450_000;
+
+export function incidentsFromDays(days: DayBar[], checkedAt: number): Incident[] {
+  const events: Incident[] = [];
+  let open: Incident | undefined;
+  for (const day of days) {
+    for (const run of day.runs ?? []) {
+      if (open && run.first - open.lastFailureAt > MAX_CHECK_GAP) open = undefined;
+      if (run.ok) {
+        if (open) {
+          open.state = "recovered";
+          open.recoveredAt = run.first;
+          open = undefined;
+        }
+      } else {
+        if (!open) {
+          open = { startedAt: run.first, lastFailureAt: run.first,
+            recoveredAt: null, failures: 0, state: "unknown" };
+          events.push(open);
+        }
+        open.lastFailureAt = run.last;
+        open.failures += run.count;
+      }
+    }
+  }
+  if (open && checkedAt - open.lastFailureAt <= MAX_CHECK_GAP) open.state = "ongoing";
+  return events.reverse();
+}
 
 export type MonitorStatus = {
   id: string;
@@ -39,6 +81,7 @@ export type MonitorStatus = {
   samples24h: number;
   samples7d: number;
   history: DayBar[];
+  incidents?: Incident[];
 };
 
 export type StatusSnapshot = {
@@ -56,6 +99,7 @@ export type StatusSnapshot = {
 const DAILY_KEY = "status:daily:v1";
 const DAY_MS = 86_400_000;
 type DailyArchive = {
+  metricsVersion?: number;
   asOf: string;
   byId: Record<string, DayBar[]>;
 };
@@ -67,32 +111,41 @@ async function archiveDays(
 ) {
   const today = snapshot.checkedAt.slice(0, 10);
   const previous = await kv.get<DailyArchive>(DAILY_KEY, "json");
-  if (previous && previous.asOf >= today) return;
+  if (previous?.metricsVersion === 2 && previous.asOf >= today) return;
   const byId: DailyArchive["byId"] = {};
   for (const monitor of snapshot.monitors) {
     const saved = new Map((previous?.byId[monitor.id] ?? []).map(day => [day.date, day]));
     // Bootstrap from every retained check, including the oldest partial day.
     // Never replace a full archived day with the tail of the rolling raw window.
     const bars = dailyHistory(samples.get(monitor.id) ?? [], 90, Date.parse(snapshot.checkedAt));
-    byId[monitor.id] = bars.slice(0, -1).map(day =>
-      day.date < monitor.history[0]!.date || !day.total ? saved.get(day.date) ?? day : day
-    ).filter(day => day.total > 0);
+    byId[monitor.id] = bars.slice(0, -1).map(day => {
+      const prior = saved.get(day.date);
+      if (!prior) return day;
+      if (day.total === 0 || (day.date < monitor.history[0]!.date && prior.total > day.total)) return prior;
+      return day;
+    }).filter(day => day.total > 0);
   }
-  await kv.put(DAILY_KEY, JSON.stringify({ asOf: today, byId }));
+  await kv.put(DAILY_KEY, JSON.stringify({ metricsVersion: 2, asOf: today, byId }));
 }
 
 export async function withHistoryRange(
   kv: KVNamespace, snapshot: StatusSnapshot, range: string | null,
 ): Promise<StatusSnapshot> {
-  if (range !== "30" && range !== "90") return snapshot;
-  const calendar = dailyHistory([], Number(range), Date.parse(snapshot.checkedAt));
-  const archive = await kv.get<DailyArchive>(DAILY_KEY, "json").catch(() => null);
+  const extended = range === "30" || range === "90";
+  const calendar = dailyHistory([], extended ? Number(range) : HISTORY_DAYS, Date.parse(snapshot.checkedAt));
+  const archive = extended
+    ? await kv.get<DailyArchive>(DAILY_KEY, "json").catch(() => null)
+    : null;
   const monitors = snapshot.monitors.map(monitor => {
     const days = new Map<string, DayBar>();
     for (const day of [...(archive?.byId[monitor.id] ?? []), ...monitor.history]) {
       if (day.total) days.set(day.date, day);
     }
-    return { ...monitor, history: calendar.map(day => days.get(day.date) ?? day) };
+    const series = calendar.map(day => days.get(day.date) ?? day);
+    const incidents = extended || range === "7"
+      ? incidentsFromDays(series, Date.parse(monitor.checkedAt)) : undefined;
+    const history = series.map(({ runs, ...bar }) => bar);
+    return { ...monitor, history, incidents };
   });
   return { ...snapshot, monitors };
 }
@@ -136,13 +189,28 @@ export function dailyHistory(
     date: new Date(start + i * DAY_MS).toISOString().slice(0, 10),
     up: 0, total: 0, uptime: null,
   }));
+  const totals = new Map<DayBar, number>();
   for (const sample of samples) {
     const bar = bars[Math.floor((sample.t - start) / DAY_MS)];
     if (!bar || sample.t > now) continue;
     bar.total++;
-    if (sample.ok) bar.up++;
+    if (sample.ok) {
+      bar.up++;
+      totals.set(bar, (totals.get(bar) ?? 0) + sample.ms);
+    }
+    const runs = bar.runs ??= [];
+    const last = runs.at(-1);
+    if (last && last.ok === sample.ok && sample.t - last.last <= MAX_CHECK_GAP) {
+      last.last = sample.t;
+      last.count++;
+    } else {
+      runs.push({ first: sample.t, last: sample.t, ok: sample.ok, count: 1 });
+    }
   }
-  for (const bar of bars) bar.uptime = roundPct(bar.up, bar.total);
+  for (const bar of bars) {
+    bar.uptime = roundPct(bar.up, bar.total);
+    bar.responseMs = bar.up ? Math.round(totals.get(bar)! / bar.up) : null;
+  }
   return bars;
 }
 
