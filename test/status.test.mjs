@@ -165,4 +165,79 @@ test("status page mirrors OpenAI-style sections", () => {
   assert.match(script, /\/api\/status/);
   assert.match(script, /renderHistory|spage-history/);
   assert.doesNotMatch(script, /document\.write|eval\(/);
+  for (const days of [7, 30, 90]) assert.ok(page.includes(`data-days="${days}"`));
+  assert.match(script, /\/api\/status\?days=90/);
+});
+
+function memoryKv() {
+  const store = new Map();
+  return {
+    store,
+    async get(key) { return JSON.parse(store.get(key) ?? "null"); },
+    async put(key, value) { store.set(key, value); },
+  };
+}
+
+test("UTC history starts with existing samples and never invents earlier uptime", async () => {
+  const kv = memoryKv();
+  const now = Date.parse("2026-01-01T00:00:00Z");
+  kv.store.set("status:history:home", JSON.stringify([
+    { t: now - 500000, ok: true, ms: 50 },
+    { t: now - 200000, ok: false, ms: 123 },
+  ]));
+  const snapshot = await status.runStatusChecks(kv, async () => ({ status: 200 }), now);
+  for (const range of [null, "7", "365", "0", "30days"]) {
+    assert.equal(await status.withHistoryRange(kv, snapshot, range), snapshot);
+  }
+  for (const range of ["30", "90"]) {
+    const full = await status.withHistoryRange(kv, snapshot, range);
+    const days = full.monitors[0].history;
+    assert.equal(days.length, Number(range));
+    assert.ok(days.slice(0, -2).every(day => day.total === 0 && day.uptime === null));
+    assert.deepEqual(days.at(-2), { date: "2025-12-31", up: 1, total: 2, uptime: 50 });
+    assert.equal(days.at(-1).uptime, 100);
+    assert.equal(full.monitors[1].history.at(-2).total, 0);
+  }
+  assert.equal(snapshot.monitors[0].history.length, 7);
+  const partial = await status.withHistoryRange({ async get() { throw Error("read"); } }, snapshot, "90");
+  assert.equal(partial.monitors[0].history.at(-2).uptime, 50);
+});
+
+test("bootstrap includes sparse samples beyond the seven visible dates", async () => {
+  const kv = memoryKv();
+  const now = Date.parse("2026-12-25T10:00:00Z");
+  kv.store.set("status:history:home", JSON.stringify([
+    { t: now - 12 * 86400000, ok: true, ms: 100 },
+    { t: now - 12 * 86400000 + 300000, ok: false, ms: 900 },
+  ]));
+  const probe = async () => ({ status: 200 });
+  await status.runStatusChecks(kv, probe, now);
+  kv.store.delete("status:history:home");
+  const snapshot = await status.runStatusChecks(kv, probe, now + 86400000);
+  const extended = await status.withHistoryRange(kv, snapshot, "30");
+  assert.deepEqual(extended.monitors[0].history.at(-14),
+    { date: "2026-12-13", total: 2, up: 1, uptime: 50 });
+});
+
+test("90 UTC days survive raw retention, deduplicate by date and expire on rollover", async () => {
+  const kv = memoryKv();
+  const start = Date.parse("2026-01-01T22:00:00Z");
+  let snapshot;
+  for (let i = 0; i <= 93; i++) {
+    if (i === 18) continue;
+    snapshot = await status.runStatusChecks(kv, async () => ({ status: i === 4 ? 503 : 200 }),
+      start + i * 86400000);
+  }
+  const archive = await kv.get("status:daily:v1");
+  assert.equal(archive.byId.home.length, 88);
+  assert.equal(archive.byId.home[0].date, "2026-01-05");
+  assert.ok(archive.byId.home.every(day => day.date < archive.asOf));
+  const full = await status.withHistoryRange(kv, snapshot, "90");
+  const history = full.monitors[0].history;
+  assert.equal(new Set(history.map(day => day.date)).size, 90);
+  assert.equal(history[0].uptime, 0);
+  assert.equal(history[14].uptime, null);
+  assert.equal(history.at(-1).total, 1);
+  assert.deepEqual((await status.withHistoryRange(kv, snapshot, "30")).monitors[0].history,
+    history.slice(-30));
 });

@@ -36,7 +36,9 @@ Worker phục vụ static assets, thêm security header, và trả:
 - `GET /api/health` — health check đơn giản
 - `GET /api/status` — trạng thái + uptime % của các domain dự án (cron 5 phút, lưu KV)
 
-Trang chủ có status bar sticky. Trang đầy đủ: https://orangecloud.vn/status/ (banner tổng quan, system status, lịch sử 7 ngày).
+Trang [trạng thái](https://orangecloud.vn/status/) hiển thị lịch sử 7, 30 và 90 ngày theo UTC, kể cả hôm nay. Tỷ lệ hoạt động bằng tổng lượt kiểm tra thành công chia cho tổng lượt đã ghi nhận trong khoảng đang xem. Ngày thiếu dữ liệu có màu xám và không tham gia phép tính.
+
+API `/api/status` giữ nguyên 7 cột mỗi tên miền và các chỉ số 24 giờ, 7 ngày gần nhất. Thêm `?days=30` hoặc `?days=90` để mở rộng `history`. Worker lưu số liệu các ngày đã kết thúc trong `STATUS_KV` tại `status:daily:v1`, cập nhật khi sang ngày UTC mới. Lần đầu dùng lịch sử sẵn có. Dữ liệu chi tiết vẫn giới hạn ở 2.016 lượt mỗi tên miền.
 
 Host chính thức là https://orangecloud.vn. `workers_dev` và preview URL đang tắt, nên `*.workers.dev` không phải bản công khai. HTML trên host khác apex vẫn gửi `X-Robots-Tag: noindex`.
 

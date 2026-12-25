@@ -14,6 +14,7 @@ import {
   buildSnapshotFromHistory,
   readStatusSnapshot,
   runStatusChecks,
+  withHistoryRange,
   type StatusSnapshot,
 } from "./status.ts";
 
@@ -149,6 +150,7 @@ async function statusResponse(
   ctx: ExecutionContext,
   method: string,
   secure: boolean,
+  days: string | null,
 ): Promise<Response> {
   let snapshot = await readStatusSnapshot(env.STATUS_KV);
   if (!snapshot || isStale(snapshot.checkedAt)) {
@@ -186,7 +188,7 @@ async function statusResponse(
   }
 
   return withSecurity(
-    Response.json(snapshot, {
+    Response.json(await withHistoryRange(env.STATUS_KV, snapshot, days), {
       headers: { "cache-control": "public, max-age=60" },
     }),
     secure,
@@ -278,7 +280,7 @@ export default {
           }),
         );
 
-        return statusResponse(env, ctx, method, secure);
+        return statusResponse(env, ctx, method, secure, url.searchParams.get("days"));
       }
 
       if (url.pathname === "/api/edge-check" && (method === "GET" || method === "HEAD")) {
