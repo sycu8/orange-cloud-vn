@@ -99,7 +99,7 @@
             "about": {
               "@id": "https://orangecloud.vn/#person"
             },
-            "dateModified": "2026-10-23",
+            "dateModified": "2027-01-01",
             "description": "Monitors public mentions of a person, brand, or product."
           },
           {
@@ -146,8 +146,9 @@
       <nav id="site-nav" class="nav-links" aria-label="Trang" data-en-aria="Pages">
         <a href="/#projects" data-en="Projects">Dự án</a>
         <a href="/about/" data-en="About">Giới thiệu</a>
-        <a href="/status/" data-en="Status">Trạng thái</a>
-        <a href="/#faq" data-en="FAQ">Hỏi đáp</a>
+        <a href="/impact/" data-en="Impact">Tác động</a>
+        <a href="/#updates" data-en="Updates">Cập nhật</a>
+        <a href="/support/" data-en="Support">Đồng hành</a>
       </nav>
       <div class="nav-tools">
         <button
@@ -188,10 +189,34 @@
           <p data-en="A multi-tenant system: workspace, monitor, Boolean query, discovery, crawl, and Workers AI sentiment. It runs at reputation.orangecloud.vn.">Hệ thống đa tenant: workspace, monitor, truy vấn Boolean, discovery, crawl và phân loại cảm xúc bằng Workers AI. Đang chạy tại reputation.orangecloud.vn.</p>
           <p class="note" data-en="Public sources only. Not a covert surveillance tool.">Chỉ nguồn công khai. Không phải công cụ giám sát kín.</p>
           <div class="actions">
+            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
             <a class="btn btn-solid ext" href="https://reputation.orangecloud.vn/" target="_blank" rel="noopener noreferrer"><span data-en="Open site">Mở trang</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn ext" href="https://github.com/sycu8/reputation" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/#pulse"><span data-en="Back to the project list">Về danh sách dự án</span></a>
           </div>
+          <section class="architecture" id="architecture" aria-labelledby="arch-heading">
+  <div class="studio-head">
+    <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
+    <span class="source" data-en="Logical flow · 5 steps">Sơ đồ khái quát · 5 bước</span>
+  </div>
+  <p data-en="A monitor finds relevant mentions. A queue processes sources before AI evaluates sentiment for the dashboard.">Bộ theo dõi tìm bài viết liên quan. Hàng đợi xử lý từng nguồn trước khi AI phân tích sắc thái và hiển thị kết quả.</p>
+  <div class="flow">
+    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Monitor">Theo dõi</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Discovery">Tìm nguồn</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="Crawl queue">Hàng đợi</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Sentiment">Sắc thái</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>05</small><strong data-en="Dashboard">Thống kê</strong></button>
+  </div>
+  <div class="flow-tools">
+    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
+    <output aria-live="polite">01 / 05 · Theo dõi</output>
+  </div>
+  <div class="actions">
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/user.workers.queues.ai.browser/0001010202030304" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn" download href="/diagrams/pulsewatch.json" data-en="Download JSON">Tải JSON</a>
+  </div>
+  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+</section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>
             <article>

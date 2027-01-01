@@ -1,0 +1,80 @@
+{
+  "title": "Pregnancy Meal Planner",
+  "zone": "Orange Cloud",
+  "frame": false,
+  "prompt": "Select a stage and cuisine. The app presents seven days of meals and the corresponding shopping list.",
+  "options": [],
+  "template": -1,
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "browser",
+      "x": 100,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Preferences",
+      "desc": "Preferences",
+      "color": "#3072ca"
+    },
+    {
+      "id": "n1",
+      "type": "workers",
+      "x": 344,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Next.js",
+      "desc": "Next.js",
+      "color": "#f26619"
+    },
+    {
+      "id": "n2",
+      "type": "browser",
+      "x": 588,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Meal plan",
+      "desc": "Meal plan",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n3",
+      "type": "user",
+      "x": 832,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Shopping list",
+      "desc": "Shopping list",
+      "color": "#148477"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "a": "n0",
+      "b": "n1",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e1",
+      "a": "n1",
+      "b": "n2",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e2",
+      "a": "n2",
+      "b": "n3",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    }
+  ]
+}

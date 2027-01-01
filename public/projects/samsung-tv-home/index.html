@@ -146,8 +146,9 @@
       <nav id="site-nav" class="nav-links" aria-label="Trang" data-en-aria="Pages">
         <a href="/#projects" data-en="Projects">Dự án</a>
         <a href="/about/" data-en="About">Giới thiệu</a>
-        <a href="/status/" data-en="Status">Trạng thái</a>
-        <a href="/#faq" data-en="FAQ">Hỏi đáp</a>
+        <a href="/impact/" data-en="Impact">Tác động</a>
+        <a href="/#updates" data-en="Updates">Cập nhật</a>
+        <a href="/support/" data-en="Support">Đồng hành</a>
       </nav>
       <div class="nav-tools">
         <button
@@ -188,9 +189,31 @@
           <p data-en="Place five favourite apps alongside a clock, weather and calendar. Choose a set of wallpapers to rotate over time.">Đặt năm ứng dụng thường dùng cạnh đồng hồ, thời tiết và lịch. Chọn bộ ảnh nền để màn hình tự đổi theo thời gian.</p>
           <p class="note" data-en="Installed as a separate .wgt app, it leaves the TV firmware unchanged.">Ứng dụng cài riêng dưới dạng gói .wgt và giữ nguyên phần mềm hệ thống của TV.</p>
           <div class="actions">
+            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
             <a class="btn ext" href="https://github.com/sycu8/Customize-Samsung-TV" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/#samsung-tv-home"><span data-en="Back to the project list">Về danh sách dự án</span></a>
           </div>
+          <section class="architecture" id="architecture" aria-labelledby="arch-heading">
+  <div class="studio-head">
+    <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
+    <span class="source" data-en="Logical flow · 3 steps">Sơ đồ khái quát · 3 bước</span>
+  </div>
+  <p data-en="The TV launches a Tizen package. The home screen displays shortcuts for the viewer to select with the remote.">TV mở gói ứng dụng Tizen. Màn hình chính hiển thị các lối tắt để người xem chọn ứng dụng bằng điều khiển.</p>
+  <div class="flow">
+    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Samsung TV">TV Samsung</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Tizen web app">Ứng dụng Tizen</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="App shortcuts">Lối tắt</strong></button>
+  </div>
+  <div class="flow-tools">
+    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
+    <output aria-live="polite">01 / 03 · TV Samsung</output>
+  </div>
+  <div class="actions">
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/user.browser.custom/00010102" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn" download href="/diagrams/samsung-tv-home.json" data-en="Download JSON">Tải JSON</a>
+  </div>
+  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+</section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>
             <article>

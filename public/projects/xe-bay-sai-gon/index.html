@@ -146,8 +146,9 @@
       <nav id="site-nav" class="nav-links" aria-label="Trang" data-en-aria="Pages">
         <a href="/#projects" data-en="Projects">Dự án</a>
         <a href="/about/" data-en="About">Giới thiệu</a>
-        <a href="/status/" data-en="Status">Trạng thái</a>
-        <a href="/#faq" data-en="FAQ">Hỏi đáp</a>
+        <a href="/impact/" data-en="Impact">Tác động</a>
+        <a href="/#updates" data-en="Updates">Cập nhật</a>
+        <a href="/support/" data-en="Support">Đồng hành</a>
       </nav>
       <div class="nav-tools">
         <button
@@ -188,10 +189,33 @@
           <p data-en="Explore central Ho Chi Minh City, from Bitexco to Ba Son Bridge. Take delivery jobs or race through checkpoints as day turns to night.">Khám phá trung tâm TP.HCM qua những địa danh như Bitexco và cầu Ba Son. Bạn có thể nhận đơn giao hàng hoặc đua qua các chặng khi thành phố chuyển từ ngày sang đêm.</p>
           <p class="note" data-en="Buildings and vehicles are generated in code with Three.js.">Các tòa nhà và phương tiện được dựng bằng mã Three.js.</p>
           <div class="actions">
+            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
             <a class="btn btn-solid ext" href="https://roadster.orangecloud.vn/" target="_blank" rel="noopener noreferrer"><span data-en="Play now">Chơi ngay</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn ext" href="https://github.com/sycu8/Dao-choi-saigon" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/#xe-bay-sai-gon"><span data-en="Back to the project list">Về danh sách dự án</span></a>
           </div>
+          <section class="architecture" id="architecture" aria-labelledby="arch-heading">
+  <div class="studio-head">
+    <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
+    <span class="source" data-en="Logical flow · 4 steps">Sơ đồ khái quát · 4 bước</span>
+  </div>
+  <p data-en="A Worker delivers game files. Three.js renders the city on the device and updates the camera as the player steers.">Worker phân phối tệp trò chơi. Three.js dựng thành phố và cập nhật góc nhìn trên thiết bị theo thao tác lái xe.</p>
+  <div class="flow">
+    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Browser">Trình duyệt</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Static assets">Tệp tĩnh</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="Three.js">Three.js</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="3D scene">Cảnh 3D</strong></button>
+  </div>
+  <div class="flow-tools">
+    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
+    <output aria-live="polite">01 / 04 · Trình duyệt</output>
+  </div>
+  <div class="actions">
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/browser.workers.browser.user/000101020203" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn" download href="/diagrams/xe-bay-sai-gon.json" data-en="Download JSON">Tải JSON</a>
+  </div>
+  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+</section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>
             <article>

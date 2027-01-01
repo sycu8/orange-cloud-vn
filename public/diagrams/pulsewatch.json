@@ -1,0 +1,99 @@
+{
+  "title": "PulseWatch",
+  "zone": "Orange Cloud",
+  "frame": false,
+  "prompt": "A monitor finds relevant mentions. A queue processes sources before AI evaluates sentiment for the dashboard.",
+  "options": [],
+  "template": -1,
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "user",
+      "x": 100,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Monitor",
+      "desc": "Monitor",
+      "color": "#3072ca"
+    },
+    {
+      "id": "n1",
+      "type": "workers",
+      "x": 344,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Discovery",
+      "desc": "Discovery",
+      "color": "#f26619"
+    },
+    {
+      "id": "n2",
+      "type": "queues",
+      "x": 588,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Crawl queue",
+      "desc": "Crawl queue",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n3",
+      "type": "ai",
+      "x": 832,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Sentiment",
+      "desc": "Sentiment",
+      "color": "#148477"
+    },
+    {
+      "id": "n4",
+      "type": "browser",
+      "x": 1076,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Dashboard",
+      "desc": "Dashboard",
+      "color": "#3072ca"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "a": "n0",
+      "b": "n1",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e1",
+      "a": "n1",
+      "b": "n2",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e2",
+      "a": "n2",
+      "b": "n3",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
+      "a": "n3",
+      "b": "n4",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    }
+  ]
+}

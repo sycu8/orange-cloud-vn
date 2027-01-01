@@ -1,0 +1,61 @@
+{
+  "title": "CF Ready",
+  "zone": "Orange Cloud",
+  "frame": false,
+  "prompt": "The CLI reads repository settings and reports checks to complete before deployment.",
+  "options": [],
+  "template": -1,
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "github",
+      "x": 100,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Repository",
+      "desc": "Repository",
+      "color": "#3072ca"
+    },
+    {
+      "id": "n1",
+      "type": "user",
+      "x": 344,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "CF Ready CLI",
+      "desc": "CF Ready CLI",
+      "color": "#f26619"
+    },
+    {
+      "id": "n2",
+      "type": "docs",
+      "x": 588,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Report",
+      "desc": "Report",
+      "color": "#7859cc"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "a": "n0",
+      "b": "n1",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e1",
+      "a": "n1",
+      "b": "n2",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    }
+  ]
+}

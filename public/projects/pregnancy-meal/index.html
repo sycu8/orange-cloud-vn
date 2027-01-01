@@ -6,12 +6,12 @@
     <title data-en="Pregnancy Meal Planner · Orange Cloud">Pregnancy Meal Planner · Orange Cloud</title>
     <meta
       name="description"
-      content="Thực đơn Việt 7 ngày cho thai kỳ. Miễn phí. Lưu trên máy người dùng. Dự án cá nhân, không phải ấn phẩm của Cloudflare, Inc."
-      data-en="A free 7-day Vietnamese pregnancy meal plan. Stored on the user's device. A personal project, not a publication of Cloudflare, Inc."
+      content="Lên thực đơn bảy ngày cho mẹ khi mang thai và trong năm đầu sau sinh. Dự án cá nhân, không phải ấn phẩm của Cloudflare, Inc."
+      data-en="Plan a week of meals during pregnancy and the first year after birth. A personal project, not a publication of Cloudflare, Inc."
     />
     <meta name="theme-color" content="#100e0c" id="theme-color" />
     <meta property="og:title" content="Pregnancy Meal Planner · Orange Cloud" data-en="Pregnancy Meal Planner · Orange Cloud" />
-    <meta property="og:description" content="Thực đơn Việt 7 ngày cho thai kỳ. Miễn phí. Lưu trên máy người dùng." data-en="A free 7-day Vietnamese pregnancy meal plan. Stored on the user's device." />
+    <meta property="og:description" content="Lên thực đơn bảy ngày cho mẹ khi mang thai và trong năm đầu sau sinh." data-en="Plan a week of meals during pregnancy and the first year after birth." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://orangecloud.vn/projects/pregnancy-meal/" />
     <meta property="og:locale" content="vi_VN" />
@@ -100,7 +100,7 @@
               "@id": "https://orangecloud.vn/#person"
             },
             "dateModified": "2027-01-01",
-            "description": "A free 7-day Vietnamese pregnancy meal plan. Stored on the user's device."
+            "description": "Plan a week of meals during pregnancy and the first year after birth."
           },
           {
             "@type": "FAQPage",
@@ -119,7 +119,7 @@
                 "name": "Pregnancy Meal Planner là gì?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Thực đơn Việt 7 ngày cho thai kỳ. Miễn phí. Lưu trên máy người dùng."
+                  "text": "Lên thực đơn bảy ngày cho mẹ khi mang thai và trong năm đầu sau sinh."
                 }
               },
               {
@@ -127,7 +127,7 @@
                 "name": "What is Pregnancy Meal Planner?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "A free 7-day Vietnamese pregnancy meal plan. Stored on the user's device."
+                  "text": "Plan a week of meals during pregnancy and the first year after birth."
                 }
               }
             ]
@@ -146,8 +146,9 @@
       <nav id="site-nav" class="nav-links" aria-label="Trang" data-en-aria="Pages">
         <a href="/#projects" data-en="Projects">Dự án</a>
         <a href="/about/" data-en="About">Giới thiệu</a>
-        <a href="/status/" data-en="Status">Trạng thái</a>
-        <a href="/#faq" data-en="FAQ">Hỏi đáp</a>
+        <a href="/impact/" data-en="Impact">Tác động</a>
+        <a href="/#updates" data-en="Updates">Cập nhật</a>
+        <a href="/support/" data-en="Support">Đồng hành</a>
       </nav>
       <div class="nav-tools">
         <button
@@ -184,19 +185,42 @@
           <p class="notice" data-en="A personal project. This is not a publication of Cloudflare, Inc. Not affiliated with Cloudflare, Inc.">
             Dự án cá nhân. Đây không phải ấn phẩm của Cloudflare, Inc. Không liên kết với Cloudflare, Inc.
           </p>
-          <p class="lede" data-en="A free 7-day Vietnamese pregnancy meal plan. Stored on the user's device.">Thực đơn Việt 7 ngày cho thai kỳ. Miễn phí. Lưu trên máy người dùng.</p>
+          <p class="lede" data-en="Plan a week of meals during pregnancy and the first year after birth.">Lên thực đơn bảy ngày cho mẹ khi mang thai và trong năm đầu sau sinh.</p>
           <p data-en="A multi-step planner with a shopping list and notes for common conditions. The Vietnamese edition runs at pregnancymeal.tips/vi. The first version does not require an account.">Lập thực đơn nhiều bước, danh sách đi chợ và ghi chú tình trạng thường gặp. Bản tiếng Việt đang chạy tại pregnancymeal.tips/vi. Bản đầu không yêu cầu tài khoản.</p>
           <p class="note" data-en="For reference only. Not medical advice. Profiles stay in localStorage.">Chỉ để tham khảo. Không phải tư vấn y tế. Hồ sơ lưu localStorage.</p>
           <div class="actions">
+            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
             <a class="btn btn-solid ext" href="https://pregnancymeal.tips/" target="_blank" rel="noopener noreferrer"><span data-en="Open site">Mở trang</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn ext" href="https://pregnancymeal.tips/vi" target="_blank" rel="noopener noreferrer"><span data-en="Vietnamese edition">Bản tiếng Việt</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/#meal"><span data-en="Back to the project list">Về danh sách dự án</span></a>
           </div>
+          <section class="architecture" id="architecture" aria-labelledby="arch-heading">
+  <div class="studio-head">
+    <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
+    <span class="source" data-en="Logical flow · 4 steps">Sơ đồ khái quát · 4 bước</span>
+  </div>
+  <p data-en="Select a stage and cuisine. The app presents seven days of meals and the corresponding shopping list.">Chọn giai đoạn và khẩu vị. Ứng dụng hiển thị thực đơn bảy ngày và danh sách nguyên liệu cần mua.</p>
+  <div class="flow">
+    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Preferences">Tùy chọn</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Next.js">Next.js</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="Meal plan">Thực đơn</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Shopping list">Danh sách mua</strong></button>
+  </div>
+  <div class="flow-tools">
+    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
+    <output aria-live="polite">01 / 04 · Tùy chọn</output>
+  </div>
+  <div class="actions">
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/browser.workers.browser.user/000101020203" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn" download href="/diagrams/pregnancy-meal.json" data-en="Download JSON">Tải JSON</a>
+  </div>
+  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+</section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>
             <article>
               <h3 data-en="What is Pregnancy Meal Planner?">Pregnancy Meal Planner là gì?</h3>
-              <p data-en="A free 7-day Vietnamese pregnancy meal plan. Stored on the user's device.">Thực đơn Việt 7 ngày cho thai kỳ. Miễn phí. Lưu trên máy người dùng.</p>
+              <p data-en="Plan a week of meals during pregnancy and the first year after birth.">Lên thực đơn bảy ngày cho mẹ khi mang thai và trong năm đầu sau sinh.</p>
             </article>
           </section>
         </div>

@@ -436,3 +436,50 @@ async function loadStatus() {
 }
 
 loadStatus();
+
+function openArchive() {
+  const panel = document.getElementById(hashTargetId());
+  if (panel?.matches("details.archive")) panel.open = true;
+}
+openArchive();
+window.addEventListener("hashchange",openArchive);
+if (statusBar) setInterval(() => { if (!document.hidden) loadStatus(); }, 300000);
+
+const architecture = document.querySelector(".architecture");
+if (architecture) {
+  const nodes = [...architecture.querySelectorAll(".node")];
+  const run = architecture.querySelector("[data-run]");
+  const output = architecture.querySelector("output");
+  let step = 0;
+  let timer;
+  function showStep(i) {
+    step = i;
+    nodes.forEach((n, index) => {
+      n.setAttribute("aria-pressed", String(index === step));
+      n.classList.toggle("passed", index < step);
+    });
+    const path = nodes.slice(Math.max(0,i-1),i+1).map(n => n.querySelector("strong").textContent);
+    output.textContent = "0"+(step+1)+" / 0"+nodes.length+" · "+path.join(" → ");
+  }
+  function setPlayback(active) {
+    clearInterval(timer);
+    timer = null;
+    run.dataset.vi = active ? "Tạm dừng" : "Chạy mô phỏng";
+    run.dataset.en = active ? "Pause" : "Run flow";
+    run.textContent = currentLang() === "en" ? run.dataset.en : run.dataset.vi;
+    if (!active) return;
+    if (step === nodes.length - 1) showStep(0);
+    timer = setInterval(() => {
+      showStep(step + 1);
+      if (step === nodes.length - 1) setPlayback(false);
+    }, 1450);
+  }
+  nodes.forEach((node, index) => node.addEventListener("click", () => {
+    setPlayback(false);
+    showStep(index);
+  }));
+  new MutationObserver(() => showStep(step)).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  showStep(0);
+  run.addEventListener("click", () => setPlayback(!timer));
+  document.addEventListener("visibilitychange", () => {if (document.hidden) setPlayback(false)});
+}

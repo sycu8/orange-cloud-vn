@@ -1,0 +1,80 @@
+{
+  "title": "Kiểm tra phủ edge",
+  "zone": "Orange Cloud",
+  "frame": false,
+  "prompt": "The Worker queries multiple public DNS resolvers and returns their records for comparison.",
+  "options": [],
+  "template": -1,
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "browser",
+      "x": 100,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Hostname",
+      "desc": "Hostname",
+      "color": "#3072ca"
+    },
+    {
+      "id": "n1",
+      "type": "workers",
+      "x": 344,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Edge checker",
+      "desc": "Edge checker",
+      "color": "#f26619"
+    },
+    {
+      "id": "n2",
+      "type": "dns",
+      "x": 588,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "DNS resolvers",
+      "desc": "DNS resolvers",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n3",
+      "type": "browser",
+      "x": 832,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Comparison",
+      "desc": "Comparison",
+      "color": "#148477"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "a": "n0",
+      "b": "n1",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e1",
+      "a": "n1",
+      "b": "n2",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e2",
+      "a": "n2",
+      "b": "n3",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    }
+  ]
+}
