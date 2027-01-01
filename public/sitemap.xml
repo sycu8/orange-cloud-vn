@@ -8,6 +8,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/" />
   </url>
   <url>
+    <loc>https://orangecloud.vn/foundation/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/foundation/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/foundation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/foundation/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/journey/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/journey/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/journey/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/journey/" />
+  </url>
+  <url>
     <loc>https://orangecloud.vn/about/</loc>
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/about/" />
@@ -202,13 +216,6 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/cloudflare-f5/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/cloudflare-f5/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/cloudflare-f5/" />
-  </url>
-  <url>
-    <loc>https://orangecloud.vn/projects/drivewave/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/drivewave/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/drivewave/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/drivewave/" />
   </url>
   <url>
     <loc>https://orangecloud.vn/projects/xe-bay-sai-gon/</loc>

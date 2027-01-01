@@ -8,47 +8,69 @@
   "nodes": [
     {
       "id": "n0",
-      "type": "browser",
-      "x": 100,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Product submission",
-      "desc": "Product submission",
+      "type": "user",
+      "x": 80,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Sign in",
+      "desc": "The maker authenticates with a passkey before submitting a launch.",
       "color": "#3072ca"
     },
     {
       "id": "n1",
       "type": "workers",
-      "x": 344,
-      "y": 180,
-      "w": 180,
-      "h": 110,
+      "x": 390,
+      "y": 220,
+      "w": 194,
+      "h": 120,
       "name": "Launch API",
-      "desc": "Launch API",
+      "desc": "The Hono API accepts the product name, description, link and promotional assets.",
       "color": "#f26619"
     },
     {
       "id": "n2",
       "type": "d1",
-      "x": 588,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "D1",
-      "desc": "D1",
+      "x": 700,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "D1 record",
+      "desc": "D1 holds product details and review status to determine what can be listed.",
       "color": "#7859cc"
     },
     {
       "id": "n3",
-      "type": "browser",
-      "x": 832,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Discovery",
-      "desc": "Discovery",
+      "type": "r2",
+      "x": 700,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "R2 assets",
+      "desc": "Launch assets live in object storage so the product page can load them separately.",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n4",
+      "type": "decision",
+      "x": 1010,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Human review",
+      "desc": "A reviewer checks the listing and its assets before allowing publication.",
       "color": "#148477"
+    },
+    {
+      "id": "n5",
+      "type": "users",
+      "x": 1320,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Discovery",
+      "desc": "Visitors open an approved listing, try the product and leave feedback for its maker.",
+      "color": "#3072ca"
     }
   ],
   "edges": [
@@ -56,7 +78,7 @@
       "id": "e0",
       "a": "n0",
       "b": "n1",
-      "label": "",
+      "label": "01 → 02",
       "dash": false,
       "color": "#64758c"
     },
@@ -64,15 +86,39 @@
       "id": "e1",
       "a": "n1",
       "b": "n2",
-      "label": "",
+      "label": "02 → 03",
       "dash": false,
       "color": "#64758c"
     },
     {
       "id": "e2",
-      "a": "n2",
+      "a": "n1",
       "b": "n3",
-      "label": "",
+      "label": "02 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
+      "a": "n2",
+      "b": "n4",
+      "label": "03 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e4",
+      "a": "n3",
+      "b": "n4",
+      "label": "04 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e5",
+      "a": "n4",
+      "b": "n5",
+      "label": "05 → 06",
       "dash": false,
       "color": "#64758c"
     }

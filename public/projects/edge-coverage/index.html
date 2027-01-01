@@ -189,7 +189,7 @@
           <p data-en="The page shows DNS records, compares public resolvers, scans Certificate Transparency names, and names the CDN from CNAME, headers, and ASN. The notes are informational.">Trang hiện bản ghi DNS, đối chiếu resolver công khai, quét tên từ Certificate Transparency, rồi gọi tên CDN bằng CNAME, header và ASN. Ghi chú chỉ mang tính tham khảo.</p>
           <p class="note" data-en="A personal project. This is not a publication of Cloudflare, Inc. Not affiliated with Cloudflare, Inc.">Dự án cá nhân. Đây không phải ấn phẩm của Cloudflare, Inc. Không liên kết với Cloudflare, Inc.</p>
           <div class="actions">
-            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
+            <a class="btn" href="#architecture" data-en="How it works ↓">Cách hoạt động ↓</a>
             <a class="btn btn-solid ext" href="https://lookup.orangecloud.vn/" target="_blank" rel="noopener noreferrer"><span data-en="Open lookup.orangecloud.vn">Mở lookup.orangecloud.vn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/tools/edge-coverage/"><span data-en="Open the check">Mở trang kiểm tra</span></a>
             <a class="btn ext" href="https://github.com/sycu8/orange-cloud-vn" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
@@ -198,24 +198,58 @@
           <section class="architecture" id="architecture" aria-labelledby="arch-heading">
   <div class="studio-head">
     <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
-    <span class="source" data-en="Logical flow · 4 steps">Sơ đồ khái quát · 4 bước</span>
+    <span class="source" data-en="Select any of the 6 steps">Chọn một trong 6 bước</span>
   </div>
   <p data-en="The Worker queries multiple public DNS resolvers and returns their records for comparison.">Worker hỏi nhiều trình phân giải DNS công khai rồi trả về các bản ghi để đối chiếu.</p>
   <div class="flow">
-    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Hostname">Tên miền</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Edge checker">Kiểm tra edge</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="DNS resolvers">Phân giải DNS</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Comparison">So sánh</strong></button>
+    <svg class="wires" aria-hidden="true" width="100%" height="100%">
+      <defs><marker id="tip-base" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker><marker id="tip-lit" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+      <path data-from="0" data-to="1" />
+      <path data-from="0" data-to="2" />
+      <path data-from="1" data-to="3" />
+      <path data-from="2" data-to="3" />
+      <path data-from="3" data-to="4" />
+      <path data-from="4" data-to="5" />
+    </svg>
+    <div class="stage"><button class="node" type="button" aria-pressed="true" aria-controls="detail-0">
+      <small>01</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="Public hostname">Tên miền công khai</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-1">
+      <small>02</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 19a5 5 0 0 1 0-10a6 6 0 0 1 12 1a4.5 4.5 0 0 1 0 9Z"/></svg><strong data-en="DNS records">Bản ghi DNS</strong>
+    </button><button class="node" type="button" aria-pressed="false" aria-controls="detail-2">
+      <small>03</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h10l4 4v16H5ZM14 2v6h5M9 12h6M9 16h4"/></svg><strong data-en="Certificate logs">Nhật ký chứng chỉ</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-3">
+      <small>04</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg><strong data-en="Combine signals">Ghép tín hiệu</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-4">
+      <small>05</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12ZM8 12l3 3 5-6"/></svg><strong data-en="Infer CDN">Ước đoán CDN</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-5">
+      <small>06</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="Inspect evidence">Đọc kết quả</strong>
+    </button></div>
   </div>
-  <div class="flow-tools">
-    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
-    <output aria-live="polite">01 / 04 · Tên miền</output>
+  <div class="flow-card">
+    <div aria-live="polite" aria-atomic="true">
+      <output>01 / 06 · Tên miền công khai</output>
+      <p class="step-detail" id="detail-0" data-en="Enter a public hostname and leave out URL paths and private query parameters.">Nhập tên miền công khai cần kiểm tra. Bỏ phần đường dẫn và tham số riêng tư.</p>
+      <p class="step-detail" id="detail-1" data-en="Compare A, AAAA and CNAME records from multiple public resolvers.">Đối chiếu A, AAAA và CNAME mà các trình phân giải công khai trả về.</p>
+      <p class="step-detail" id="detail-2" data-en="Certificate transparency data adds names previously seen on public certificates.">Dữ liệu minh bạch chứng chỉ bổ sung tên miền từng xuất hiện trên chứng chỉ công khai.</p>
+      <p class="step-detail" id="detail-3" data-en="The Worker compares names and addresses with network signals such as ASN and HTTP headers.">Worker đối chiếu tên và địa chỉ tìm được với dấu hiệu mạng như ASN và tiêu đề HTTP.</p>
+      <p class="step-detail" id="detail-4" data-en="Matching signals help identify a provider. A single record can be misleading.">Nhiều dấu hiệu trùng nhau giúp nhận diện nhà cung cấp. Một bản ghi đơn lẻ có thể gây nhầm.</p>
+      <p class="step-detail" id="detail-5" data-en="Inspect the evidence per hostname. Results reflect only what was publicly observable.">Xem bằng chứng theo tên miền. Kết quả chỉ phản ánh những gì quan sát được từ bên ngoài.</p>
+    </div>
+    <div class="flow-tools">
+      <button type="button" class="btn" data-prev aria-label="Bước trước" data-en-aria="Previous step">←</button>
+      <button type="button" class="btn" data-run data-en="Play walkthrough">Xem từng bước</button>
+      <button type="button" class="btn" data-next aria-label="Bước tiếp" data-en-aria="Next step">→</button>
+    </div>
   </div>
   <div class="actions">
-    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/browser.workers.dns.browser/000101020203" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/browser.dns.docs.workers.decision.browser/000100020103020303040405" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
     <a class="btn" download href="/diagrams/edge-coverage.json" data-en="Download JSON">Tải JSON</a>
   </div>
-  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+  <p class="source" data-en="The link opens the connections and service types. Import the JSON in draw.fyi for the original layout, names and explanations.">Liên kết mở các thành phần và đường nối. Nhập tệp JSON vào draw.fyi để giữ bố cục, tên và diễn giải từng bước.</p>
 </section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>

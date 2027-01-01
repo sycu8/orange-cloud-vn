@@ -189,32 +189,65 @@
           <p data-en="Choose a GitHub repository, describe a change and review the diff before opening a pull request.">Chọn một kho GitHub, mô tả thay đổi cần thực hiện và xem từng dòng mã được sửa trước khi mở pull request.</p>
           <p class="note" data-en="The open-source project includes instructions for deploying to your own Cloudflare account.">Bản mã nguồn mở có hướng dẫn tự triển khai trên tài khoản Cloudflare của bạn.</p>
           <div class="actions">
-            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
+            <a class="btn" href="#architecture" data-en="How it works ↓">Cách hoạt động ↓</a>
             <a class="btn ext" href="https://github.com/sycu8/ai-coding-workspace" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/#orange-code"><span data-en="Back to the project list">Về danh sách dự án</span></a>
           </div>
           <section class="architecture" id="architecture" aria-labelledby="arch-heading">
   <div class="studio-head">
     <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
-    <span class="source" data-en="Logical flow · 5 steps">Sơ đồ khái quát · 5 bước</span>
+    <span class="source" data-en="Select any of the 6 steps">Chọn một trong 6 bước</span>
   </div>
   <p data-en="The assistant reads code and routes context through AI Gateway. You review the diff and tests before deciding whether to open a pull request.">Trợ lý đọc mã và gửi ngữ cảnh qua AI Gateway. Bạn kiểm tra bản sửa, chạy thử và quyết định có mở pull request hay không.</p>
   <div class="flow">
-    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Repository">Kho mã</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Workspace">Không gian làm việc</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="AI Gateway">AI Gateway</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Coding model">Mô hình lập trình</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>05</small><strong data-en="Pull request">Pull request</strong></button>
+    <svg class="wires" aria-hidden="true" width="100%" height="100%">
+      <defs><marker id="tip-base" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker><marker id="tip-lit" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+      <path data-from="0" data-to="1" />
+      <path data-from="1" data-to="2" />
+      <path data-from="2" data-to="3" />
+      <path data-from="2" data-to="4" />
+      <path data-from="3" data-to="5" />
+      <path data-from="4" data-to="5" />
+    </svg>
+    <div class="stage"><button class="node" type="button" aria-pressed="true" aria-controls="detail-0">
+      <small>01</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h10l4 4v16H5ZM14 2v6h5M9 12h6M9 16h4"/></svg><strong data-en="Select repo">Chọn kho mã</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-1">
+      <small>02</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg><strong data-en="Workspace">Không gian làm việc</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-2">
+      <small>03</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4ZM18 2v6M15 5h6"/></svg><strong data-en="AI Gateway">AI Gateway</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-3">
+      <small>04</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4ZM18 2v6M15 5h6"/></svg><strong data-en="Proposed diff">Bản sửa đề xuất</strong>
+    </button><button class="node" type="button" aria-pressed="false" aria-controls="detail-4">
+      <small>05</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="Test run">Chạy kiểm thử</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-5">
+      <small>06</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h10l4 4v16H5ZM14 2v6h5M9 12h6M9 16h4"/></svg><strong data-en="Review and open PR">Duyệt và mở PR</strong>
+    </button></div>
   </div>
-  <div class="flow-tools">
-    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
-    <output aria-live="polite">01 / 05 · Kho mã</output>
+  <div class="flow-card">
+    <div aria-live="polite" aria-atomic="true">
+      <output>01 / 06 · Chọn kho mã</output>
+      <p class="step-detail" id="detail-0" data-en="Choose a repository and branch, then describe the expected behavior and how to test it.">Mở kho mã và nhánh làm việc, rồi nêu hành vi cần thay đổi và cách kiểm tra.</p>
+      <p class="step-detail" id="detail-1" data-en="The assistant reads relevant files to locate the code that needs to change.">Trợ lý đọc các tệp liên quan để xác định phần mã cần sửa.</p>
+      <p class="step-detail" id="detail-2" data-en="The gateway routes the task and its context to a suitable coding model.">Yêu cầu kèm ngữ cảnh được chuyển đến mô hình phù hợp với tác vụ lập trình.</p>
+      <p class="step-detail" id="detail-3" data-en="The model proposes changes. Inspect added and removed lines for unintended edits.">Mô hình đề xuất thay đổi. Xem từng dòng thêm và xóa để phát hiện sửa ngoài phạm vi.</p>
+      <p class="step-detail" id="detail-4" data-en="Run the changes in isolation and compare the result with the expected behavior.">Chạy thử bản sửa trong môi trường riêng và đối chiếu kết quả với hành vi mong đợi.</p>
+      <p class="step-detail" id="detail-5" data-en="Review the diff alongside the tests. Decide whether to revise the patch or open a pull request.">Đọc cả bản sửa lẫn kết quả kiểm thử. Bạn quyết định sửa tiếp hay mở pull request.</p>
+    </div>
+    <div class="flow-tools">
+      <button type="button" class="btn" data-prev aria-label="Bước trước" data-en-aria="Previous step">←</button>
+      <button type="button" class="btn" data-run data-en="Play walkthrough">Xem từng bước</button>
+      <button type="button" class="btn" data-next aria-label="Bước tiếp" data-en-aria="Next step">→</button>
+    </div>
   </div>
   <div class="actions">
-    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/github.workers.aig.model.github/0001010202030304" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/github.workers.aig.model.sandbox.github/000101020203020403050405" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
     <a class="btn" download href="/diagrams/orange-code.json" data-en="Download JSON">Tải JSON</a>
   </div>
-  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+  <p class="source" data-en="The link opens the connections and service types. Import the JSON in draw.fyi for the original layout, names and explanations.">Liên kết mở các thành phần và đường nối. Nhập tệp JSON vào draw.fyi để giữ bố cục, tên và diễn giải từng bước.</p>
 </section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>

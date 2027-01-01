@@ -8,47 +8,80 @@
   "nodes": [
     {
       "id": "n0",
-      "type": "browser",
-      "x": 100,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Browser",
-      "desc": "Browser",
+      "type": "workers",
+      "x": 80,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Load game",
+      "desc": "A Worker serves JavaScript and static assets so the browser can start the game.",
       "color": "#3072ca"
     },
     {
       "id": "n1",
-      "type": "workers",
-      "x": 344,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Static assets",
-      "desc": "Static assets",
+      "type": "browser",
+      "x": 390,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "Build the city",
+      "desc": "Three.js builds streets, landmarks and vehicles in a three-dimensional scene.",
       "color": "#f26619"
     },
     {
       "id": "n2",
-      "type": "browser",
-      "x": 588,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Three.js",
-      "desc": "Three.js",
-      "color": "#7859cc"
+      "type": "user",
+      "x": 390,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "Read controls",
+      "desc": "The browser reads keyboard input for steering and speed.",
+      "color": "#f26619"
     },
     {
       "id": "n3",
-      "type": "user",
-      "x": 832,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "3D scene",
-      "desc": "3D scene",
+      "type": "browser",
+      "x": 700,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Update position",
+      "desc": "Each frame updates the vehicle position in the city from the steering input.",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n4",
+      "type": "decision",
+      "x": 1010,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "Check waypoint",
+      "desc": "The game checks whether the vehicle has reached its mission waypoint.",
       "color": "#148477"
+    },
+    {
+      "id": "n5",
+      "type": "custom",
+      "x": 1010,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "Camera view",
+      "desc": "The camera follows the vehicle to keep the direction of travel in view.",
+      "color": "#148477"
+    },
+    {
+      "id": "n6",
+      "type": "browser",
+      "x": 1320,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Next frame",
+      "desc": "The player sees the updated scene and mission progress before steering again.",
+      "color": "#3072ca"
     }
   ],
   "edges": [
@@ -56,23 +89,63 @@
       "id": "e0",
       "a": "n0",
       "b": "n1",
-      "label": "",
+      "label": "01 → 02",
       "dash": false,
       "color": "#64758c"
     },
     {
       "id": "e1",
-      "a": "n1",
+      "a": "n0",
       "b": "n2",
-      "label": "",
+      "label": "01 → 03",
       "dash": false,
       "color": "#64758c"
     },
     {
       "id": "e2",
+      "a": "n1",
+      "b": "n3",
+      "label": "02 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
       "a": "n2",
       "b": "n3",
-      "label": "",
+      "label": "03 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e4",
+      "a": "n3",
+      "b": "n4",
+      "label": "04 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e5",
+      "a": "n3",
+      "b": "n5",
+      "label": "04 → 06",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e6",
+      "a": "n4",
+      "b": "n6",
+      "label": "05 → 07",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e7",
+      "a": "n5",
+      "b": "n6",
+      "label": "06 → 07",
       "dash": false,
       "color": "#64758c"
     }

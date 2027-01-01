@@ -9,46 +9,68 @@
     {
       "id": "n0",
       "type": "browser",
-      "x": 100,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Hostname",
-      "desc": "Hostname",
+      "x": 80,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Public hostname",
+      "desc": "Enter a public hostname and leave out URL paths and private query parameters.",
       "color": "#3072ca"
     },
     {
       "id": "n1",
-      "type": "workers",
-      "x": 344,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Edge checker",
-      "desc": "Edge checker",
+      "type": "dns",
+      "x": 390,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "DNS records",
+      "desc": "Compare A, AAAA and CNAME records from multiple public resolvers.",
       "color": "#f26619"
     },
     {
       "id": "n2",
-      "type": "dns",
-      "x": 588,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "DNS resolvers",
-      "desc": "DNS resolvers",
-      "color": "#7859cc"
+      "type": "docs",
+      "x": 390,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "Certificate logs",
+      "desc": "Certificate transparency data adds names previously seen on public certificates.",
+      "color": "#f26619"
     },
     {
       "id": "n3",
-      "type": "browser",
-      "x": 832,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Comparison",
-      "desc": "Comparison",
+      "type": "workers",
+      "x": 700,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Combine signals",
+      "desc": "The Worker compares names and addresses with network signals such as ASN and HTTP headers.",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n4",
+      "type": "decision",
+      "x": 1010,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Infer CDN",
+      "desc": "Matching signals help identify a provider. A single record can be misleading.",
       "color": "#148477"
+    },
+    {
+      "id": "n5",
+      "type": "browser",
+      "x": 1320,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Inspect evidence",
+      "desc": "Inspect the evidence per hostname. Results reflect only what was publicly observable.",
+      "color": "#3072ca"
     }
   ],
   "edges": [
@@ -56,23 +78,47 @@
       "id": "e0",
       "a": "n0",
       "b": "n1",
-      "label": "",
+      "label": "01 → 02",
       "dash": false,
       "color": "#64758c"
     },
     {
       "id": "e1",
-      "a": "n1",
+      "a": "n0",
       "b": "n2",
-      "label": "",
+      "label": "01 → 03",
       "dash": false,
       "color": "#64758c"
     },
     {
       "id": "e2",
+      "a": "n1",
+      "b": "n3",
+      "label": "02 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
       "a": "n2",
       "b": "n3",
-      "label": "",
+      "label": "03 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e4",
+      "a": "n3",
+      "b": "n4",
+      "label": "04 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e5",
+      "a": "n4",
+      "b": "n5",
+      "label": "05 → 06",
       "dash": false,
       "color": "#64758c"
     }

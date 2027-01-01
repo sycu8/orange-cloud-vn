@@ -189,31 +189,69 @@
           <p data-en="Start with a symptom such as lost sessions or errors after idle time. Follow the guide to check cookies, backend connections and OneConnect settings.">Chọn triệu chứng như mất phiên đăng nhập hoặc lỗi sau một khoảng nghỉ. Hướng dẫn giúp bạn lần theo cookie, kết nối đến máy chủ và các thiết lập OneConnect.</p>
           <p class="note" data-en="An independent English-language guide with examples for LTM and Advanced WAF.">Tài liệu độc lập bằng tiếng Anh, có ví dụ cho LTM và Advanced WAF.</p>
           <div class="actions">
-            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
+            <a class="btn" href="#architecture" data-en="How it works ↓">Cách hoạt động ↓</a>
             <a class="btn btn-solid ext" href="https://f5-n-cf.orangecloud.vn/" target="_blank" rel="noopener noreferrer"><span data-en="Open guide">Xem hướng dẫn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/#cloudflare-f5"><span data-en="Back to the project list">Về danh sách dự án</span></a>
           </div>
           <section class="architecture" id="architecture" aria-labelledby="arch-heading">
   <div class="studio-head">
     <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
-    <span class="source" data-en="Logical flow · 4 steps">Sơ đồ khái quát · 4 bước</span>
+    <span class="source" data-en="Select any of the 7 steps">Chọn một trong 7 bước</span>
   </div>
   <p data-en="In this example, WAF inspects a request before BIG-IP selects a backend. To diagnose a lost session, compare its cookie with the selected backend.">Trong mô hình minh họa, WAF kiểm tra yêu cầu trước khi BIG-IP chọn máy chủ. Khi mất phiên, hãy đối chiếu cookie với máy chủ được chọn.</p>
   <div class="flow">
-    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Browser">Trình duyệt</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Cloudflare WAF">Cloudflare WAF</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="F5 BIG-IP">F5 BIG-IP</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Application">Ứng dụng</strong></button>
+    <svg class="wires" aria-hidden="true" width="100%" height="100%">
+      <defs><marker id="tip-base" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker><marker id="tip-lit" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+      <path data-from="0" data-to="1" />
+      <path data-from="1" data-to="2" />
+      <path data-from="1" data-to="3" />
+      <path data-from="2" data-to="4" />
+      <path data-from="3" data-to="5" />
+      <path data-from="4" data-to="6" />
+      <path data-from="5" data-to="6" />
+    </svg>
+    <div class="stage"><button class="node" type="button" aria-pressed="true" aria-controls="detail-0">
+      <small>01</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="HTTPS request">Yêu cầu HTTPS</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-1">
+      <small>02</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12ZM8 12l3 3 5-6"/></svg><strong data-en="Cloudflare WAF">Cloudflare WAF</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-2">
+      <small>03</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 19a5 5 0 0 1 0-10a6 6 0 0 1 12 1a4.5 4.5 0 0 1 0 9Z"/></svg><strong data-en="Valid cookie">Có cookie hợp lệ</strong>
+    </button><button class="node" type="button" aria-pressed="false" aria-controls="detail-3">
+      <small>04</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 19a5 5 0 0 1 0-10a6 6 0 0 1 12 1a4.5 4.5 0 0 1 0 9Z"/></svg><strong data-en="No binding">Chưa có liên kết</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-4">
+      <small>05</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 19a5 5 0 0 1 0-10a6 6 0 0 1 12 1a4.5 4.5 0 0 1 0 9Z"/></svg><strong data-en="Original member">Máy chủ cũ</strong>
+    </button><button class="node" type="button" aria-pressed="false" aria-controls="detail-5">
+      <small>06</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 19a5 5 0 0 1 0-10a6 6 0 0 1 12 1a4.5 4.5 0 0 1 0 9Z"/></svg><strong data-en="Selected member">Máy chủ được chọn</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-6">
+      <small>07</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="Verify session">Đối chiếu phiên</strong>
+    </button></div>
   </div>
-  <div class="flow-tools">
-    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
-    <output aria-live="polite">01 / 04 · Trình duyệt</output>
+  <div class="flow-card">
+    <div aria-live="polite" aria-atomic="true">
+      <output>01 / 07 · Yêu cầu HTTPS</output>
+      <p class="step-detail" id="detail-0" data-en="In this example the browser sends a follow-up request in a signed-in session.">Trong ví dụ này, trình duyệt gửi yêu cầu tiếp theo của một phiên đã đăng nhập.</p>
+      <p class="step-detail" id="detail-1" data-en="Cloudflare terminates TLS and inspects the request. Only allowed traffic reaches BIG-IP.">Cloudflare kết thúc TLS và kiểm tra yêu cầu. Chỉ yêu cầu được phép mới tới BIG-IP.</p>
+      <p class="step-detail" id="detail-2" data-en="BIG-IP reads the persistence cookie to identify the previous pool member.">BIG-IP đọc cookie duy trì phiên để tìm lại máy chủ đã phục vụ người dùng.</p>
+      <p class="step-detail" id="detail-3" data-en="Without a persistence binding, BIG-IP chooses a member using its balancing policy.">Khi thiếu thông tin duy trì phiên, BIG-IP chọn máy chủ theo chính sách cân bằng tải.</p>
+      <p class="step-detail" id="detail-4" data-en="The original member can recover a session that still exists in local memory.">Máy chủ cũ có thể tìm lại phiên nếu trạng thái vẫn còn trong bộ nhớ cục bộ.</p>
+      <p class="step-detail" id="detail-5" data-en="If the selected member changes, check whether the servers share session storage.">Nếu máy chủ thay đổi, kiểm tra xem các máy có dùng chung kho phiên hay không.</p>
+      <p class="step-detail" id="detail-6" data-en="Compare cookies, pool members and both responses to narrow down where the session was lost.">So sánh cookie, máy chủ và phản hồi của hai yêu cầu để khoanh vùng nguyên nhân mất phiên.</p>
+    </div>
+    <div class="flow-tools">
+      <button type="button" class="btn" data-prev aria-label="Bước trước" data-en-aria="Previous step">←</button>
+      <button type="button" class="btn" data-run data-en="Play walkthrough">Xem từng bước</button>
+      <button type="button" class="btn" data-next aria-label="Bước tiếp" data-en-aria="Next step">→</button>
+    </div>
   </div>
   <div class="actions">
-    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/browser.waf.f5.origin/000101020203" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/browser.waf.f5.f5.origin.origin.browser/0001010201030204030504060506" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
     <a class="btn" download href="/diagrams/cloudflare-f5.json" data-en="Download JSON">Tải JSON</a>
   </div>
-  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+  <p class="source" data-en="The link opens the connections and service types. Import the JSON in draw.fyi for the original layout, names and explanations.">Liên kết mở các thành phần và đường nối. Nhập tệp JSON vào draw.fyi để giữ bố cục, tên và diễn giải từng bước.</p>
 </section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>

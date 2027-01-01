@@ -8,36 +8,69 @@
   "nodes": [
     {
       "id": "n0",
-      "type": "user",
-      "x": 100,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Samsung TV",
-      "desc": "Samsung TV",
+      "type": "custom",
+      "x": 80,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Tizen package",
+      "desc": "The TV starts the web app from a signed .wgt package installed on the device.",
       "color": "#3072ca"
     },
     {
       "id": "n1",
       "type": "browser",
-      "x": 344,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Tizen web app",
-      "desc": "Tizen web app",
+      "x": 390,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Home screen",
+      "desc": "The app draws the wallpaper, clock and app shortcuts on the TV.",
       "color": "#f26619"
     },
     {
       "id": "n2",
-      "type": "custom",
-      "x": 588,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "App shortcuts",
-      "desc": "App shortcuts",
+      "type": "docs",
+      "x": 700,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "Weekly calendar",
+      "desc": "The app reads a public ICS calendar and filters events for the next seven days.",
       "color": "#7859cc"
+    },
+    {
+      "id": "n3",
+      "type": "cloud",
+      "x": 700,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "Weather",
+      "desc": "The weather widget fetches conditions to display alongside the clock and calendar.",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n4",
+      "type": "user",
+      "x": 1010,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Remote control",
+      "desc": "Use the directional keys to focus one of five shortcuts on the home screen.",
+      "color": "#148477"
+    },
+    {
+      "id": "n5",
+      "type": "custom",
+      "x": 1320,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Launch app",
+      "desc": "Press confirm to ask Tizen to launch the selected TV app.",
+      "color": "#3072ca"
     }
   ],
   "edges": [
@@ -45,7 +78,7 @@
       "id": "e0",
       "a": "n0",
       "b": "n1",
-      "label": "",
+      "label": "01 → 02",
       "dash": false,
       "color": "#64758c"
     },
@@ -53,7 +86,39 @@
       "id": "e1",
       "a": "n1",
       "b": "n2",
-      "label": "",
+      "label": "02 → 03",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e2",
+      "a": "n1",
+      "b": "n3",
+      "label": "02 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
+      "a": "n2",
+      "b": "n4",
+      "label": "03 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e4",
+      "a": "n3",
+      "b": "n4",
+      "label": "04 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e5",
+      "a": "n4",
+      "b": "n5",
+      "label": "05 → 06",
       "dash": false,
       "color": "#64758c"
     }

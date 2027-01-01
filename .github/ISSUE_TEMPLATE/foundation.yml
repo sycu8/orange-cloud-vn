@@ -1,0 +1,52 @@
+name: Orange Cloud Foundation
+description: Đề nghị hỗ trợ kỹ thuật miễn phí cho dự án cộng đồng / Free technical help for a community project
+title: "[Foundation] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Công khai / Public.** Chỉ mô tả nhu cầu chung. Không gửi dữ liệu cá nhân, mật khẩu, khóa, nhật ký, chi tiết lỗ hổng hay ảnh chụp hệ thống.
+        Share only the public context. Never include personal data, credentials, logs, vulnerability details or screenshots of internal systems.
+        [Liên hệ riêng / Private contact](https://www.linkedin.com/in/sycule/)
+  - type: input
+    id: project
+    attributes:
+      label: Tên dự án / Project
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website công khai nếu có / Public homepage if available
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Dự án phục vụ cộng đồng nào? / Who does it serve?
+      description: Không nêu tên cá nhân. Please omit individual names.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Nhu cầu chính / Main request
+      options:
+        - Chuẩn bị ra mắt / Launch review
+        - Hạ tầng và khả năng chịu tải / Infrastructure and reliability
+        - Bảo mật website / Website protection
+        - Khác / Other
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Kết quả mong muốn / What outcome would help?
+      placeholder: Ví dụ, cần giữ trang thông báo hoạt động khi có nhiều người truy cập.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Xác nhận / Confirmation
+      options:
+        - label: Tôi hiểu nội dung được đăng công khai và đã bỏ thông tin nhạy cảm. I understand this is public and have removed sensitive information.
+          required: true

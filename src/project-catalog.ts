@@ -408,27 +408,6 @@ export const PROJECT_PAGES: readonly ProjectPage[] = [
     ]
   },
   {
-    slug: "drivewave",
-    anchor: "drivewave",
-    updated: "2027-01-01",
-    nameVi: "DriveWave",
-    nameEn: "DriveWave",
-    ledeVi: "Radio cá nhân cho tài xế Việt Nam với bản tin, thời tiết và thông tin giao thông.",
-    ledeEn: "Personal radio for drivers in Vietnam with news, weather and traffic updates.",
-    bodyVi: "Chọn chủ đề muốn nghe để tạo bản tin cho chuyến đi. DriveWave hỗ trợ giọng đọc tiếng Việt và tiếng Anh cùng lệnh thoại.",
-    bodyEn: "Pick topics for a trip briefing. DriveWave supports Vietnamese and English narration as well as voice commands.",
-    noteVi: "Có chế độ dùng thử ngay trên màn hình đăng nhập.",
-    noteEn: "The sign-in screen includes a demo option.",
-    github: "https://github.com/sycu8/drivewave-driving-assistant",
-    links: [
-      {
-        href: "https://drivewave.sycu-lee.workers.dev/",
-        labelVi: "Mở DriveWave",
-        labelEn: "Open DriveWave"
-      }
-    ]
-  },
-  {
     slug: "xe-bay-sai-gon",
     anchor: "xe-bay-sai-gon",
     updated: "2027-01-01",

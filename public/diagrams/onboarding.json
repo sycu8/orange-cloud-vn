@@ -9,46 +9,68 @@
     {
       "id": "n0",
       "type": "docs",
-      "x": 100,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Tutorials",
-      "desc": "Tutorials",
+      "x": 80,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Lesson content",
+      "desc": "Each lesson covers a task such as configuring a WAF rule.",
       "color": "#3072ca"
     },
     {
       "id": "n1",
       "type": "custom",
-      "x": 344,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Astro",
-      "desc": "Astro",
+      "x": 390,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Astro build",
+      "desc": "Astro packages the lesson and interactive components into a learning page.",
       "color": "#f26619"
     },
     {
       "id": "n2",
       "type": "pages",
-      "x": 588,
-      "y": 180,
-      "w": 180,
-      "h": 110,
+      "x": 700,
+      "y": 220,
+      "w": 194,
+      "h": 120,
       "name": "Cloudflare Pages",
-      "desc": "Cloudflare Pages",
+      "desc": "The learner opens a learning track and selects a lesson on the published site.",
       "color": "#7859cc"
     },
     {
       "id": "n3",
       "type": "browser",
-      "x": 832,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Learning hub",
-      "desc": "Learning hub",
+      "x": 1010,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "Try a setting",
+      "desc": "In an interactive lesson, change a rule to see whether a sample request passes or is blocked.",
       "color": "#148477"
+    },
+    {
+      "id": "n4",
+      "type": "docs",
+      "x": 1010,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "Check the docs",
+      "desc": "Follow the lesson references to verify how each setting works.",
+      "color": "#148477"
+    },
+    {
+      "id": "n5",
+      "type": "user",
+      "x": 1320,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Check the result",
+      "desc": "Compare the simulation with the documentation before trying the setting in a lab.",
+      "color": "#3072ca"
     }
   ],
   "edges": [
@@ -56,7 +78,7 @@
       "id": "e0",
       "a": "n0",
       "b": "n1",
-      "label": "",
+      "label": "01 → 02",
       "dash": false,
       "color": "#64758c"
     },
@@ -64,7 +86,7 @@
       "id": "e1",
       "a": "n1",
       "b": "n2",
-      "label": "",
+      "label": "02 → 03",
       "dash": false,
       "color": "#64758c"
     },
@@ -72,7 +94,31 @@
       "id": "e2",
       "a": "n2",
       "b": "n3",
-      "label": "",
+      "label": "03 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
+      "a": "n2",
+      "b": "n4",
+      "label": "03 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e4",
+      "a": "n3",
+      "b": "n5",
+      "label": "04 → 06",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e5",
+      "a": "n4",
+      "b": "n5",
+      "label": "05 → 06",
       "dash": false,
       "color": "#64758c"
     }

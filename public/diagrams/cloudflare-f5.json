@@ -9,46 +9,79 @@
     {
       "id": "n0",
       "type": "browser",
-      "x": 100,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Browser",
-      "desc": "Browser",
+      "x": 80,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "HTTPS request",
+      "desc": "In this example the browser sends a follow-up request in a signed-in session.",
       "color": "#3072ca"
     },
     {
       "id": "n1",
       "type": "waf",
-      "x": 344,
-      "y": 180,
-      "w": 180,
-      "h": 110,
+      "x": 390,
+      "y": 220,
+      "w": 194,
+      "h": 120,
       "name": "Cloudflare WAF",
-      "desc": "Cloudflare WAF",
+      "desc": "Cloudflare terminates TLS and inspects the request. Only allowed traffic reaches BIG-IP.",
       "color": "#f26619"
     },
     {
       "id": "n2",
       "type": "f5",
-      "x": 588,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "F5 BIG-IP",
-      "desc": "F5 BIG-IP",
+      "x": 700,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "Valid cookie",
+      "desc": "BIG-IP reads the persistence cookie to identify the previous pool member.",
       "color": "#7859cc"
     },
     {
       "id": "n3",
+      "type": "f5",
+      "x": 700,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "No binding",
+      "desc": "Without a persistence binding, BIG-IP chooses a member using its balancing policy.",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n4",
       "type": "origin",
-      "x": 832,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Application",
-      "desc": "Application",
+      "x": 1010,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "Original member",
+      "desc": "The original member can recover a session that still exists in local memory.",
       "color": "#148477"
+    },
+    {
+      "id": "n5",
+      "type": "origin",
+      "x": 1010,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "Selected member",
+      "desc": "If the selected member changes, check whether the servers share session storage.",
+      "color": "#148477"
+    },
+    {
+      "id": "n6",
+      "type": "browser",
+      "x": 1320,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Verify session",
+      "desc": "Compare cookies, pool members and both responses to narrow down where the session was lost.",
+      "color": "#3072ca"
     }
   ],
   "edges": [
@@ -56,7 +89,7 @@
       "id": "e0",
       "a": "n0",
       "b": "n1",
-      "label": "",
+      "label": "01 → 02",
       "dash": false,
       "color": "#64758c"
     },
@@ -64,15 +97,47 @@
       "id": "e1",
       "a": "n1",
       "b": "n2",
-      "label": "",
+      "label": "02 → 03",
       "dash": false,
       "color": "#64758c"
     },
     {
       "id": "e2",
-      "a": "n2",
+      "a": "n1",
       "b": "n3",
-      "label": "",
+      "label": "02 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
+      "a": "n2",
+      "b": "n4",
+      "label": "03 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e4",
+      "a": "n3",
+      "b": "n5",
+      "label": "04 → 06",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e5",
+      "a": "n4",
+      "b": "n6",
+      "label": "05 → 07",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e6",
+      "a": "n5",
+      "b": "n6",
+      "label": "06 → 07",
       "dash": false,
       "color": "#64758c"
     }
