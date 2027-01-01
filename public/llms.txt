@@ -28,6 +28,14 @@
 - [Edge coverage](https://orangecloud.vn/tools/edge-coverage/): DNS, resolver comparison, and on-page CDN notes. Short host: https://lookup.orangecloud.vn/
 
 ## Projects
+- [draw.fyi · EdgeSketch](https://orangecloud.vn/projects/draw-fyi/) — Draw cloud architecture diagrams and trace a request through the system.
+- [Orange Code](https://orangecloud.vn/projects/orange-code/) — Explore a repository, fix bugs and run tests with an AI coding assistant.
+- [Cloudflare + F5](https://orangecloud.vn/projects/cloudflare-f5/) — Explore how Cloudflare works with F5 BIG-IP for load balancing and application security.
+- [DriveWave](https://orangecloud.vn/projects/drivewave/) — Personal radio for drivers in Vietnam with news, weather and traffic updates.
+- [Xe Bay Sài Gòn](https://orangecloud.vn/projects/xe-bay-sai-gon/) — Drive down Nguyễn Huệ and fly across the Saigon River in a 3D browser game.
+- [Thánh Bài](https://orangecloud.vn/projects/thanh-bai/) — Play first-person five-card poker against five opponents with distinct powers.
+- [Telegram CF Assistant](https://orangecloud.vn/projects/telegram-cf-assistant/) — Troubleshoot Cloudflare issues with an assistant in Telegram.
+- [AppleTvHome](https://orangecloud.vn/projects/samsung-tv-home/) — A custom home screen for Samsung TVs running Tizen.
 - [Project index](https://orangecloud.vn/#projects): one hub page per project, under https://orangecloud.vn/projects/
 - [FireTrace](https://chayrung.vn/): satellite hotspot map for Vietnam. A hotspot is not a confirmed fire. Live site only.
 - [AnCư 3D](https://home.orangecloud.vn/): understand a home before calling it home

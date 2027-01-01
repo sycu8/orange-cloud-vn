@@ -10,6 +10,12 @@ Các hồ sơ sản phẩm — giới thiệu ngắn, mốc, và stack — cho t
 
 **Đây là dự án cá nhân.** Không phải ấn phẩm, sản phẩm, hay kênh của Cloudflare, Inc. Monogram trên trang là dấu gốc. Tuyên bố đầy đủ nằm ở mục Pháp lý trên chính trang.
 
+## Danh mục dự án
+
+[draw.fyi · EdgeSketch](https://draw.fyi/) có [trang giới thiệu](https://orangecloud.vn/projects/draw-fyi/) và [Agent Skills](https://github.com/sycu8/draw-fyi-skill).
+
+Cập nhật `src/project-catalog.ts` và danh sách song ngữ trong `public/index.html`, sau đó chạy `node --experimental-strip-types scripts/render-project-pages.mjs` để tạo lại trang dự án và sitemap. Chỉ liên kết đến mã nguồn công khai.
+
 ## Chạy local
 
 ```bash

@@ -20,6 +20,7 @@ export type ProjectLink = {
 
 export type ProjectPage = {
   slug: string;
+  updated?: string;
   /** Homepage dossier id. */
   anchor: string;
   nameVi: string;
@@ -107,7 +108,8 @@ export const PROJECT_PAGES: readonly ProjectPage[] = [
     noteVi: "Kết quả là giả thuyết xử lý sự cố, không phải kết luận nguyên nhân. Không dùng Global API Key.",
     noteEn: "Results are troubleshooting hypotheses, not confirmed root causes. Do not use a Global API Key.",
     github: "https://github.com/sycu8/Cloudflare-Case-Helpr",
-    links: [],
+    updated: "2027-01-01",
+    links: [{ href: "https://helpr.orangecloud.vn/", labelVi: "Soạn yêu cầu", labelEn: "Draft a case" }],
   },
   {
     slug: "one-man-company",
@@ -258,7 +260,7 @@ export const PROJECT_PAGES: readonly ProjectPage[] = [
       "A multi-step planner with a shopping list and notes for common conditions. The Vietnamese edition runs at pregnancymeal.tips/vi. The first version does not require an account.",
     noteVi: "Chỉ để tham khảo. Không phải tư vấn y tế. Hồ sơ lưu localStorage.",
     noteEn: "For reference only. Not medical advice. Profiles stay in localStorage.",
-    github: "https://github.com/sycu8/pregnancy-meal-plan",
+    updated: "2027-01-01",
     links: [
       { href: "https://pregnancymeal.tips/", labelVi: "Mở trang", labelEn: "Open site" },
       { href: "https://pregnancymeal.tips/vi", labelVi: "Bản tiếng Việt", labelEn: "Vietnamese edition" },
@@ -334,6 +336,168 @@ export const PROJECT_PAGES: readonly ProjectPage[] = [
     links: [
       { href: "https://home.orangecloud.vn/", labelVi: "Mở trang", labelEn: "Open site" },
     ],
+  },
+  {
+    slug: "draw-fyi",
+    anchor: "draw-fyi",
+    updated: "2027-01-01",
+    nameVi: "draw.fyi · EdgeSketch",
+    nameEn: "draw.fyi · EdgeSketch",
+    ledeVi: "Vẽ sơ đồ kiến trúc đám mây và mô phỏng đường đi của một yêu cầu.",
+    ledeEn: "Draw cloud architecture diagrams and trace a request through the system.",
+    bodyVi: "Mô tả bài toán để AI tìm mẫu phù hợp trong thư viện 200 sơ đồ. Kéo thả các dịch vụ Cloudflare, AWS, Azure và Google Cloud, rồi chạy mô phỏng để giải thích luồng truy cập cho cả nhóm.",
+    bodyEn: "Describe a use case to find a match among 200 templates with AI search. Drag in services from Cloudflare, AWS, Azure and Google Cloud, then simulate traffic to walk your team through the design.",
+    noteVi: "Xuất PNG, SVG, Mermaid, draw.io hoặc JSON. Có thể tích hợp qua MCP và REST API.",
+    noteEn: "Export to PNG, SVG, Mermaid, draw.io or JSON. Integrate with MCP or the REST API.",
+    links: [
+      {
+        href: "https://draw.fyi/",
+        labelVi: "Vẽ ngay",
+        labelEn: "Start drawing"
+      },
+      {
+        href: "https://draw.fyi/templates/",
+        labelVi: "Xem mẫu",
+        labelEn: "Browse templates"
+      },
+      {
+        href: "https://draw.fyi/developers",
+        labelVi: "MCP và REST API",
+        labelEn: "MCP and REST API"
+      },
+      {
+        href: "https://github.com/sycu8/draw-fyi-skill",
+        labelVi: "Agent Skills",
+        labelEn: "Agent Skills"
+      }
+    ]
+  },
+  {
+    slug: "orange-code",
+    anchor: "orange-code",
+    updated: "2027-01-01",
+    nameVi: "Orange Code",
+    nameEn: "Orange Code",
+    ledeVi: "Đọc mã nguồn, sửa lỗi và kiểm thử với trợ lý AI trong cùng một không gian làm việc.",
+    ledeEn: "Explore a repository, fix bugs and run tests with an AI coding assistant.",
+    bodyVi: "Chọn một kho GitHub, mô tả thay đổi cần thực hiện và xem từng dòng mã được sửa trước khi mở pull request.",
+    bodyEn: "Choose a GitHub repository, describe a change and review the diff before opening a pull request.",
+    noteVi: "Bản mã nguồn mở có hướng dẫn tự triển khai trên tài khoản Cloudflare của bạn.",
+    noteEn: "The open-source project includes instructions for deploying to your own Cloudflare account.",
+    github: "https://github.com/sycu8/ai-coding-workspace",
+    links: []
+  },
+  {
+    slug: "cloudflare-f5",
+    anchor: "cloudflare-f5",
+    updated: "2027-01-01",
+    nameVi: "Cloudflare + F5",
+    nameEn: "Cloudflare + F5",
+    ledeVi: "Tra cứu cách phối hợp Cloudflare với F5 BIG-IP khi cân bằng tải và bảo vệ ứng dụng.",
+    ledeEn: "Explore how Cloudflare works with F5 BIG-IP for load balancing and application security.",
+    bodyVi: "Chọn triệu chứng như mất phiên đăng nhập hoặc lỗi sau một khoảng nghỉ. Hướng dẫn giúp bạn lần theo cookie, kết nối đến máy chủ và các thiết lập OneConnect.",
+    bodyEn: "Start with a symptom such as lost sessions or errors after idle time. Follow the guide to check cookies, backend connections and OneConnect settings.",
+    noteVi: "Tài liệu độc lập bằng tiếng Anh, có ví dụ cho LTM và Advanced WAF.",
+    noteEn: "An independent English-language guide with examples for LTM and Advanced WAF.",
+    links: [
+      {
+        href: "https://f5-n-cf.orangecloud.vn/",
+        labelVi: "Xem hướng dẫn",
+        labelEn: "Open guide"
+      }
+    ]
+  },
+  {
+    slug: "drivewave",
+    anchor: "drivewave",
+    updated: "2027-01-01",
+    nameVi: "DriveWave",
+    nameEn: "DriveWave",
+    ledeVi: "Radio cá nhân cho tài xế Việt Nam với bản tin, thời tiết và thông tin giao thông.",
+    ledeEn: "Personal radio for drivers in Vietnam with news, weather and traffic updates.",
+    bodyVi: "Chọn chủ đề muốn nghe để tạo bản tin cho chuyến đi. DriveWave hỗ trợ giọng đọc tiếng Việt và tiếng Anh cùng lệnh thoại.",
+    bodyEn: "Pick topics for a trip briefing. DriveWave supports Vietnamese and English narration as well as voice commands.",
+    noteVi: "Có chế độ dùng thử ngay trên màn hình đăng nhập.",
+    noteEn: "The sign-in screen includes a demo option.",
+    github: "https://github.com/sycu8/drivewave-driving-assistant",
+    links: [
+      {
+        href: "https://drivewave.sycu-lee.workers.dev/",
+        labelVi: "Mở DriveWave",
+        labelEn: "Open DriveWave"
+      }
+    ]
+  },
+  {
+    slug: "xe-bay-sai-gon",
+    anchor: "xe-bay-sai-gon",
+    updated: "2027-01-01",
+    nameVi: "Xe Bay Sài Gòn",
+    nameEn: "Xe Bay Sài Gòn",
+    ledeVi: "Lái xe trên phố Nguyễn Huệ rồi bay qua sông Sài Gòn trong trò chơi 3D trên trình duyệt.",
+    ledeEn: "Drive down Nguyễn Huệ and fly across the Saigon River in a 3D browser game.",
+    bodyVi: "Khám phá trung tâm TP.HCM qua những địa danh như Bitexco và cầu Ba Son. Bạn có thể nhận đơn giao hàng hoặc đua qua các chặng khi thành phố chuyển từ ngày sang đêm.",
+    bodyEn: "Explore central Ho Chi Minh City, from Bitexco to Ba Son Bridge. Take delivery jobs or race through checkpoints as day turns to night.",
+    noteVi: "Các tòa nhà và phương tiện được dựng bằng mã Three.js.",
+    noteEn: "Buildings and vehicles are generated in code with Three.js.",
+    github: "https://github.com/sycu8/Dao-choi-saigon",
+    links: [
+      {
+        href: "https://roadster.orangecloud.vn/",
+        labelVi: "Chơi ngay",
+        labelEn: "Play now"
+      }
+    ]
+  },
+  {
+    slug: "thanh-bai",
+    anchor: "thanh-bai",
+    updated: "2027-01-01",
+    nameVi: "Thánh Bài",
+    nameEn: "Thánh Bài",
+    ledeVi: "Đấu bài năm lá ở góc nhìn thứ nhất với năm đối thủ có phép thuật riêng.",
+    ledeEn: "Play first-person five-card poker against five opponents with distinct powers.",
+    bodyVi: "Quan sát đối thủ, chọn lá muốn đổi và quyết định lúc dùng phép để xoay chuyển ván bài.",
+    bodyEn: "Watch your opponent, choose which cards to replace and decide when to use a spell to turn the hand around.",
+    noteVi: "Trò chơi chạy trên trình duyệt, có giao diện tiếng Việt và tiếng Anh.",
+    noteEn: "Play in a browser with Vietnamese or English controls.",
+    links: [
+      {
+        href: "https://thanbai.orangecloud.vn/",
+        labelVi: "Chơi ngay",
+        labelEn: "Play now"
+      }
+    ]
+  },
+  {
+    slug: "telegram-cf-assistant",
+    anchor: "telegram-cf-assistant",
+    updated: "2027-01-01",
+    nameVi: "Telegram CF Assistant",
+    nameEn: "Telegram CF Assistant",
+    ledeVi: "Trợ lý hỗ trợ xử lý sự cố Cloudflare trong nhóm Telegram.",
+    ledeEn: "Troubleshoot Cloudflare issues with an assistant in Telegram.",
+    bodyVi: "Trợ lý theo dõi ngữ cảnh trao đổi gần đây để nhóm có thể tiếp tục phân tích sự cố mà không cần kể lại từ đầu.",
+    bodyEn: "The assistant keeps track of recent discussion so a team can continue investigating an issue without repeating the context.",
+    noteVi: "Quản trị viên chọn những nhóm trò chuyện được phép sử dụng trợ lý.",
+    noteEn: "Administrators specify which chats the assistant can join.",
+    github: "https://github.com/sycu8/telegram-cf-assistant",
+    links: []
+  },
+  {
+    slug: "samsung-tv-home",
+    anchor: "samsung-tv-home",
+    updated: "2027-01-01",
+    nameVi: "AppleTvHome",
+    nameEn: "AppleTvHome",
+    ledeVi: "Màn hình chính tùy chỉnh cho TV Samsung chạy Tizen.",
+    ledeEn: "A custom home screen for Samsung TVs running Tizen.",
+    bodyVi: "Đặt năm ứng dụng thường dùng cạnh đồng hồ, thời tiết và lịch. Chọn bộ ảnh nền để màn hình tự đổi theo thời gian.",
+    bodyEn: "Place five favourite apps alongside a clock, weather and calendar. Choose a set of wallpapers to rotate over time.",
+    noteVi: "Ứng dụng cài riêng dưới dạng gói .wgt và giữ nguyên phần mềm hệ thống của TV.",
+    noteEn: "Installed as a separate .wgt app, it leaves the TV firmware unchanged.",
+    github: "https://github.com/sycu8/Customize-Samsung-TV",
+    links: []
   },
 ];
 

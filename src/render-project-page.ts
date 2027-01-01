@@ -78,7 +78,7 @@ export function renderProjectPage(project: ProjectPage): string {
         inLanguage: ["vi", "en"],
         isPartOf: { "@id": "https://orangecloud.vn/#website" },
         about: { "@id": PERSON_ID },
-        dateModified: UPDATED,
+        dateModified: project.updated ?? UPDATED,
         description: project.ledeEn,
       },
       {

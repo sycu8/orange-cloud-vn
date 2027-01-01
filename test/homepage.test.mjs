@@ -9,7 +9,8 @@ const worker = readFileSync(new URL("../src/index.ts", import.meta.url), "utf8")
 const repos = [
   "https://github.com/sycu8/Orange-Cloud-One-Man-Company",
   "https://github.com/sycu8/hr-management-platform",
-  "https://github.com/sycu8/pregnancy-meal-plan",
+  "https://github.com/sycu8/ai-coding-workspace",
+  "https://github.com/sycu8/draw-fyi-skill",
   "https://github.com/sycu8/cloudflare-onboarding-journey",
   "https://github.com/sycu8/Orange-Cloud-Launch",
   "https://github.com/sycu8/poker-face",
@@ -116,4 +117,27 @@ test("translatable nodes are leaves, so language switching cannot wipe children"
     }
   }
   assert.equal(stack.length, 0, `unclosed tags: ${stack.map((item) => item.tag).join(", ")}`);
+});
+
+test("project count, anchors and detail pages stay in sync", () => {
+  const rows = [...html.matchAll(/<details class="project" id="([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)];
+  assert.equal(new Set(rows.map(row => row[1])).size, rows.length);
+  assert.ok(html.includes(`id="project-count">${rows.length}</span>`));
+  for (const [, anchor, content] of rows) {
+    const path = content.match(/href="(\/projects\/[a-z0-9-]+\/)"/)?.[1];
+    assert.ok(path, anchor);
+    const page = readFileSync(new URL(`../public${path}index.html`, import.meta.url), "utf8");
+    assert.ok(page.includes(`href="/#${anchor}"`) || anchor === "vnciv", anchor);
+  }
+});
+
+test("EdgeSketch links to the editor and public skill, with no private source links", () => {
+  for (const page of [html, ...["draw-fyi", "pregnancy-meal"].map(slug =>
+    readFileSync(new URL(`../public/projects/${slug}/index.html`, import.meta.url), "utf8")
+  )]) {
+    assert.doesNotMatch(page, /github\.com\/sycu8\/(cloudflare-blueprints|pregnancy-meal-plan)/i);
+  }
+  const draw = html.match(/id="draw-fyi"[\s\S]*?<\/details>/)?.[0];
+  assert.ok(draw?.includes('href="https://draw.fyi/"'));
+  assert.ok(draw.includes('href="https://github.com/sycu8/draw-fyi-skill"'));
 });
