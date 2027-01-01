@@ -7,22 +7,56 @@
         </nav><div class="nav-tools"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu" data-en-aria="Open menu"><span data-en="Menu">Menu</span></button><button class="theme-toggle" type="button" data-theme-toggle aria-label="Chuyển chế độ sáng hoặc tối" data-en-aria="Switch light or dark mode"><span class="icon-moon" aria-hidden="true">☾</span><span class="icon-sun" aria-hidden="true">☀</span></button><div class="lang" role="group" aria-label="Ngôn ngữ" data-en-aria="Language"><button type="button" data-set-lang="vi" aria-pressed="true">VI</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div></div></header><main id="content"><section class="profile community-section"><div class="wrap community-body"><p class="eyebrow">Orange Cloud · Community</p><h1 class="page-title" data-en="VNciv — Interactive Vietnam Map">VNciv — Bản đồ Việt Nam</h1><p class="lede" data-en="An interactive hexagonal map to explore Vietnam's 34 provinces and municipalities.">Bản đồ lục giác tương tác khám phá 34 tỉnh, thành phố Việt Nam.</p><h2 data-en="About the project">Giới thiệu dự án</h2><p data-en="VNciv offers an interactive tactical-style view of Vietnam's administrative geography for learning and exploration. This is an independent community education experiment, not an official government map.">VNciv trực quan hóa địa lý hành chính Việt Nam theo phong cách bản đồ chiến thuật, hỗ trợ khám phá và học tập. Đây là thử nghiệm giáo dục cộng đồng độc lập, không phải bản đồ nhà nước chính thức.</p><div class="actions"><a class="btn btn-solid" href="https://vnciv.orangecloud.vn/" target="_blank" rel="noopener noreferrer" data-en="Launch VNciv">Trải nghiệm VNciv</a><a class="btn" href="/impact/" data-en="Community impact">Tác động cộng đồng</a><a class="btn" href="/#projects" data-en="All projects">Tất cả dự án</a></div><!-- diagram --><section class="architecture" id="architecture" aria-labelledby="arch-heading">
   <div class="studio-head">
     <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
-    <span class="source" data-en="Logical flow · 4 steps">Sơ đồ khái quát · 4 bước</span>
+    <span class="source" data-en="Select any of the 6 steps">Chọn một trong 6 bước</span>
   </div>
   <p data-en="Select a province and indicator to retrieve the matching data. The map shades each locality for comparison.">Chọn tỉnh và chỉ số để xem dữ liệu tương ứng. Bản đồ tô màu từng địa phương giúp so sánh trực quan.</p>
   <div class="flow">
-    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Province selection">Chọn tỉnh</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="VNciv API">VNciv API</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="Map layers">Lớp bản đồ</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Comparison">So sánh</strong></button>
+    <svg class="wires" aria-hidden="true" width="100%" height="100%">
+      <defs><marker id="tip-base" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker><marker id="tip-lit" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+      <path data-from="0" data-to="1" />
+      <path data-from="1" data-to="2" />
+      <path data-from="1" data-to="3" />
+      <path data-from="2" data-to="4" />
+      <path data-from="3" data-to="4" />
+      <path data-from="4" data-to="5" />
+    </svg>
+    <div class="stage"><button class="node" type="button" aria-pressed="true" aria-controls="detail-0">
+      <small>01</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg><strong data-en="Pick indicator">Chọn chỉ số</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-1">
+      <small>02</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg><strong data-en="Data API">API dữ liệu</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-2">
+      <small>03</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6A9 4 0 1 0 21 6A9 4 0 1 0 3 6M3 6V18A9 4 0 0 0 21 18V6M3 12A9 4 0 0 0 21 12"/></svg><strong data-en="Province values">Số liệu tỉnh</strong>
+    </button><button class="node" type="button" aria-pressed="false" aria-controls="detail-3">
+      <small>04</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h10l4 4v16H5ZM14 2v6h5M9 12h6M9 16h4"/></svg><strong data-en="Source and year">Nguồn và năm</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-4">
+      <small>05</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="Map layer">Lớp bản đồ</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-5">
+      <small>06</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg><strong data-en="Compare and share">So sánh và chia sẻ</strong>
+    </button></div>
   </div>
-  <div class="flow-tools">
-    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
-    <output aria-live="polite">01 / 04 · Chọn tỉnh</output>
+  <div class="flow-card">
+    <div aria-live="polite" aria-atomic="true">
+      <output>01 / 06 · Chọn chỉ số</output>
+      <p class="step-detail" id="detail-0" data-en="Select a province and an indicator such as population to compare across provinces.">Chọn một tỉnh và chỉ số, chẳng hạn dân số, để so sánh với các tỉnh khác.</p>
+      <p class="step-detail" id="detail-1" data-en="The API returns data for the selected indicator and geographic coverage.">API trả dữ liệu tương ứng với chỉ số và phạm vi địa lý đã chọn.</p>
+      <p class="step-detail" id="detail-2" data-en="Match each locality’s value to its cell on the 34-province map.">Ghép giá trị của từng địa phương với ô tương ứng trên bản đồ 34 tỉnh, thành.</p>
+      <p class="step-detail" id="detail-3" data-en="Check the reference year, units and indicator definition in the statistical source.">Kiểm tra năm tham chiếu, đơn vị và định nghĩa chỉ số trong nguồn thống kê.</p>
+      <p class="step-detail" id="detail-4" data-en="The map shades each cell by value. Read the legend before comparing regions.">Bản đồ tô màu theo thang giá trị. Đọc chú giải trước khi so sánh hai vùng.</p>
+      <p class="step-detail" id="detail-5" data-en="Open province details and share the current view so others can check the comparison.">Mở chi tiết từng tỉnh và chia sẻ góc nhìn hiện tại để người khác đối chiếu.</p>
+    </div>
+    <div class="flow-tools">
+      <button type="button" class="btn" data-prev aria-label="Bước trước" data-en-aria="Previous step">←</button>
+      <button type="button" class="btn" data-run data-en="Play walkthrough">Xem từng bước</button>
+      <button type="button" class="btn" data-next aria-label="Bước tiếp" data-en-aria="Next step">→</button>
+    </div>
   </div>
   <div class="actions">
-    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/browser.workers.browser.user/000101020203" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/user.workers.db.docs.browser.users/000101020103020403040405" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
     <a class="btn" download href="/diagrams/vnciv.json" data-en="Download JSON">Tải JSON</a>
   </div>
-  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+  <p class="source" data-en="The link opens the connections and service types. Import the JSON in draw.fyi for the original layout, names and explanations.">Liên kết mở các thành phần và đường nối. Nhập tệp JSON vào draw.fyi để giữ bố cục, tên và diễn giải từng bước.</p>
 </section><!-- /diagram --><h2 data-en="Development">Cách phát triển</h2><p data-en="Built using AI-assisted vibe coding with human review and deployed on Cloudflare.">Phát triển bằng vibe coding có hỗ trợ AI và kiểm duyệt của con người, triển khai trên Cloudflare.</p><p class="notice" data-en="An independent personal initiative. This is not a publication of Cloudflare, Inc. Not affiliated with Cloudflare, Inc.">Sáng kiến cá nhân độc lập. Đây không phải ấn phẩm của Cloudflare, Inc. Không liên kết với Cloudflare, Inc.</p></div></section></main><footer class="foot"><div class="wrap foot-grid"><div><strong>Orange Cloud</strong><p data-en="Technology for Community. Independent and nonprofit-oriented.">Công nghệ vì cộng đồng. Độc lập và định hướng phi lợi nhuận.</p><nav class="legal-links"><a href="/">Home</a><a href="/support/">Support</a><a href="/transparency/">Transparency</a><a href="https://github.com/sycu8/orange-cloud-vn" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div><a class="bmc" href="https://buymeacoffee.com/sycule" target="_blank" rel="noopener noreferrer"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="174" height="48" alt="Buy Me a Coffee"/></a></div></footer><script src="/app.js" defer></script></body></html>

@@ -189,7 +189,7 @@
           <p data-en="Describe a use case to find a match among 200 templates with AI search. Drag in services from Cloudflare, AWS, Azure and Google Cloud, then simulate traffic to walk your team through the design.">Mô tả bài toán để AI tìm mẫu phù hợp trong thư viện 200 sơ đồ. Kéo thả các dịch vụ Cloudflare, AWS, Azure và Google Cloud, rồi chạy mô phỏng để giải thích luồng truy cập cho cả nhóm.</p>
           <p class="note" data-en="Export to PNG, SVG, Mermaid, draw.io or JSON. Integrate with MCP or the REST API.">Xuất PNG, SVG, Mermaid, draw.io hoặc JSON. Có thể tích hợp qua MCP và REST API.</p>
           <div class="actions">
-            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
+            <a class="btn" href="#architecture" data-en="How it works ↓">Cách hoạt động ↓</a>
             <a class="btn btn-solid ext" href="https://draw.fyi/" target="_blank" rel="noopener noreferrer"><span data-en="Start drawing">Vẽ ngay</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn ext" href="https://draw.fyi/templates/" target="_blank" rel="noopener noreferrer"><span data-en="Browse templates">Xem mẫu</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn ext" href="https://draw.fyi/developers" target="_blank" rel="noopener noreferrer"><span data-en="MCP and REST API">MCP và REST API</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
@@ -199,24 +199,61 @@
           <section class="architecture" id="architecture" aria-labelledby="arch-heading">
   <div class="studio-head">
     <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
-    <span class="source" data-en="Logical flow · 4 steps">Sơ đồ khái quát · 4 bước</span>
+    <span class="source" data-en="Select any of the 7 steps">Chọn một trong 7 bước</span>
   </div>
   <p data-en="Describe the system. AI search matches the brief to a template, then you edit the diagram in the browser.">Mô tả hệ thống cần vẽ. Tìm kiếm dùng AI để chọn mẫu phù hợp, sau đó bạn chỉnh sơ đồ ngay trong trình duyệt.</p>
   <div class="flow">
-    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Architecture brief">Mô tả hệ thống</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Template search">Tìm mẫu</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="Workers AI">Workers AI</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Diagram editor">Trình vẽ</strong></button>
+    <svg class="wires" aria-hidden="true" width="100%" height="100%">
+      <defs><marker id="tip-base" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker><marker id="tip-lit" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+      <path data-from="0" data-to="1" />
+      <path data-from="1" data-to="2" />
+      <path data-from="2" data-to="3" />
+      <path data-from="2" data-to="4" />
+      <path data-from="3" data-to="5" />
+      <path data-from="4" data-to="6" />
+    </svg>
+    <div class="stage"><button class="node" type="button" aria-pressed="true" aria-controls="detail-0">
+      <small>01</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="Design brief">Mô tả nhu cầu</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-1">
+      <small>02</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4ZM18 2v6M15 5h6"/></svg><strong data-en="AI search">Tìm bằng AI</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-2">
+      <small>03</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="Edit canvas">Chỉnh sơ đồ</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-3">
+      <small>04</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 19a5 5 0 0 1 0-10a6 6 0 0 1 12 1a4.5 4.5 0 0 1 0 9Z"/></svg><strong data-en="Cache hit">Có bản lưu</strong>
+    </button><button class="node" type="button" aria-pressed="false" aria-controls="detail-4">
+      <small>05</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 19a5 5 0 0 1 0-10a6 6 0 0 1 12 1a4.5 4.5 0 0 1 0 9Z"/></svg><strong data-en="Cache miss">Chưa có bản lưu</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-5">
+      <small>06</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="Edge response">Phản hồi từ biên</strong>
+    </button><button class="node" type="button" aria-pressed="false" aria-controls="detail-6">
+      <small>07</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 19a5 5 0 0 1 0-10a6 6 0 0 1 12 1a4.5 4.5 0 0 1 0 9Z"/></svg><strong data-en="Origin via CDN">Phản hồi qua CDN</strong>
+    </button></div>
   </div>
-  <div class="flow-tools">
-    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
-    <output aria-live="polite">01 / 04 · Mô tả hệ thống</output>
+  <div class="flow-card">
+    <div aria-live="polite" aria-atomic="true">
+      <output>01 / 07 · Mô tả nhu cầu</output>
+      <p class="step-detail" id="detail-0" data-en="Try “storefront with a CDN and an origin server” as your starting point.">Thử nhập “website bán hàng có CDN và máy chủ gốc” để tìm sơ đồ khởi đầu.</p>
+      <p class="step-detail" id="detail-1" data-en="AI matches the brief against 200 existing templates and suggests relevant architectures.">AI đối chiếu yêu cầu với thư viện 200 mẫu để gợi ý kiến trúc gần nhất.</p>
+      <p class="step-detail" id="detail-2" data-en="Pick a template, drag services onto the canvas and connect browser, CDN and origin.">Chọn mẫu, kéo thêm dịch vụ và nối trình duyệt với CDN rồi đến máy chủ gốc.</p>
+      <p class="step-detail" id="detail-3" data-en="In the simulation, a valid cached copy lets the CDN serve the request at the edge.">Trong ví dụ mô phỏng, CDN đã có bản hợp lệ nên trả nội dung ngay tại biên.</p>
+      <p class="step-detail" id="detail-4" data-en="Without a cached copy, the request continues to the origin to fetch the content.">Khi thiếu bản lưu, yêu cầu đi tiếp tới máy chủ gốc để lấy nội dung.</p>
+      <p class="step-detail" id="detail-5" data-en="Trace the shorter path back to the browser when the CDN serves the response.">Theo dõi đường đi ngắn hơn trên sơ đồ khi CDN trả kết quả cho trình duyệt.</p>
+      <p class="step-detail" id="detail-6" data-en="Trace the return path through the CDN, then export JSON for editing or SVG for sharing.">Xem đường về qua CDN, rồi xuất JSON để chỉnh tiếp hoặc SVG để chia sẻ.</p>
+    </div>
+    <div class="flow-tools">
+      <button type="button" class="btn" data-prev aria-label="Bước trước" data-en-aria="Previous step">←</button>
+      <button type="button" class="btn" data-run data-en="Play walkthrough">Xem từng bước</button>
+      <button type="button" class="btn" data-next aria-label="Bước tiếp" data-en-aria="Next step">→</button>
+    </div>
   </div>
   <div class="actions">
-    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/browser.workers.ai.browser/000101020203" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/browser.ai.browser.cdn.origin.browser.net/000101020203020403050406" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
     <a class="btn" download href="/diagrams/draw-fyi.json" data-en="Download JSON">Tải JSON</a>
   </div>
-  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+  <p class="source" data-en="The link opens the connections and service types. Import the JSON in draw.fyi for the original layout, names and explanations.">Liên kết mở các thành phần và đường nối. Nhập tệp JSON vào draw.fyi để giữ bố cục, tên và diễn giải từng bước.</p>
 </section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>

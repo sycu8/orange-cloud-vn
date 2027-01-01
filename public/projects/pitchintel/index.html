@@ -189,7 +189,7 @@
           <p data-en="Tracks the match calendar, lineups, and pre-match probabilities. Completed matches show the pre-match snapshot so live scores do not leak into the model.">Theo dõi lịch trận, đội hình và xác suất trước giờ bóng lăn. Trận đã đá hiển thị xác suất trước trận, không để tỉ số live rò vào mô hình.</p>
           <p class="note" data-en="A probability model. Not a bookmaker and not an official statistics feed.">Mô hình xác suất. Không phải nhà cái và không phải nguồn thống kê chính thức.</p>
           <div class="actions">
-            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
+            <a class="btn" href="#architecture" data-en="How it works ↓">Cách hoạt động ↓</a>
             <a class="btn btn-solid ext" href="https://pitchintel.orangecloud.vn/" target="_blank" rel="noopener noreferrer"><span data-en="Open site">Mở trang</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn ext" href="https://github.com/sycu8/world-cup-intelligence" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/#pitch"><span data-en="Back to the project list">Về danh sách dự án</span></a>
@@ -197,24 +197,62 @@
           <section class="architecture" id="architecture" aria-labelledby="arch-heading">
   <div class="studio-head">
     <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
-    <span class="source" data-en="Logical flow · 4 steps">Sơ đồ khái quát · 4 bước</span>
+    <span class="source" data-en="Select any of the 7 steps">Chọn một trong 7 bước</span>
   </div>
   <p data-en="A scheduled job syncs fixtures. Match pages show checked data and keep pre-match predictions separate from results.">Tác vụ định kỳ đồng bộ lịch thi đấu. Trang trận đấu hiển thị dữ liệu đã kiểm tra và giữ riêng dự báo trước giờ bóng lăn.</p>
   <div class="flow">
-    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Fixture sync">Đồng bộ lịch</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Data checks">Đối chiếu</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="Match data">Dữ liệu trận</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Match page">Trang trận đấu</strong></button>
+    <svg class="wires" aria-hidden="true" width="100%" height="100%">
+      <defs><marker id="tip-base" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker><marker id="tip-lit" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+      <path data-from="0" data-to="1" />
+      <path data-from="1" data-to="2" />
+      <path data-from="1" data-to="3" />
+      <path data-from="2" data-to="4" />
+      <path data-from="3" data-to="5" />
+      <path data-from="4" data-to="6" />
+      <path data-from="5" data-to="6" />
+    </svg>
+    <div class="stage"><button class="node" type="button" aria-pressed="true" aria-controls="detail-0">
+      <small>01</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg><strong data-en="Sync schedule">Lịch đồng bộ</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-1">
+      <small>02</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg><strong data-en="Match fixtures">Ghép đúng trận</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-2">
+      <small>03</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h10l4 4v16H5ZM14 2v6h5M9 12h6M9 16h4"/></svg><strong data-en="Before kickoff">Trước giờ đấu</strong>
+    </button><button class="node" type="button" aria-pressed="false" aria-controls="detail-3">
+      <small>04</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 19a5 5 0 0 1 0-10a6 6 0 0 1 12 1a4.5 4.5 0 0 1 0 9Z"/></svg><strong data-en="Live feed">Khi bóng lăn</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-4">
+      <small>05</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6A9 4 0 1 0 21 6A9 4 0 1 0 3 6M3 6V18A9 4 0 0 0 21 18V6M3 12A9 4 0 0 0 21 12"/></svg><strong data-en="Freeze prediction">Chốt dự báo</strong>
+    </button><button class="node" type="button" aria-pressed="false" aria-controls="detail-5">
+      <small>06</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6A9 4 0 1 0 21 6A9 4 0 1 0 3 6M3 6V18A9 4 0 0 0 21 18V6M3 12A9 4 0 0 0 21 12"/></svg><strong data-en="Update score">Cập nhật tỉ số</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-6">
+      <small>07</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="Match page">Trang trận đấu</strong>
+    </button></div>
   </div>
-  <div class="flow-tools">
-    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
-    <output aria-live="polite">01 / 04 · Đồng bộ lịch</output>
+  <div class="flow-card">
+    <div aria-live="polite" aria-atomic="true">
+      <output>01 / 07 · Lịch đồng bộ</output>
+      <p class="step-detail" id="detail-0" data-en="A scheduled Worker identifies upcoming matches and games already in progress.">Worker chạy định kỳ để tìm các trận sắp diễn ra hoặc đang thi đấu.</p>
+      <p class="step-detail" id="detail-1" data-en="Match competition, teams and kickoff time to the right fixture.">Đối chiếu giải đấu, hai đội và thời gian bóng lăn để ghép dữ liệu với đúng trận.</p>
+      <p class="step-detail" id="detail-2" data-en="Information available before kickoff forms the basis for the prediction.">Dữ liệu có trước trận được dùng để lập dự báo theo thông tin tại thời điểm đó.</p>
+      <p class="step-detail" id="detail-3" data-en="Once play starts, collect the score and match events for live updates.">Khi trận bắt đầu, thu nhận tỉ số và diễn biến mới để cập nhật kết quả.</p>
+      <p class="step-detail" id="detail-4" data-en="Preserve the pre-match snapshot for comparison when the outcome is known.">Giữ bản dự báo trước trận để có thể đối chiếu sau khi biết kết quả.</p>
+      <p class="step-detail" id="detail-5" data-en="Write live events to a separate match record and preserve the original prediction.">Ghi diễn biến vào dữ liệu trận đấu riêng, giữ nguyên bản dự báo đã chốt.</p>
+      <p class="step-detail" id="detail-6" data-en="Compare the original forecast with the actual score to evaluate the prediction.">Đọc dự báo ban đầu cạnh tỉ số thực tế để biết nhận định nào đã đúng.</p>
+    </div>
+    <div class="flow-tools">
+      <button type="button" class="btn" data-prev aria-label="Bước trước" data-en-aria="Previous step">←</button>
+      <button type="button" class="btn" data-run data-en="Play walkthrough">Xem từng bước</button>
+      <button type="button" class="btn" data-next aria-label="Bước tiếp" data-en-aria="Next step">→</button>
+    </div>
   </div>
   <div class="actions">
-    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/schedule.workers.d1.browser/000101020203" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/schedule.workers.docs.cloud.d1.d1.browser/0001010201030204030504060506" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
     <a class="btn" download href="/diagrams/pitchintel.json" data-en="Download JSON">Tải JSON</a>
   </div>
-  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+  <p class="source" data-en="The link opens the connections and service types. Import the JSON in draw.fyi for the original layout, names and explanations.">Liên kết mở các thành phần và đường nối. Nhập tệp JSON vào draw.fyi để giữ bố cục, tên và diễn giải từng bước.</p>
 </section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>

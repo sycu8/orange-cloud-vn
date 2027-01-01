@@ -199,7 +199,7 @@ ${JSON.stringify(graph, null, 2).replace(/^/gm, "      ")}
           <p data-en="${escapeHtml(project.bodyEn)}">${escapeHtml(project.bodyVi)}</p>
           <p class="note" data-en="${escapeHtml(project.noteEn)}">${escapeHtml(project.noteVi)}</p>
           <div class="actions">
-            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
+            <a class="btn" href="#architecture" data-en="How it works ↓">Cách hoạt động ↓</a>
 ${actionLinks}
           </div>
           ${renderArchitecture(project.slug)}

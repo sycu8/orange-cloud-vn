@@ -14,7 +14,11 @@ Các hồ sơ sản phẩm — giới thiệu ngắn, mốc, và stack — cho t
 
 [draw.fyi · EdgeSketch](https://draw.fyi/) có [trang giới thiệu](https://orangecloud.vn/projects/draw-fyi/) và [Agent Skills](https://github.com/sycu8/draw-fyi-skill).
 
-Cập nhật `src/project-catalog.ts` và danh sách song ngữ trong `public/index.html`, sau đó chạy `node --experimental-strip-types scripts/render-project-pages.mjs` để tạo lại trang dự án và sitemap. Chỉ liên kết đến mã nguồn công khai.
+[Hành trình](https://orangecloud.vn/journey/) kể về quá trình làm 25 dự án cùng AI. [Orange Cloud Foundation](https://orangecloud.vn/foundation/) tiếp nhận đề nghị hỗ trợ kỹ thuật miễn phí cho dự án cộng đồng. Biểu mẫu GitHub là công khai.
+
+Mỗi trang dự án có sơ đồ tương tác bằng tiếng Việt và tiếng Anh. Các nhánh cùng cột trong `src/flows.ts` biểu diễn nguồn dữ liệu, lựa chọn hoặc kết quả song song. Sơ đồ trên web, liên kết draw.fyi và JSON tải xuống dùng chung đồ thị.
+
+Cập nhật `src/project-catalog.ts`, `src/flows.ts` và danh sách song ngữ trong `public/index.html`, sau đó chạy `node --experimental-strip-types scripts/render-project-pages.mjs` để tạo lại trang dự án và sitemap. Chỉ liên kết đến mã nguồn công khai.
 
 ## Chạy local
 

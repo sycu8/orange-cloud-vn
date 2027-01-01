@@ -189,7 +189,7 @@
           <p data-en="A multi-tenant system: workspace, monitor, Boolean query, discovery, crawl, and Workers AI sentiment. It runs at reputation.orangecloud.vn.">Hệ thống đa tenant: workspace, monitor, truy vấn Boolean, discovery, crawl và phân loại cảm xúc bằng Workers AI. Đang chạy tại reputation.orangecloud.vn.</p>
           <p class="note" data-en="Public sources only. Not a covert surveillance tool.">Chỉ nguồn công khai. Không phải công cụ giám sát kín.</p>
           <div class="actions">
-            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
+            <a class="btn" href="#architecture" data-en="How it works ↓">Cách hoạt động ↓</a>
             <a class="btn btn-solid ext" href="https://reputation.orangecloud.vn/" target="_blank" rel="noopener noreferrer"><span data-en="Open site">Mở trang</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn ext" href="https://github.com/sycu8/reputation" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/#pulse"><span data-en="Back to the project list">Về danh sách dự án</span></a>
@@ -197,25 +197,58 @@
           <section class="architecture" id="architecture" aria-labelledby="arch-heading">
   <div class="studio-head">
     <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
-    <span class="source" data-en="Logical flow · 5 steps">Sơ đồ khái quát · 5 bước</span>
+    <span class="source" data-en="Select any of the 6 steps">Chọn một trong 6 bước</span>
   </div>
   <p data-en="A monitor finds relevant mentions. A queue processes sources before AI evaluates sentiment for the dashboard.">Bộ theo dõi tìm bài viết liên quan. Hàng đợi xử lý từng nguồn trước khi AI phân tích sắc thái và hiển thị kết quả.</p>
   <div class="flow">
-    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Monitor">Theo dõi</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Discovery">Tìm nguồn</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="Crawl queue">Hàng đợi</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Sentiment">Sắc thái</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>05</small><strong data-en="Dashboard">Thống kê</strong></button>
+    <svg class="wires" aria-hidden="true" width="100%" height="100%">
+      <defs><marker id="tip-base" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker><marker id="tip-lit" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+      <path data-from="0" data-to="1" />
+      <path data-from="1" data-to="2" />
+      <path data-from="1" data-to="3" />
+      <path data-from="2" data-to="4" />
+      <path data-from="3" data-to="4" />
+      <path data-from="4" data-to="5" />
+    </svg>
+    <div class="stage"><button class="node" type="button" aria-pressed="true" aria-controls="detail-0">
+      <small>01</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg><strong data-en="Monitor query">Điều kiện theo dõi</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-1">
+      <small>02</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg><strong data-en="Scheduled queue">Thu thập theo lịch</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-2">
+      <small>03</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg><strong data-en="Direct fetch">Đọc trực tiếp</strong>
+    </button><button class="node" type="button" aria-pressed="false" aria-controls="detail-3">
+      <small>04</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="Browser fallback">Dựng trang động</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-4">
+      <small>05</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4ZM18 2v6M15 5h6"/></svg><strong data-en="Filter and classify">Lọc và phân tích</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-5">
+      <small>06</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="Review mentions">Theo dõi phản hồi</strong>
+    </button></div>
   </div>
-  <div class="flow-tools">
-    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
-    <output aria-live="polite">01 / 05 · Theo dõi</output>
+  <div class="flow-card">
+    <div aria-live="polite" aria-atomic="true">
+      <output>01 / 06 · Điều kiện theo dõi</output>
+      <p class="step-detail" id="detail-0" data-en="Combine required and excluded keywords to narrow the topic being monitored.">Kết hợp từ khóa cần tìm và từ khóa loại trừ để giới hạn chủ đề theo dõi.</p>
+      <p class="step-detail" id="detail-1" data-en="A scheduled job discovers new links and queues each page for processing.">Tác vụ định kỳ tìm liên kết mới và xếp từng trang vào hàng đợi xử lý.</p>
+      <p class="step-detail" id="detail-2" data-en="The Worker reads article text directly when it is present in the HTML.">Worker lấy nội dung bài viết trực tiếp khi trang đã có văn bản trong HTML.</p>
+      <p class="step-detail" id="detail-3" data-en="For pages requiring JavaScript, Browser Run can render missing content.">Với trang cần JavaScript, Browser Run có thể dựng trang để lấy phần nội dung còn thiếu.</p>
+      <p class="step-detail" id="detail-4" data-en="R2 stores the original. The system checks relevance before Workers AI classifies sentiment.">Bản gốc được lưu trên R2. Hệ thống lọc độ liên quan rồi dùng Workers AI phân tích sắc thái.</p>
+      <p class="step-detail" id="detail-5" data-en="Review mentions on the dashboard and open the source to verify a negative alert.">Xem bài liên quan trên bảng theo dõi và mở bài gốc để xác minh cảnh báo tiêu cực.</p>
+    </div>
+    <div class="flow-tools">
+      <button type="button" class="btn" data-prev aria-label="Bước trước" data-en-aria="Previous step">←</button>
+      <button type="button" class="btn" data-run data-en="Play walkthrough">Xem từng bước</button>
+      <button type="button" class="btn" data-next aria-label="Bước tiếp" data-en-aria="Next step">→</button>
+    </div>
   </div>
   <div class="actions">
-    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/user.workers.queues.ai.browser/0001010202030304" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/user.queues.workers.browser.ai.browser/000101020103020403040405" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
     <a class="btn" download href="/diagrams/pulsewatch.json" data-en="Download JSON">Tải JSON</a>
   </div>
-  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+  <p class="source" data-en="The link opens the connections and service types. Import the JSON in draw.fyi for the original layout, names and explanations.">Liên kết mở các thành phần và đường nối. Nhập tệp JSON vào draw.fyi để giữ bố cục, tên và diễn giải từng bước.</p>
 </section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>

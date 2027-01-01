@@ -8,47 +8,69 @@
   "nodes": [
     {
       "id": "n0",
-      "type": "user",
-      "x": 100,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Telegram",
-      "desc": "Telegram",
+      "type": "workers",
+      "x": 80,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Telegram webhook",
+      "desc": "Telegram delivers a new chat message to the bot webhook on a Worker.",
       "color": "#3072ca"
     },
     {
       "id": "n1",
-      "type": "workers",
-      "x": 344,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Worker",
-      "desc": "Worker",
+      "type": "access",
+      "x": 390,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Chat rules",
+      "desc": "The bot checks the approved chat, message relevance and cooldown before replying.",
       "color": "#f26619"
     },
     {
       "id": "n2",
       "type": "agent",
-      "x": 588,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Agents SDK",
-      "desc": "Agents SDK",
+      "x": 700,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "Recent context",
+      "desc": "The agent reads recent messages to understand the topic behind a follow-up question.",
       "color": "#7859cc"
     },
     {
       "id": "n3",
-      "type": "user",
-      "x": 832,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Reply",
-      "desc": "Reply",
+      "type": "docs",
+      "x": 700,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "Checklists",
+      "desc": "The agent selects relevant steps from curated Cloudflare troubleshooting checklists.",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n4",
+      "type": "ai",
+      "x": 1010,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Draft reply",
+      "desc": "Workers AI uses context and checklists through AI Gateway to draft a short answer.",
       "color": "#148477"
+    },
+    {
+      "id": "n5",
+      "type": "users",
+      "x": 1320,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Group reply",
+      "desc": "The bot sends the suggestion back to the originating chat for the group to verify.",
+      "color": "#3072ca"
     }
   ],
   "edges": [
@@ -56,7 +78,7 @@
       "id": "e0",
       "a": "n0",
       "b": "n1",
-      "label": "",
+      "label": "01 → 02",
       "dash": false,
       "color": "#64758c"
     },
@@ -64,15 +86,39 @@
       "id": "e1",
       "a": "n1",
       "b": "n2",
-      "label": "",
+      "label": "02 → 03",
       "dash": false,
       "color": "#64758c"
     },
     {
       "id": "e2",
-      "a": "n2",
+      "a": "n1",
       "b": "n3",
-      "label": "",
+      "label": "02 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
+      "a": "n2",
+      "b": "n4",
+      "label": "03 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e4",
+      "a": "n3",
+      "b": "n4",
+      "label": "04 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e5",
+      "a": "n4",
+      "b": "n5",
+      "label": "05 → 06",
       "dash": false,
       "color": "#64758c"
     }

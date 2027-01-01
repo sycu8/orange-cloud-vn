@@ -447,39 +447,72 @@ if (statusBar) setInterval(() => { if (!document.hidden) loadStatus(); }, 300000
 
 const architecture = document.querySelector(".architecture");
 if (architecture) {
-  const nodes = [...architecture.querySelectorAll(".node")];
+  const board = architecture.querySelector(".flow");
+  const wires = board.querySelector(".wires");
+  const links = [...wires.querySelectorAll("[data-from]")];
+  const nodes = [...board.querySelectorAll(".node")];
+  const descriptions = architecture.querySelectorAll(".step-detail");
   const run = architecture.querySelector("[data-run]");
+  const prev = architecture.querySelector("[data-prev]");
+  const next = architecture.querySelector("[data-next]");
   const output = architecture.querySelector("output");
+  const label = i => String(i + 1).padStart(2, "0");
   let step = 0;
   let timer;
+
+  function connect() {
+    const vertical = getComputedStyle(board).flexDirection === "column";
+    const origin = wires.getBoundingClientRect();
+    const rects = nodes.map(n => n.getBoundingClientRect());
+    for (const line of links) {
+      const a = rects[line.dataset.from];
+      const b = rects[line.dataset.to];
+      const x = (vertical ? a.left + a.width / 2 : a.right) - origin.left;
+      const y = (vertical ? a.bottom : a.top + a.height / 2) - origin.top;
+      const endX = (vertical ? b.left + b.width / 2 : b.left - 2) - origin.left;
+      const endY = (vertical ? b.top - 2 : b.top + b.height / 2) - origin.top;
+      const mid = vertical ? (y + endY) / 2 : (x + endX) / 2;
+      const curve = vertical ? [x,mid,endX,mid] : [mid,y,mid,endY];
+      line.setAttribute("d", "M"+x+","+y+" C"+curve.join(",")+" "+endX+","+endY);
+    }
+  }
+  const observer = new ResizeObserver(connect);
+  [board,...nodes].forEach(n => observer.observe(n));
+
   function showStep(i) {
     step = i;
     nodes.forEach((n, index) => {
       n.setAttribute("aria-pressed", String(index === step));
-      n.classList.toggle("passed", index < step);
+      descriptions[index].hidden = index !== step;
     });
-    const path = nodes.slice(Math.max(0,i-1),i+1).map(n => n.querySelector("strong").textContent);
-    output.textContent = "0"+(step+1)+" / 0"+nodes.length+" · "+path.join(" → ");
+    links.forEach(line => line.classList.toggle("lit",
+      Number(line.dataset.from) === step || Number(line.dataset.to) === step));
+    prev.disabled = step === 0;
+    next.disabled = step === nodes.length - 1;
+    output.textContent = label(step)+" / "+label(nodes.length-1)+" · "+nodes[step].querySelector("strong").textContent;
   }
   function setPlayback(active) {
     clearInterval(timer);
     timer = null;
-    run.dataset.vi = active ? "Tạm dừng" : "Chạy mô phỏng";
-    run.dataset.en = active ? "Pause" : "Run flow";
+    run.dataset.vi = active ? "Tạm dừng" : "Xem từng bước";
+    run.dataset.en = active ? "Pause" : "Play walkthrough";
     run.textContent = currentLang() === "en" ? run.dataset.en : run.dataset.vi;
     if (!active) return;
     if (step === nodes.length - 1) showStep(0);
     timer = setInterval(() => {
       showStep(step + 1);
       if (step === nodes.length - 1) setPlayback(false);
-    }, 1450);
+    }, 4800);
   }
-  nodes.forEach((node, index) => node.addEventListener("click", () => {
+  function select(i) {
     setPlayback(false);
-    showStep(index);
-  }));
+    showStep(i);
+  }
+  nodes.forEach((node, index) => node.addEventListener("click", () => select(index)));
+  prev.addEventListener("click", () => select(step-1));
+  next.addEventListener("click", () => select(step+1));
+  run.addEventListener("click", () => setPlayback(!timer));
   new MutationObserver(() => showStep(step)).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   showStep(0);
-  run.addEventListener("click", () => setPlayback(!timer));
   document.addEventListener("visibilitychange", () => {if (document.hidden) setPlayback(false)});
 }

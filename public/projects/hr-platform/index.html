@@ -189,7 +189,7 @@
           <p data-en="Ten business modules for Vietnamese companies, in VND. Role-based access. Payslip files are stored on R2.">Mười module nghiệp vụ cho doanh nghiệp Việt Nam, đơn vị VND. Phân quyền theo vai trò. Tệp phiếu lương lưu trên R2.</p>
           <p class="note" data-en="Sample HR software. Not a substitute for labor-law or accounting advice.">Phần mềm mẫu. Không thay tư vấn luật lao động hay kế toán.</p>
           <div class="actions">
-            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
+            <a class="btn" href="#architecture" data-en="How it works ↓">Cách hoạt động ↓</a>
             <a class="btn btn-solid ext" href="https://hrm.orangecloud.vn/" target="_blank" rel="noopener noreferrer"><span data-en="Open site">Mở trang</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn ext" href="https://github.com/sycu8/hr-management-platform" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/#hr"><span data-en="Back to the project list">Về danh sách dự án</span></a>
@@ -197,24 +197,58 @@
           <section class="architecture" id="architecture" aria-labelledby="arch-heading">
   <div class="studio-head">
     <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
-    <span class="source" data-en="Logical flow · 4 steps">Sơ đồ khái quát · 4 bước</span>
+    <span class="source" data-en="Select any of the 6 steps">Chọn một trong 6 bước</span>
   </div>
   <p data-en="An employee selects a payslip. The service checks permissions before returning the file from private storage.">Nhân viên chọn phiếu lương. Dịch vụ kiểm tra quyền trước khi trả về tài liệu từ kho lưu trữ riêng.</p>
   <div class="flow">
-    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Employee portal">Cổng nhân viên</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Access checks">Kiểm tra quyền</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="Private payslips">Phiếu lương</strong></button>
-    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Document view">Xem tài liệu</strong></button>
+    <svg class="wires" aria-hidden="true" width="100%" height="100%">
+      <defs><marker id="tip-base" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker><marker id="tip-lit" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+      <path data-from="0" data-to="1" />
+      <path data-from="0" data-to="2" />
+      <path data-from="1" data-to="3" />
+      <path data-from="2" data-to="3" />
+      <path data-from="3" data-to="4" />
+      <path data-from="4" data-to="5" />
+    </svg>
+    <div class="stage"><button class="node" type="button" aria-pressed="true" aria-controls="detail-0">
+      <small>01</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="Select pay period">Chọn kỳ lương</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-1">
+      <small>02</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12ZM8 12l3 3 5-6"/></svg><strong data-en="Identity and role">Danh tính và vai trò</strong>
+    </button><button class="node" type="button" aria-pressed="false" aria-controls="detail-2">
+      <small>03</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6A9 4 0 1 0 21 6A9 4 0 1 0 3 6M3 6V18A9 4 0 0 0 21 18V6M3 12A9 4 0 0 0 21 12"/></svg><strong data-en="Payslip record">Hồ sơ phiếu lương</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-3">
+      <small>04</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12ZM8 12l3 3 5-6"/></svg><strong data-en="Authorize access">Đối chiếu quyền</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-4">
+      <small>05</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6A9 4 0 1 0 21 6A9 4 0 1 0 3 6M3 6V18A9 4 0 0 0 21 18V6M3 12A9 4 0 0 0 21 12"/></svg><strong data-en="Private PDF store">Kho PDF riêng</strong>
+    </button></div>
+    <div class="stage"><button class="node" type="button" aria-pressed="false" aria-controls="detail-5">
+      <small>06</small><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2ZM2 8h20M8 22h8M12 18v4"/></svg><strong data-en="View payslip">Xem phiếu lương</strong>
+    </button></div>
   </div>
-  <div class="flow-tools">
-    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
-    <output aria-live="polite">01 / 04 · Cổng nhân viên</output>
+  <div class="flow-card">
+    <div aria-live="polite" aria-atomic="true">
+      <output>01 / 06 · Chọn kỳ lương</output>
+      <p class="step-detail" id="detail-0" data-en="An employee selects a month in the internal portal to request the right payslip.">Nhân viên chọn tháng cần xem trong cổng nội bộ để yêu cầu đúng phiếu lương.</p>
+      <p class="step-detail" id="detail-1" data-en="The API identifies the signed-in account and the permissions assigned to its role.">API xác định tài khoản đang đăng nhập và quyền được cấp cho vai trò đó.</p>
+      <p class="step-detail" id="detail-2" data-en="D1 provides the period and owner of the requested payslip record.">D1 cung cấp thông tin về kỳ lương và chủ sở hữu phiếu được yêu cầu.</p>
+      <p class="step-detail" id="detail-3" data-en="The service checks access to this record. A denied request stops here.">Dịch vụ so khớp người yêu cầu với quyền xem hồ sơ. Nếu không đủ quyền, luồng dừng tại đây.</p>
+      <p class="step-detail" id="detail-4" data-en="After authorization the service retrieves the corresponding PDF from private R2 storage.">Sau khi được phép, dịch vụ lấy đúng tệp PDF tương ứng từ R2 riêng tư.</p>
+      <p class="step-detail" id="detail-5" data-en="The employee opens the selected period’s document in their own session.">Nhân viên mở tài liệu của kỳ đã chọn trong phiên làm việc của mình.</p>
+    </div>
+    <div class="flow-tools">
+      <button type="button" class="btn" data-prev aria-label="Bước trước" data-en-aria="Previous step">←</button>
+      <button type="button" class="btn" data-run data-en="Play walkthrough">Xem từng bước</button>
+      <button type="button" class="btn" data-next aria-label="Bước tiếp" data-en-aria="Next step">→</button>
+    </div>
   </div>
   <div class="actions">
-    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/browser.workers.r2.browser/000101020203" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/browser.access.d1.decision.r2.browser/000100020103020303040405" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
     <a class="btn" download href="/diagrams/hr-platform.json" data-en="Download JSON">Tải JSON</a>
   </div>
-  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+  <p class="source" data-en="The link opens the connections and service types. Import the JSON in draw.fyi for the original layout, names and explanations.">Liên kết mở các thành phần và đường nối. Nhập tệp JSON vào draw.fyi để giữ bố cục, tên và diễn giải từng bước.</p>
 </section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>

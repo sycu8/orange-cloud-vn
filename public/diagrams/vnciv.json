@@ -8,47 +8,69 @@
   "nodes": [
     {
       "id": "n0",
-      "type": "browser",
-      "x": 100,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Province selection",
-      "desc": "Province selection",
+      "type": "user",
+      "x": 80,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Pick indicator",
+      "desc": "Select a province and an indicator such as population to compare across provinces.",
       "color": "#3072ca"
     },
     {
       "id": "n1",
       "type": "workers",
-      "x": 344,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "VNciv API",
-      "desc": "VNciv API",
+      "x": 390,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Data API",
+      "desc": "The API returns data for the selected indicator and geographic coverage.",
       "color": "#f26619"
     },
     {
       "id": "n2",
-      "type": "browser",
-      "x": 588,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Map layers",
-      "desc": "Map layers",
+      "type": "db",
+      "x": 700,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "Province values",
+      "desc": "Match each locality’s value to its cell on the 34-province map.",
       "color": "#7859cc"
     },
     {
       "id": "n3",
-      "type": "user",
-      "x": 832,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Comparison",
-      "desc": "Comparison",
+      "type": "docs",
+      "x": 700,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "Source and year",
+      "desc": "Check the reference year, units and indicator definition in the statistical source.",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n4",
+      "type": "browser",
+      "x": 1010,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Map layer",
+      "desc": "The map shades each cell by value. Read the legend before comparing regions.",
       "color": "#148477"
+    },
+    {
+      "id": "n5",
+      "type": "users",
+      "x": 1320,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Compare and share",
+      "desc": "Open province details and share the current view so others can check the comparison.",
+      "color": "#3072ca"
     }
   ],
   "edges": [
@@ -56,7 +78,7 @@
       "id": "e0",
       "a": "n0",
       "b": "n1",
-      "label": "",
+      "label": "01 → 02",
       "dash": false,
       "color": "#64758c"
     },
@@ -64,15 +86,39 @@
       "id": "e1",
       "a": "n1",
       "b": "n2",
-      "label": "",
+      "label": "02 → 03",
       "dash": false,
       "color": "#64758c"
     },
     {
       "id": "e2",
-      "a": "n2",
+      "a": "n1",
       "b": "n3",
-      "label": "",
+      "label": "02 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
+      "a": "n2",
+      "b": "n4",
+      "label": "03 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e4",
+      "a": "n3",
+      "b": "n4",
+      "label": "04 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e5",
+      "a": "n4",
+      "b": "n5",
+      "label": "05 → 06",
       "dash": false,
       "color": "#64758c"
     }

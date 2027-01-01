@@ -9,46 +9,68 @@
     {
       "id": "n0",
       "type": "browser",
-      "x": 100,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Employee portal",
-      "desc": "Employee portal",
+      "x": 80,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Select pay period",
+      "desc": "An employee selects a month in the internal portal to request the right payslip.",
       "color": "#3072ca"
     },
     {
       "id": "n1",
-      "type": "workers",
-      "x": 344,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Access checks",
-      "desc": "Access checks",
+      "type": "access",
+      "x": 390,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "Identity and role",
+      "desc": "The API identifies the signed-in account and the permissions assigned to its role.",
       "color": "#f26619"
     },
     {
       "id": "n2",
-      "type": "r2",
-      "x": 588,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Private payslips",
-      "desc": "Private payslips",
-      "color": "#7859cc"
+      "type": "d1",
+      "x": 390,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "Payslip record",
+      "desc": "D1 provides the period and owner of the requested payslip record.",
+      "color": "#f26619"
     },
     {
       "id": "n3",
-      "type": "browser",
-      "x": 832,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Document view",
-      "desc": "Document view",
+      "type": "decision",
+      "x": 700,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Authorize access",
+      "desc": "The service checks access to this record. A denied request stops here.",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n4",
+      "type": "r2",
+      "x": 1010,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Private PDF store",
+      "desc": "After authorization the service retrieves the corresponding PDF from private R2 storage.",
       "color": "#148477"
+    },
+    {
+      "id": "n5",
+      "type": "browser",
+      "x": 1320,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "View payslip",
+      "desc": "The employee opens the selected period’s document in their own session.",
+      "color": "#3072ca"
     }
   ],
   "edges": [
@@ -56,23 +78,47 @@
       "id": "e0",
       "a": "n0",
       "b": "n1",
-      "label": "",
+      "label": "01 → 02",
       "dash": false,
       "color": "#64758c"
     },
     {
       "id": "e1",
-      "a": "n1",
+      "a": "n0",
       "b": "n2",
-      "label": "",
+      "label": "01 → 03",
       "dash": false,
       "color": "#64758c"
     },
     {
       "id": "e2",
+      "a": "n1",
+      "b": "n3",
+      "label": "02 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
       "a": "n2",
       "b": "n3",
-      "label": "",
+      "label": "03 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e4",
+      "a": "n3",
+      "b": "n4",
+      "label": "04 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e5",
+      "a": "n4",
+      "b": "n5",
+      "label": "05 → 06",
       "dash": false,
       "color": "#64758c"
     }

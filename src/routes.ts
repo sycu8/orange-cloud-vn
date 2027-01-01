@@ -46,6 +46,10 @@ const TAGS_TARGET = "https://onboarding.orangecloud.vn/blog/";
 
 const CANONICAL_PATH: Record<string, string> = {
   "/index.html": "/",
+  "/foundation": "/foundation/",
+  "/foundation/index.html": "/foundation/",
+  "/journey": "/journey/",
+  "/journey/index.html": "/journey/",
   "/about": "/about/",
   "/impact": "/impact/",
   "/impact/index.html": "/impact/",
@@ -68,6 +72,8 @@ const CANONICAL_PATH: Record<string, string> = {
 export function indexablePaths(): string[] {
   return [
     "/",
+    "/foundation/",
+    "/journey/",
     "/about/",
     "/impact/",
     "/support/",

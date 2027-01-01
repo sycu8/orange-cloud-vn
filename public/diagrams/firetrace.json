@@ -9,54 +9,87 @@
     {
       "id": "n0",
       "type": "cloud",
-      "x": 100,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Satellite data",
-      "desc": "Satellite data",
+      "x": 80,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "NASA FIRMS",
+      "desc": "Satellite observations provide a location and time for each thermal anomaly.",
       "color": "#3072ca"
     },
     {
       "id": "n1",
-      "type": "r2",
-      "x": 344,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "R2",
-      "desc": "R2",
-      "color": "#f26619"
+      "type": "docs",
+      "x": 80,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "PCCCR feed",
+      "desc": "The domestic forest fire monitoring feed adds observations for regional comparison.",
+      "color": "#3072ca"
     },
     {
       "id": "n2",
       "type": "workers",
-      "x": 588,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Map API",
-      "desc": "Map API",
-      "color": "#7859cc"
+      "x": 390,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Match detections",
+      "desc": "Compare location and time to avoid counting the same detection twice in one satellite pass.",
+      "color": "#f26619"
     },
     {
       "id": "n3",
-      "type": "browser",
-      "x": 832,
-      "y": 180,
-      "w": 180,
-      "h": 110,
-      "name": "Hotspot map",
-      "desc": "Hotspot map",
+      "type": "r2",
+      "x": 700,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Map data",
+      "desc": "Store processed map data in R2 so multiple viewers can use the same result.",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n4",
+      "type": "cdn",
+      "x": 1010,
+      "y": 220,
+      "w": 194,
+      "h": 120,
+      "name": "Worker and cache",
+      "desc": "The Worker serves cached data when available and otherwise reads the stored copy from R2.",
       "color": "#148477"
+    },
+    {
+      "id": "n5",
+      "type": "browser",
+      "x": 1320,
+      "y": 80,
+      "w": 194,
+      "h": 120,
+      "name": "Regional map",
+      "desc": "View detections in relation to boundaries, roads and nearby settlements on the map.",
+      "color": "#3072ca"
+    },
+    {
+      "id": "n6",
+      "type": "user",
+      "x": 1320,
+      "y": 360,
+      "w": 194,
+      "h": 120,
+      "name": "Detection details",
+      "desc": "Select a point to inspect observation time and source. A fire still requires independent confirmation.",
+      "color": "#3072ca"
     }
   ],
   "edges": [
     {
       "id": "e0",
       "a": "n0",
-      "b": "n1",
-      "label": "",
+      "b": "n2",
+      "label": "01 → 03",
       "dash": false,
       "color": "#64758c"
     },
@@ -64,7 +97,7 @@
       "id": "e1",
       "a": "n1",
       "b": "n2",
-      "label": "",
+      "label": "02 → 03",
       "dash": false,
       "color": "#64758c"
     },
@@ -72,7 +105,31 @@
       "id": "e2",
       "a": "n2",
       "b": "n3",
-      "label": "",
+      "label": "03 → 04",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
+      "a": "n3",
+      "b": "n4",
+      "label": "04 → 05",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e4",
+      "a": "n4",
+      "b": "n5",
+      "label": "05 → 06",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e5",
+      "a": "n4",
+      "b": "n6",
+      "label": "05 → 07",
       "dash": false,
       "color": "#64758c"
     }
