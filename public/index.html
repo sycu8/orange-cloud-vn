@@ -72,8 +72,16 @@
             "description": "Personal showcase of products built on the Cloudflare Developer Platform. Not a publication of Cloudflare, Inc. and not affiliated with Cloudflare, Inc.",
             "author": { "@id": "https://orangecloud.vn/#person" },
             "publisher": { "@id": "https://orangecloud.vn/#person" },
-            "dateModified": "2026-10-23",
+            "dateModified": "2027-01-01",
             "hasPart": [
+              { "@type": "WebPage", "name": "draw.fyi · EdgeSketch", "url": "https://orangecloud.vn/projects/draw-fyi/" },
+              { "@type": "WebPage", "name": "Orange Code", "url": "https://orangecloud.vn/projects/orange-code/" },
+              { "@type": "WebPage", "name": "Cloudflare + F5", "url": "https://orangecloud.vn/projects/cloudflare-f5/" },
+              { "@type": "WebPage", "name": "DriveWave", "url": "https://orangecloud.vn/projects/drivewave/" },
+              { "@type": "WebPage", "name": "Xe Bay Sài Gòn", "url": "https://orangecloud.vn/projects/xe-bay-sai-gon/" },
+              { "@type": "WebPage", "name": "Thánh Bài", "url": "https://orangecloud.vn/projects/thanh-bai/" },
+              { "@type": "WebPage", "name": "Telegram CF Assistant", "url": "https://orangecloud.vn/projects/telegram-cf-assistant/" },
+              { "@type": "WebPage", "name": "AppleTvHome", "url": "https://orangecloud.vn/projects/samsung-tv-home/" },
               { "@type": "WebPage", "name": "Kiểm tra phủ edge", "url": "https://orangecloud.vn/tools/edge-coverage/" },
               { "@type": "WebSite", "name": "OrangeCloud Insights", "url": "https://blog.orangecloud.vn/" },
               { "@type": "WebSite", "name": "OrangeCloud Onboarding", "url": "https://onboarding.orangecloud.vn/" },
@@ -256,6 +264,12 @@
             <p class="eyebrow" id="live-label"><span class="dot" aria-hidden="true"></span><span data-en="Live">Đang chạy</span></p>
             <ul class="live-list">
               <li>
+                <a href="https://draw.fyi/">
+                  <span class="live-name">EdgeSketch</span>
+                  <span class="live-meta"><span class="live-host">draw.fyi</span></span>
+                </a>
+              </li>
+              <li>
                 <a href="https://lookup.orangecloud.vn/">
                   <span class="live-name" data-en="Edge coverage">Kiểm tra phủ edge</span>
                   <span class="live-meta">
@@ -394,8 +408,8 @@
               <h2 data-en="Projects">Dự án</h2>
             </div>
           </div>
-          <p class="lede" data-en="Open a row for a short introduction, milestones, and stack.">
-            Mở một dòng để xem giới thiệu ngắn, các mốc và stack.
+          <p class="lede" data-en="Select a project to try it, explore the technology or view its source.">
+            Chọn một dự án để dùng thử, tìm hiểu công nghệ hoặc xem mã nguồn.
           </p>
           <div class="toolbar">
             <div class="chips" role="group" aria-label="Lọc dự án" data-en-aria="Filter projects">
@@ -407,14 +421,220 @@
             </div>
             <input id="search" class="search" type="search" placeholder="Tìm tên, stack, miền" data-en-placeholder="Search name, stack, domain" aria-label="Tìm dự án" data-en-aria="Search projects" />
           </div>
-          <p class="count"><span id="project-count">18</span> <span data-en="projects">dự án</span></p>
+          <p class="count"><span id="project-count">26</span> <span data-en="projects">dự án</span></p>
           <p class="empty" id="empty" data-en="No matching projects.">Không có dự án khớp.</p>
-          <div class="projects"><details class="project" id="vnciv" data-tags="live product"><summary><span class="idx">18</span><span class="id"><span class="name">VNciv</span><span class="lede" data-en="Explore Vietnam's 34 provinces and municipalities on an interactive hexagonal map.">Khám phá 34 tỉnh, thành phố Việt Nam trên bản đồ lục giác tương tác.</span></span><span class="pill pill-live" data-en="Live">Đang chạy</span></summary><div class="dossier"><div class="dossier-inner"><div class="dossier-grid"><div class="dossier-copy"><p data-en="A civic education project visualizing Vietnam's administrative geography with a tactical-style interactive map.">Dự án giáo dục cộng đồng trực quan hóa địa lý hành chính Việt Nam bằng bản đồ tương tác phong cách chiến thuật.</p><p class="note" data-en="An independent educational tool, not an official government map.">Dự án giáo dục độc lập, không phải bản đồ chính thức của cơ quan nhà nước.</p><div class="actions"><a class="btn" href="/projects/vnciv/" data-en="Project page">Trang dự án</a><a class="btn btn-solid ext" href="https://vnciv.orangecloud.vn/" target="_blank" rel="noopener noreferrer" data-en="Explore VNciv">Khám phá VNciv</a></div></div><div><h3>Stack</h3><ul class="stack"><li>Vibe Coding</li><li>Cloudflare</li><li>Geospatial</li><li>Education</li></ul></div></div></div></div></details>
+          <div class="projects">
+            <details class="project" id="draw-fyi" data-tags="live product platform">
+              <summary>
+                <span class="idx">01</span>
+                <span class="id">
+                  <span class="name">draw.fyi · EdgeSketch</span>
+                  <span class="lede" data-en="Draw cloud architecture diagrams and trace a request through the system.">Vẽ sơ đồ kiến trúc đám mây và mô phỏng đường đi của một yêu cầu.</span>
+                </span>
+                <span class="pill pill-live" data-en="Live">Đang chạy</span>
+              </summary>
+              <div class="dossier"><div class="dossier-inner"><div class="dossier-grid">
+                <div class="dossier-copy">
+                  <p data-en="Describe a use case to find a match among 200 templates with AI search. Drag in services from Cloudflare, AWS, Azure and Google Cloud, then simulate traffic to walk your team through the design.">Mô tả bài toán để AI tìm mẫu phù hợp trong thư viện 200 sơ đồ. Kéo thả các dịch vụ Cloudflare, AWS, Azure và Google Cloud, rồi chạy mô phỏng để giải thích luồng truy cập cho cả nhóm.</p>
+                  <p class="note" data-en="Export to PNG, SVG, Mermaid, draw.io or JSON. Integrate with MCP or the REST API.">Xuất PNG, SVG, Mermaid, draw.io hoặc JSON. Có thể tích hợp qua MCP và REST API.</p>
+                  <div class="actions">
+                    <a class="btn" href="/projects/draw-fyi/"><span data-en="Project page">Trang dự án</span></a>
+                    <a class="btn btn-solid ext" href="https://draw.fyi/" target="_blank" rel="noopener noreferrer"><span data-en="Start drawing">Vẽ ngay</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                    <a class="btn ext" href="https://draw.fyi/templates/" target="_blank" rel="noopener noreferrer"><span data-en="Browse templates">Xem mẫu</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                    <a class="btn ext" href="https://draw.fyi/developers" target="_blank" rel="noopener noreferrer"><span data-en="MCP and REST API">MCP và REST API</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                    <a class="btn ext" href="https://github.com/sycu8/draw-fyi-skill" target="_blank" rel="noopener noreferrer"><span data-en="Agent Skills">Agent Skills</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                  </div>
+                </div>
+                <div>
+                  <h3>Stack</h3>
+                  <ul class="stack"><li>Cloudflare Workers</li><li>AWS</li><li>Azure</li><li>GCP</li><li>Mermaid</li><li>MCP</li><li>REST API</li></ul>
+                </div>
+              </div></div></div>
+            </details>
+
+            <details class="project" id="orange-code" data-tags="lab platform">
+              <summary>
+                <span class="idx">02</span>
+                <span class="id">
+                  <span class="name">Orange Code</span>
+                  <span class="lede" data-en="Explore a repository, fix bugs and run tests with an AI coding assistant.">Đọc mã nguồn, sửa lỗi và kiểm thử với trợ lý AI trong cùng một không gian làm việc.</span>
+                </span>
+                <span class="pill pill-lab" data-en="Open source">Mã nguồn mở</span>
+              </summary>
+              <div class="dossier"><div class="dossier-inner"><div class="dossier-grid">
+                <div class="dossier-copy">
+                  <p data-en="Choose a GitHub repository, describe a change and review the diff before opening a pull request.">Chọn một kho GitHub, mô tả thay đổi cần thực hiện và xem từng dòng mã được sửa trước khi mở pull request.</p>
+                  <p class="note" data-en="The open-source project includes instructions for deploying to your own Cloudflare account.">Bản mã nguồn mở có hướng dẫn tự triển khai trên tài khoản Cloudflare của bạn.</p>
+                  <div class="actions">
+                    <a class="btn" href="/projects/orange-code/"><span data-en="Project page">Trang dự án</span></a>
+                    <a class="btn btn-solid ext" href="https://github.com/sycu8/ai-coding-workspace" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                  </div>
+                </div>
+                <div>
+                  <h3>Stack</h3>
+                  <ul class="stack"><li>Workers AI</li><li>AI Gateway</li><li>GitHub</li><li>Vectorize</li></ul>
+                </div>
+              </div></div></div>
+            </details>
+
+            <details class="project" id="cloudflare-f5" data-tags="live platform">
+              <summary>
+                <span class="idx">03</span>
+                <span class="id">
+                  <span class="name">Cloudflare + F5</span>
+                  <span class="lede" data-en="Explore how Cloudflare works with F5 BIG-IP for load balancing and application security.">Tra cứu cách phối hợp Cloudflare với F5 BIG-IP khi cân bằng tải và bảo vệ ứng dụng.</span>
+                </span>
+                <span class="pill pill-live" data-en="Live">Đang chạy</span>
+              </summary>
+              <div class="dossier"><div class="dossier-inner"><div class="dossier-grid">
+                <div class="dossier-copy">
+                  <p data-en="Start with a symptom such as lost sessions or errors after idle time. Follow the guide to check cookies, backend connections and OneConnect settings.">Chọn triệu chứng như mất phiên đăng nhập hoặc lỗi sau một khoảng nghỉ. Hướng dẫn giúp bạn lần theo cookie, kết nối đến máy chủ và các thiết lập OneConnect.</p>
+                  <p class="note" data-en="An independent English-language guide with examples for LTM and Advanced WAF.">Tài liệu độc lập bằng tiếng Anh, có ví dụ cho LTM và Advanced WAF.</p>
+                  <div class="actions">
+                    <a class="btn" href="/projects/cloudflare-f5/"><span data-en="Project page">Trang dự án</span></a>
+                    <a class="btn btn-solid ext" href="https://f5-n-cf.orangecloud.vn/" target="_blank" rel="noopener noreferrer"><span data-en="Open guide">Xem hướng dẫn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                  </div>
+                </div>
+                <div>
+                  <h3>Stack</h3>
+                  <ul class="stack"><li>F5 BIG-IP</li><li>LTM</li><li>WAF</li><li>OneConnect</li></ul>
+                </div>
+              </div></div></div>
+            </details>
+
+            <details class="project" id="drivewave" data-tags="live product">
+              <summary>
+                <span class="idx">04</span>
+                <span class="id">
+                  <span class="name">DriveWave</span>
+                  <span class="lede" data-en="Personal radio for drivers in Vietnam with news, weather and traffic updates.">Radio cá nhân cho tài xế Việt Nam với bản tin, thời tiết và thông tin giao thông.</span>
+                </span>
+                <span class="pill pill-live" data-en="Live">Đang chạy</span>
+              </summary>
+              <div class="dossier"><div class="dossier-inner"><div class="dossier-grid">
+                <div class="dossier-copy">
+                  <p data-en="Pick topics for a trip briefing. DriveWave supports Vietnamese and English narration as well as voice commands.">Chọn chủ đề muốn nghe để tạo bản tin cho chuyến đi. DriveWave hỗ trợ giọng đọc tiếng Việt và tiếng Anh cùng lệnh thoại.</p>
+                  <p class="note" data-en="The sign-in screen includes a demo option.">Có chế độ dùng thử ngay trên màn hình đăng nhập.</p>
+                  <div class="actions">
+                    <a class="btn" href="/projects/drivewave/"><span data-en="Project page">Trang dự án</span></a>
+                    <a class="btn btn-solid ext" href="https://drivewave.sycu-lee.workers.dev/" target="_blank" rel="noopener noreferrer"><span data-en="Open DriveWave">Mở DriveWave</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                    <a class="btn ext" href="https://github.com/sycu8/drivewave-driving-assistant" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                  </div>
+                </div>
+                <div>
+                  <h3>Stack</h3>
+                  <ul class="stack"><li>Cloudflare Workers</li><li>AI</li><li>Text-to-speech</li></ul>
+                </div>
+              </div></div></div>
+            </details>
+
+            <details class="project" id="xe-bay-sai-gon" data-tags="live product">
+              <summary>
+                <span class="idx">05</span>
+                <span class="id">
+                  <span class="name">Xe Bay Sài Gòn</span>
+                  <span class="lede" data-en="Drive down Nguyễn Huệ and fly across the Saigon River in a 3D browser game.">Lái xe trên phố Nguyễn Huệ rồi bay qua sông Sài Gòn trong trò chơi 3D trên trình duyệt.</span>
+                </span>
+                <span class="pill pill-live" data-en="Live">Đang chạy</span>
+              </summary>
+              <div class="dossier"><div class="dossier-inner"><div class="dossier-grid">
+                <div class="dossier-copy">
+                  <p data-en="Explore central Ho Chi Minh City, from Bitexco to Ba Son Bridge. Take delivery jobs or race through checkpoints as day turns to night.">Khám phá trung tâm TP.HCM qua những địa danh như Bitexco và cầu Ba Son. Bạn có thể nhận đơn giao hàng hoặc đua qua các chặng khi thành phố chuyển từ ngày sang đêm.</p>
+                  <p class="note" data-en="Buildings and vehicles are generated in code with Three.js.">Các tòa nhà và phương tiện được dựng bằng mã Three.js.</p>
+                  <div class="actions">
+                    <a class="btn" href="/projects/xe-bay-sai-gon/"><span data-en="Project page">Trang dự án</span></a>
+                    <a class="btn btn-solid ext" href="https://roadster.orangecloud.vn/" target="_blank" rel="noopener noreferrer"><span data-en="Play now">Chơi ngay</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                    <a class="btn ext" href="https://github.com/sycu8/Dao-choi-saigon" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                  </div>
+                </div>
+                <div>
+                  <h3>Stack</h3>
+                  <ul class="stack"><li>Three.js</li><li>WebGL</li><li>Workers Static Assets</li></ul>
+                </div>
+              </div></div></div>
+            </details>
+
+            <details class="project" id="thanh-bai" data-tags="live product">
+              <summary>
+                <span class="idx">06</span>
+                <span class="id">
+                  <span class="name">Thánh Bài</span>
+                  <span class="lede" data-en="Play first-person five-card poker against five opponents with distinct powers.">Đấu bài năm lá ở góc nhìn thứ nhất với năm đối thủ có phép thuật riêng.</span>
+                </span>
+                <span class="pill pill-live" data-en="Live">Đang chạy</span>
+              </summary>
+              <div class="dossier"><div class="dossier-inner"><div class="dossier-grid">
+                <div class="dossier-copy">
+                  <p data-en="Watch your opponent, choose which cards to replace and decide when to use a spell to turn the hand around.">Quan sát đối thủ, chọn lá muốn đổi và quyết định lúc dùng phép để xoay chuyển ván bài.</p>
+                  <p class="note" data-en="Play in a browser with Vietnamese or English controls.">Trò chơi chạy trên trình duyệt, có giao diện tiếng Việt và tiếng Anh.</p>
+                  <div class="actions">
+                    <a class="btn" href="/projects/thanh-bai/"><span data-en="Project page">Trang dự án</span></a>
+                    <a class="btn btn-solid ext" href="https://thanbai.orangecloud.vn/" target="_blank" rel="noopener noreferrer"><span data-en="Play now">Chơi ngay</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                  </div>
+                </div>
+                <div>
+                  <h3>Stack</h3>
+                  <ul class="stack"><li>WebGL</li><li>JavaScript</li><li>Cloudflare Workers</li></ul>
+                </div>
+              </div></div></div>
+            </details>
+
+            <details class="project" id="telegram-cf-assistant" data-tags="lab platform">
+              <summary>
+                <span class="idx">07</span>
+                <span class="id">
+                  <span class="name">Telegram CF Assistant</span>
+                  <span class="lede" data-en="Troubleshoot Cloudflare issues with an assistant in Telegram.">Trợ lý hỗ trợ xử lý sự cố Cloudflare trong nhóm Telegram.</span>
+                </span>
+                <span class="pill pill-lab" data-en="Lab">Thử nghiệm</span>
+              </summary>
+              <div class="dossier"><div class="dossier-inner"><div class="dossier-grid">
+                <div class="dossier-copy">
+                  <p data-en="The assistant keeps track of recent discussion so a team can continue investigating an issue without repeating the context.">Trợ lý theo dõi ngữ cảnh trao đổi gần đây để nhóm có thể tiếp tục phân tích sự cố mà không cần kể lại từ đầu.</p>
+                  <p class="note" data-en="Administrators specify which chats the assistant can join.">Quản trị viên chọn những nhóm trò chuyện được phép sử dụng trợ lý.</p>
+                  <div class="actions">
+                    <a class="btn" href="/projects/telegram-cf-assistant/"><span data-en="Project page">Trang dự án</span></a>
+                    <a class="btn btn-solid ext" href="https://github.com/sycu8/telegram-cf-assistant" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                  </div>
+                </div>
+                <div>
+                  <h3>Stack</h3>
+                  <ul class="stack"><li>Cloudflare Workers</li><li>Agents SDK</li><li>Telegram</li></ul>
+                </div>
+              </div></div></div>
+            </details>
+
+            <details class="project" id="samsung-tv-home" data-tags="lab product">
+              <summary>
+                <span class="idx">08</span>
+                <span class="id">
+                  <span class="name">AppleTvHome</span>
+                  <span class="lede" data-en="A custom home screen for Samsung TVs running Tizen.">Màn hình chính tùy chỉnh cho TV Samsung chạy Tizen.</span>
+                </span>
+                <span class="pill pill-lab" data-en="Lab">Thử nghiệm</span>
+              </summary>
+              <div class="dossier"><div class="dossier-inner"><div class="dossier-grid">
+                <div class="dossier-copy">
+                  <p data-en="Place five favourite apps alongside a clock, weather and calendar. Choose a set of wallpapers to rotate over time.">Đặt năm ứng dụng thường dùng cạnh đồng hồ, thời tiết và lịch. Chọn bộ ảnh nền để màn hình tự đổi theo thời gian.</p>
+                  <p class="note" data-en="Installed as a separate .wgt app, it leaves the TV firmware unchanged.">Ứng dụng cài riêng dưới dạng gói .wgt và giữ nguyên phần mềm hệ thống của TV.</p>
+                  <div class="actions">
+                    <a class="btn" href="/projects/samsung-tv-home/"><span data-en="Project page">Trang dự án</span></a>
+                    <a class="btn btn-solid ext" href="https://github.com/sycu8/Customize-Samsung-TV" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                  </div>
+                </div>
+                <div>
+                  <h3>Stack</h3>
+                  <ul class="stack"><li>Samsung</li><li>Tizen</li><li>Web app</li></ul>
+                </div>
+              </div></div></div>
+            </details>
+
+            <details class="project" id="vnciv" data-tags="live product"><summary><span class="idx">09</span><span class="id"><span class="name">VNciv</span><span class="lede" data-en="Explore Vietnam's 34 provinces and municipalities on an interactive hexagonal map.">Khám phá 34 tỉnh, thành phố Việt Nam trên bản đồ lục giác tương tác.</span></span><span class="pill pill-live" data-en="Live">Đang chạy</span></summary><div class="dossier"><div class="dossier-inner"><div class="dossier-grid"><div class="dossier-copy"><p data-en="A civic education project visualizing Vietnam's administrative geography with a tactical-style interactive map.">Dự án giáo dục cộng đồng trực quan hóa địa lý hành chính Việt Nam bằng bản đồ tương tác phong cách chiến thuật.</p><p class="note" data-en="An independent educational tool, not an official government map.">Dự án giáo dục độc lập, không phải bản đồ chính thức của cơ quan nhà nước.</p><div class="actions"><a class="btn" href="/projects/vnciv/" data-en="Project page">Trang dự án</a><a class="btn btn-solid ext" href="https://vnciv.orangecloud.vn/" target="_blank" rel="noopener noreferrer" data-en="Explore VNciv">Khám phá VNciv</a></div></div><div><h3>Stack</h3><ul class="stack"><li>Vibe Coding</li><li>Cloudflare</li><li>Geospatial</li><li>Education</li></ul></div></div></div></div></details>
 
 
             <details class="project" id="edge" data-tags="live platform">
               <summary>
-                <span class="idx">01</span>
+                <span class="idx">10</span>
                 <span class="id">
                   <span class="name" data-en="Edge coverage check">Kiểm tra phủ edge</span>
                   <span class="lede" data-en="DNS records, resolver comparison, subdomain scan, and the CDN used on the page.">Bản ghi DNS, đối chiếu resolver, quét subdomain và CDN trên trang.</span>
@@ -446,7 +666,7 @@
 
             <details class="project" id="onboarding" data-tags="live platform">
               <summary>
-                <span class="idx">02</span>
+                <span class="idx">11</span>
                 <span class="id">
                   <span class="name">Cloudflare Onboarding Journey</span>
                   <span class="lede" data-en="A three-language learning hub for Application Services, the Developer Platform, and Cloudflare One.">Hub học ba ngôn ngữ về Application Services, Developer Platform và Cloudflare One.</span>
@@ -479,7 +699,7 @@
 
             <details class="project" id="ready" data-tags="live platform">
               <summary>
-                <span class="idx">03</span>
+                <span class="idx">12</span>
                 <span class="id">
                   <span class="name">CF Ready</span>
                   <span class="lede" data-en="Checks go-live readiness for Cloudflare: migration, security, SEO, AI, and smoke tests.">Kiểm tra sẵn sàng trước khi deploy lên Cloudflare: migration, bảo mật, SEO, AI và smoke test.</span>
@@ -510,14 +730,14 @@
             </details>
 
 
-            <details class="project" id="case" data-tags="lab platform">
+            <details class="project" id="case" data-tags="live platform">
               <summary>
-                <span class="idx">04</span>
+                <span class="idx">13</span>
                 <span class="id">
                   <span class="name">Support Case Helper</span>
                   <span class="lede" data-en="Collects evidence and drafts a Cloudflare support case. Includes a read-only MCP server.">Thu thập bằng chứng và soạn case hỗ trợ Cloudflare. Kèm MCP server chỉ đọc.</span>
                 </span>
-                <span class="pill pill-lab" data-en="Lab">Thử nghiệm</span>
+                <span class="pill pill-live" data-en="Live">Đang chạy</span>
               </summary>
               <div class="dossier"><div class="dossier-inner"><div class="dossier-grid">
                 <div class="dossier-copy">
@@ -525,6 +745,7 @@
                   <p class="note" data-en="Results are troubleshooting hypotheses, not confirmed root causes. Do not use a Global API Key.">Kết quả là giả thuyết xử lý sự cố, không phải kết luận nguyên nhân. Không dùng Global API Key.</p>
                   <div class="actions">
                     <a class="btn" href="/projects/case-helper/"><span data-en="Project page">Trang dự án</span></a>
+                    <a class="btn btn-solid ext" href="https://helpr.orangecloud.vn/" target="_blank" rel="noopener noreferrer" data-en="Draft a case">Soạn yêu cầu</a>
                     <a class="btn ext" href="https://github.com/sycu8/Cloudflare-Case-Helpr" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
                   </div>
                 </div>
@@ -545,7 +766,7 @@
 
             <details class="project" id="omc" data-tags="lab platform">
               <summary>
-                <span class="idx">05</span>
+                <span class="idx">14</span>
                 <span class="id">
                   <span class="name">One Man Company</span>
                   <span class="lede" data-en="From a founder idea to artifacts and a Worker deploy, with agents that help plan the work.">Từ ý tưởng founder tới artifact và bản deploy Worker, với các agent hỗ trợ lập kế hoạch.</span>
@@ -578,7 +799,7 @@
 
             <details class="project" id="launch" data-tags="live product">
               <summary>
-                <span class="idx">06</span>
+                <span class="idx">15</span>
                 <span class="id">
                   <span class="name">OCLaunch</span>
                   <span class="lede" data-en="Collects product feedback, reviews improvements, and tracks releases.">Thu thập phản hồi sản phẩm, duyệt cải tiến và theo dõi bản phát hành.</span>
@@ -611,7 +832,7 @@
 
             <details class="project" id="hr" data-tags="live product">
               <summary>
-                <span class="idx">07</span>
+                <span class="idx">16</span>
                 <span class="id">
                   <span class="name">HR Management Platform</span>
                   <span class="lede" data-en="A Vietnamese HR portal for leave, travel, payroll, hiring, OKRs, and training.">Cổng nhân sự tiếng Việt: nghỉ phép, công tác, lương, tuyển dụng, OKR và đào tạo.</span>
@@ -644,7 +865,7 @@
 
             <details class="project" id="bhxh" data-tags="live product">
               <summary>
-                <span class="idx">08</span>
+                <span class="idx">17</span>
                 <span class="id">
                   <span class="name">BHXH HR Assistant</span>
                   <span class="lede" data-en="Employee HR self-service plus a cited desk for social, health, and unemployment insurance.">Cổng HR self-service và tra cứu BHXH, BHYT, BHTN có trích nguồn.</span>
@@ -677,7 +898,7 @@
 
             <details class="project" id="pulse" data-tags="live product">
               <summary>
-                <span class="idx">09</span>
+                <span class="idx">18</span>
                 <span class="id">
                   <span class="name">PulseWatch</span>
                   <span class="lede" data-en="Monitors public mentions of a person, brand, or product.">Theo dõi mention công khai về tên, thương hiệu hoặc sản phẩm.</span>
@@ -710,7 +931,7 @@
 
             <details class="project" id="pitch" data-tags="live product">
               <summary>
-                <span class="idx">10</span>
+                <span class="idx">19</span>
                 <span class="id">
                   <span class="name">PitchIntel</span>
                   <span class="lede" data-en="Tactical analysis and match probabilities for the 2026 World Cup.">Phân tích chiến thuật và xác suất trận cho World Cup 2026.</span>
@@ -743,7 +964,7 @@
 
             <details class="project" id="poker" data-tags="live product">
               <summary>
-                <span class="idx">11</span>
+                <span class="idx">20</span>
                 <span class="id">
                   <span class="name">Poker Faces</span>
                   <span class="lede" data-en="Private play-money Texas Hold’em for friends.">Texas Hold’em chip ảo cho bàn riêng với bạn bè.</span>
@@ -776,7 +997,7 @@
 
             <details class="project" id="market" data-tags="live product">
               <summary>
-                <span class="idx">12</span>
+                <span class="idx">21</span>
                 <span class="id">
                   <span class="name">VN Market Daily</span>
                   <span class="lede" data-en="Vietnam market news, refreshed every five minutes.">Tin chứng khoán Việt Nam, làm mới mỗi năm phút.</span>
@@ -809,7 +1030,7 @@
 
             <details class="project" id="meal" data-tags="live product">
               <summary>
-                <span class="idx">13</span>
+                <span class="idx">22</span>
                 <span class="id">
                   <span class="name">Pregnancy Meal Planner</span>
                   <span class="lede" data-en="A free 7-day Vietnamese pregnancy meal plan. Stored on the user's device.">Thực đơn Việt 7 ngày cho thai kỳ. Miễn phí. Lưu trên máy người dùng.</span>
@@ -822,7 +1043,7 @@
                   <p class="note" data-en="For reference only. Not medical advice. Profiles stay in localStorage. The public site is pregnancymeal.tips.">Chỉ để tham khảo. Không phải tư vấn y tế. Hồ sơ lưu localStorage. Trang công khai là pregnancymeal.tips.</p>
                   <div class="actions">
                     <a class="btn" href="/projects/pregnancy-meal/"><span data-en="Project page">Trang dự án</span></a>
-                    <a class="btn ext" href="https://github.com/sycu8/pregnancy-meal-plan" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a> <a class="btn btn-solid ext" href="https://pregnancymeal.tips/" target="_blank" rel="noopener noreferrer"><span data-en="Open site">Mở trang</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
+                    <a class="btn btn-solid ext" href="https://pregnancymeal.tips/" target="_blank" rel="noopener noreferrer"><span data-en="Open site">Mở trang</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
                   </div>
                 </div>
                 <div>
@@ -842,7 +1063,7 @@
 
             <details class="project" id="viva" data-tags="lab product demo">
               <summary>
-                <span class="idx">14</span>
+                <span class="idx">23</span>
                 <span class="id">
                   <span class="name">VivaAge</span>
                   <span class="lede" data-en="Helps Vietnamese adults from age 40 prepare for health, money, and care skills.">Hỗ trợ người Việt từ 40 tuổi chuẩn bị sức khỏe, tài chính và kỹ năng chăm sóc.</span>
@@ -875,7 +1096,7 @@
 
             <details class="project" id="insights" data-tags="lab seed">
               <summary>
-                <span class="idx">15</span>
+                <span class="idx">24</span>
                 <span class="id">
                   <span class="name">Orange Cloud Insights</span>
                   <span class="lede" data-en="Notes repository, plus the public site at blog.orangecloud.vn.">Repository ghi chú, và trang công khai tại blog.orangecloud.vn.</span>
@@ -907,7 +1128,7 @@
 
             <details class="project" id="firetrace" data-tags="live product">
               <summary>
-                <span class="idx">16</span>
+                <span class="idx">25</span>
                 <span class="id">
                   <span class="name">FireTrace</span>
                   <span class="lede" data-en="A map of satellite hotspots in Vietnam.">Bản đồ điểm nhiệt vệ tinh tại Việt Nam.</span>
@@ -937,7 +1158,7 @@
 
             <details class="project" id="ancu" data-tags="live product">
               <summary>
-                <span class="idx">17</span>
+                <span class="idx">26</span>
                 <span class="id">
                   <span class="name">AnCư 3D</span>
                   <span class="lede" data-en="Understand a home before you call it home.">Hiểu căn nhà trước khi gọi là nhà.</span>

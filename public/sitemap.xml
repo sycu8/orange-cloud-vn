@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://orangecloud.vn/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/" />
@@ -13,6 +13,41 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/about/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/about/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/about/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/impact/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/impact/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/impact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/impact/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/support/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/support/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/support/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/support/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/transparency/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/transparency/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/transparency/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/transparency/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/submit-idea/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/submit-idea/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/submit-idea/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/submit-idea/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/projects/vnciv/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/vnciv/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/vnciv/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/vnciv/" />
   </url>
   <url>
     <loc>https://orangecloud.vn/status/</loc>
@@ -51,7 +86,7 @@
   </url>
   <url>
     <loc>https://orangecloud.vn/projects/case-helper/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/case-helper/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/case-helper/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/case-helper/" />
@@ -114,7 +149,7 @@
   </url>
   <url>
     <loc>https://orangecloud.vn/projects/pregnancy-meal/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/pregnancy-meal/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/pregnancy-meal/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/pregnancy-meal/" />
@@ -147,9 +182,60 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/ancu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/ancu/" />
   </url>
-  <url><loc>https://orangecloud.vn/impact/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/impact/" /><xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/impact/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/impact/" /></url>
-  <url><loc>https://orangecloud.vn/support/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/support/" /><xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/support/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/support/" /></url>
-  <url><loc>https://orangecloud.vn/transparency/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/transparency/" /><xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/transparency/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/transparency/" /></url>
-  <url><loc>https://orangecloud.vn/submit-idea/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/submit-idea/" /><xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/submit-idea/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/submit-idea/" /></url>
-  <url><loc>https://orangecloud.vn/projects/vnciv/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/vnciv/" /><xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/vnciv/" /><xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/vnciv/" /></url>
+  <url>
+    <loc>https://orangecloud.vn/projects/draw-fyi/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/draw-fyi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/draw-fyi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/draw-fyi/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/projects/orange-code/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/orange-code/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/orange-code/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/orange-code/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/projects/cloudflare-f5/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/cloudflare-f5/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/cloudflare-f5/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/cloudflare-f5/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/projects/drivewave/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/drivewave/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/drivewave/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/drivewave/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/projects/xe-bay-sai-gon/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/xe-bay-sai-gon/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/xe-bay-sai-gon/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/xe-bay-sai-gon/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/projects/thanh-bai/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/thanh-bai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/thanh-bai/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/thanh-bai/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/projects/telegram-cf-assistant/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/telegram-cf-assistant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/telegram-cf-assistant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/telegram-cf-assistant/" />
+  </url>
+  <url>
+    <loc>https://orangecloud.vn/projects/samsung-tv-home/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://orangecloud.vn/projects/samsung-tv-home/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://orangecloud.vn/projects/samsung-tv-home/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orangecloud.vn/projects/samsung-tv-home/" />
+  </url>
 </urlset>

@@ -24,6 +24,10 @@ placeholderNodes.forEach((node) => {
 });
 
 const projects = [...document.querySelectorAll(".project")];
+const projectHosts = new Map(projects.map(project => [
+  project,
+  [...project.querySelectorAll('a[href^="https://"]')].map(link => link.hostname).join(" "),
+]));
 const count = document.querySelector("#project-count");
 const empty = document.querySelector("#empty");
 const search = document.querySelector("#search");
@@ -126,7 +130,7 @@ function applyFilter() {
   projects.forEach((project) => {
     const tags = (project.dataset.tags || "").split(/\s+/).filter(Boolean);
     const tagOk = filter === "all" || tags.includes(filter);
-    const textOk = needle.length === 0 || project.textContent.toLowerCase().includes(needle);
+    const textOk = needle.length === 0 || project.textContent.toLowerCase().includes(needle) || projectHosts.get(project).includes(needle);
     const visible = tagOk && textOk;
     project.hidden = !visible;
     if (visible) shown += 1;
