@@ -146,8 +146,9 @@
       <nav id="site-nav" class="nav-links" aria-label="Trang" data-en-aria="Pages">
         <a href="/#projects" data-en="Projects">Dự án</a>
         <a href="/about/" data-en="About">Giới thiệu</a>
-        <a href="/status/" data-en="Status">Trạng thái</a>
-        <a href="/#faq" data-en="FAQ">Hỏi đáp</a>
+        <a href="/impact/" data-en="Impact">Tác động</a>
+        <a href="/#updates" data-en="Updates">Cập nhật</a>
+        <a href="/support/" data-en="Support">Đồng hành</a>
       </nav>
       <div class="nav-tools">
         <button
@@ -188,9 +189,32 @@
           <p data-en="Watch your opponent, choose which cards to replace and decide when to use a spell to turn the hand around.">Quan sát đối thủ, chọn lá muốn đổi và quyết định lúc dùng phép để xoay chuyển ván bài.</p>
           <p class="note" data-en="Play in a browser with Vietnamese or English controls.">Trò chơi chạy trên trình duyệt, có giao diện tiếng Việt và tiếng Anh.</p>
           <div class="actions">
+            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
             <a class="btn btn-solid ext" href="https://thanbai.orangecloud.vn/" target="_blank" rel="noopener noreferrer"><span data-en="Play now">Chơi ngay</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/#thanh-bai"><span data-en="Back to the project list">Về danh sách dự án</span></a>
           </div>
+          <section class="architecture" id="architecture" aria-labelledby="arch-heading">
+  <div class="studio-head">
+    <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
+    <span class="source" data-en="Logical flow · 4 steps">Sơ đồ khái quát · 4 bước</span>
+  </div>
+  <p data-en="After the game loads, the player chooses a card or spell. The board displays the outcome of the turn.">Sau khi tải trò chơi, người chơi chọn lá bài hoặc phép thuật. Giao diện cập nhật bàn chơi theo diễn biến của lượt.</p>
+  <div class="flow">
+    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Game files">Tệp trò chơi</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Card table">Bàn bài</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="Player action">Lượt chơi</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Game view">Giao diện</strong></button>
+  </div>
+  <div class="flow-tools">
+    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
+    <output aria-live="polite">01 / 04 · Tệp trò chơi</output>
+  </div>
+  <div class="actions">
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/workers.browser.user.browser/000101020203" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn" download href="/diagrams/thanh-bai.json" data-en="Download JSON">Tải JSON</a>
+  </div>
+  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+</section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>
             <article>

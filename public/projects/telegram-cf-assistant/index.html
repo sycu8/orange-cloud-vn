@@ -146,8 +146,9 @@
       <nav id="site-nav" class="nav-links" aria-label="Trang" data-en-aria="Pages">
         <a href="/#projects" data-en="Projects">Dự án</a>
         <a href="/about/" data-en="About">Giới thiệu</a>
-        <a href="/status/" data-en="Status">Trạng thái</a>
-        <a href="/#faq" data-en="FAQ">Hỏi đáp</a>
+        <a href="/impact/" data-en="Impact">Tác động</a>
+        <a href="/#updates" data-en="Updates">Cập nhật</a>
+        <a href="/support/" data-en="Support">Đồng hành</a>
       </nav>
       <div class="nav-tools">
         <button
@@ -188,9 +189,32 @@
           <p data-en="The assistant keeps track of recent discussion so a team can continue investigating an issue without repeating the context.">Trợ lý theo dõi ngữ cảnh trao đổi gần đây để nhóm có thể tiếp tục phân tích sự cố mà không cần kể lại từ đầu.</p>
           <p class="note" data-en="Administrators specify which chats the assistant can join.">Quản trị viên chọn những nhóm trò chuyện được phép sử dụng trợ lý.</p>
           <div class="actions">
+            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
             <a class="btn ext" href="https://github.com/sycu8/telegram-cf-assistant" target="_blank" rel="noopener noreferrer"><span data-en="Source">Mã nguồn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/#telegram-cf-assistant"><span data-en="Back to the project list">Về danh sách dự án</span></a>
           </div>
+          <section class="architecture" id="architecture" aria-labelledby="arch-heading">
+  <div class="studio-head">
+    <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
+    <span class="source" data-en="Logical flow · 4 steps">Sơ đồ khái quát · 4 bước</span>
+  </div>
+  <p data-en="A message from an approved chat reaches the Worker. The agent uses recent context to reply to the chat.">Tin nhắn từ nhóm được phép đến Worker. Trợ lý dùng ngữ cảnh gần đây để soạn phản hồi cho nhóm.</p>
+  <div class="flow">
+    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Telegram">Telegram</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Worker">Worker</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="Agents SDK">Agents SDK</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Reply">Phản hồi</strong></button>
+  </div>
+  <div class="flow-tools">
+    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
+    <output aria-live="polite">01 / 04 · Telegram</output>
+  </div>
+  <div class="actions">
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/user.workers.agent.user/000101020203" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn" download href="/diagrams/telegram-cf-assistant.json" data-en="Download JSON">Tải JSON</a>
+  </div>
+  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+</section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>
             <article>

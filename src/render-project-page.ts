@@ -1,3 +1,4 @@
+import { renderArchitecture } from "./architecture.ts";
 import {
   PERSON_ID,
   PERSON_SAME_AS,
@@ -5,7 +6,7 @@ import {
   type ProjectPage,
 } from "./project-catalog.ts";
 
-const UPDATED = "2026-10-23";
+const UPDATED = "2027-01-01";
 
 function escapeHtml(value: string): string {
   return value
@@ -78,7 +79,7 @@ export function renderProjectPage(project: ProjectPage): string {
         inLanguage: ["vi", "en"],
         isPartOf: { "@id": "https://orangecloud.vn/#website" },
         about: { "@id": PERSON_ID },
-        dateModified: project.updated ?? UPDATED,
+        dateModified: UPDATED,
         description: project.ledeEn,
       },
       {
@@ -155,8 +156,9 @@ ${JSON.stringify(graph, null, 2).replace(/^/gm, "      ")}
       <nav id="site-nav" class="nav-links" aria-label="Trang" data-en-aria="Pages">
         <a href="/#projects" data-en="Projects">Dự án</a>
         <a href="/about/" data-en="About">Giới thiệu</a>
-        <a href="/status/" data-en="Status">Trạng thái</a>
-        <a href="/#faq" data-en="FAQ">Hỏi đáp</a>
+        <a href="/impact/" data-en="Impact">Tác động</a>
+        <a href="/#updates" data-en="Updates">Cập nhật</a>
+        <a href="/support/" data-en="Support">Đồng hành</a>
       </nav>
       <div class="nav-tools">
         <button
@@ -197,8 +199,10 @@ ${JSON.stringify(graph, null, 2).replace(/^/gm, "      ")}
           <p data-en="${escapeHtml(project.bodyEn)}">${escapeHtml(project.bodyVi)}</p>
           <p class="note" data-en="${escapeHtml(project.noteEn)}">${escapeHtml(project.noteVi)}</p>
           <div class="actions">
+            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
 ${actionLinks}
           </div>
+          ${renderArchitecture(project.slug)}
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>
             <article>

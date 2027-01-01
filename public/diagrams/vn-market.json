@@ -1,0 +1,99 @@
+{
+  "title": "VN Market Daily",
+  "zone": "Orange Cloud",
+  "frame": false,
+  "prompt": "The Worker collects selected feeds. The briefing presents summaries alongside links to original articles.",
+  "options": [],
+  "template": -1,
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "schedule",
+      "x": 100,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "News sync",
+      "desc": "News sync",
+      "color": "#3072ca"
+    },
+    {
+      "id": "n1",
+      "type": "workers",
+      "x": 344,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Source feeds",
+      "desc": "Source feeds",
+      "color": "#f26619"
+    },
+    {
+      "id": "n2",
+      "type": "ai",
+      "x": 588,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Workers AI",
+      "desc": "Workers AI",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n3",
+      "type": "d1",
+      "x": 832,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "News archive",
+      "desc": "News archive",
+      "color": "#148477"
+    },
+    {
+      "id": "n4",
+      "type": "browser",
+      "x": 1076,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Daily briefing",
+      "desc": "Daily briefing",
+      "color": "#3072ca"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "a": "n0",
+      "b": "n1",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e1",
+      "a": "n1",
+      "b": "n2",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e2",
+      "a": "n2",
+      "b": "n3",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
+      "a": "n3",
+      "b": "n4",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    }
+  ]
+}

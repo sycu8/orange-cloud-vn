@@ -252,8 +252,8 @@ export const PROJECT_PAGES: readonly ProjectPage[] = [
     anchor: "meal",
     nameVi: "Pregnancy Meal Planner",
     nameEn: "Pregnancy Meal Planner",
-    ledeVi: "Thực đơn Việt 7 ngày cho thai kỳ. Miễn phí. Lưu trên máy người dùng.",
-    ledeEn: "A free 7-day Vietnamese pregnancy meal plan. Stored on the user's device.",
+    ledeVi: "Lên thực đơn bảy ngày cho mẹ khi mang thai và trong năm đầu sau sinh.",
+    ledeEn: "Plan a week of meals during pregnancy and the first year after birth.",
     bodyVi:
       "Lập thực đơn nhiều bước, danh sách đi chợ và ghi chú tình trạng thường gặp. Bản tiếng Việt đang chạy tại pregnancymeal.tips/vi. Bản đầu không yêu cầu tài khoản.",
     bodyEn:

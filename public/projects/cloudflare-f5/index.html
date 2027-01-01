@@ -146,8 +146,9 @@
       <nav id="site-nav" class="nav-links" aria-label="Trang" data-en-aria="Pages">
         <a href="/#projects" data-en="Projects">Dự án</a>
         <a href="/about/" data-en="About">Giới thiệu</a>
-        <a href="/status/" data-en="Status">Trạng thái</a>
-        <a href="/#faq" data-en="FAQ">Hỏi đáp</a>
+        <a href="/impact/" data-en="Impact">Tác động</a>
+        <a href="/#updates" data-en="Updates">Cập nhật</a>
+        <a href="/support/" data-en="Support">Đồng hành</a>
       </nav>
       <div class="nav-tools">
         <button
@@ -188,9 +189,32 @@
           <p data-en="Start with a symptom such as lost sessions or errors after idle time. Follow the guide to check cookies, backend connections and OneConnect settings.">Chọn triệu chứng như mất phiên đăng nhập hoặc lỗi sau một khoảng nghỉ. Hướng dẫn giúp bạn lần theo cookie, kết nối đến máy chủ và các thiết lập OneConnect.</p>
           <p class="note" data-en="An independent English-language guide with examples for LTM and Advanced WAF.">Tài liệu độc lập bằng tiếng Anh, có ví dụ cho LTM và Advanced WAF.</p>
           <div class="actions">
+            <a class="btn" href="#architecture" data-en="Architecture ↓">Kiến trúc ↓</a>
             <a class="btn btn-solid ext" href="https://f5-n-cf.orangecloud.vn/" target="_blank" rel="noopener noreferrer"><span data-en="Open guide">Xem hướng dẫn</span> <span class="sr-only" data-en="(opens in a new tab)">(mở tab mới)</span></a>
             <a class="btn" href="/#cloudflare-f5"><span data-en="Back to the project list">Về danh sách dự án</span></a>
           </div>
+          <section class="architecture" id="architecture" aria-labelledby="arch-heading">
+  <div class="studio-head">
+    <h2 id="arch-heading" data-en="How it works">Cách hoạt động</h2>
+    <span class="source" data-en="Logical flow · 4 steps">Sơ đồ khái quát · 4 bước</span>
+  </div>
+  <p data-en="In this example, WAF inspects a request before BIG-IP selects a backend. To diagnose a lost session, compare its cookie with the selected backend.">Trong mô hình minh họa, WAF kiểm tra yêu cầu trước khi BIG-IP chọn máy chủ. Khi mất phiên, hãy đối chiếu cookie với máy chủ được chọn.</p>
+  <div class="flow">
+    <button class="node" type="button" aria-pressed="true"><small>01</small><strong data-en="Browser">Trình duyệt</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>02</small><strong data-en="Cloudflare WAF">Cloudflare WAF</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>03</small><strong data-en="F5 BIG-IP">F5 BIG-IP</strong></button>
+    <button class="node" type="button" aria-pressed="false"><small>04</small><strong data-en="Application">Ứng dụng</strong></button>
+  </div>
+  <div class="flow-tools">
+    <button type="button" class="btn" data-run data-en="Run flow">Chạy mô phỏng</button>
+    <output aria-live="polite">01 / 04 · Trình duyệt</output>
+  </div>
+  <div class="actions">
+    <a class="btn btn-solid" target="_blank" rel="noopener noreferrer" href="https://draw.fyi/s/1/browser.waf.f5.origin/000101020203" data-en="Edit in draw.fyi ↗">Chỉnh trên draw.fyi ↗</a>
+    <a class="btn" download href="/diagrams/cloudflare-f5.json" data-en="Download JSON">Tải JSON</a>
+  </div>
+  <p class="source" data-en="The editor link shares component types and connections. Import the JSON in draw.fyi to keep the project labels.">Liên kết mở các loại thành phần và kết nối. Để giữ nguyên tên từng bước, hãy nhập tệp JSON vào draw.fyi.</p>
+</section>
           <section id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" data-en="Question">Câu hỏi</h2>
             <article>

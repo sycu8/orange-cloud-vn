@@ -1,0 +1,99 @@
+{
+  "title": "Orange Code",
+  "zone": "Orange Cloud",
+  "frame": false,
+  "prompt": "The assistant reads code and routes context through AI Gateway. You review the diff and tests before deciding whether to open a pull request.",
+  "options": [],
+  "template": -1,
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "github",
+      "x": 100,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Repository",
+      "desc": "Repository",
+      "color": "#3072ca"
+    },
+    {
+      "id": "n1",
+      "type": "workers",
+      "x": 344,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Workspace",
+      "desc": "Workspace",
+      "color": "#f26619"
+    },
+    {
+      "id": "n2",
+      "type": "aig",
+      "x": 588,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "AI Gateway",
+      "desc": "AI Gateway",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n3",
+      "type": "model",
+      "x": 832,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Coding model",
+      "desc": "Coding model",
+      "color": "#148477"
+    },
+    {
+      "id": "n4",
+      "type": "github",
+      "x": 1076,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Pull request",
+      "desc": "Pull request",
+      "color": "#3072ca"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "a": "n0",
+      "b": "n1",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e1",
+      "a": "n1",
+      "b": "n2",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e2",
+      "a": "n2",
+      "b": "n3",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e3",
+      "a": "n3",
+      "b": "n4",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    }
+  ]
+}

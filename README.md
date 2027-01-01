@@ -74,3 +74,10 @@ Orange Cloud is an independent nonprofit-oriented personal initiative building A
 - [Contributing](CONTRIBUTING.md) through GitHub
 
 Public roadmap deferred. No D1/Turnstile submission backend claimed or enabled.
+
+## Hoạt động dự án
+
+- [Dashboard](https://orangecloud.vn/impact/) hiển thị dữ liệu từ `/api/status` và `/api/impact`. Kiểm tra uptime mỗi 5 phút. Số yêu cầu HTTP bao gồm bot và tài nguyên tĩnh, không đại diện cho số người hưởng lợi.
+- Worker đọc GitHub vào phút 05 mỗi giờ, chỉ tổng hợp kho công khai được liên kết trong danh mục. Bản phát hành mới được hiển thị khi có, nếu không thì dùng mốc đẩy mã. Bản ghi gần nhất nằm ở `portfolio-github-v1`.
+- GitHub Actions chạy `scripts/sync-traffic.mjs` vào phút 23 mỗi giờ. Token cần quyền đọc vùng và Analytics cho orangecloud.vn, chayrung.vn, draw.fyi, pregnancymeal.tips cùng quyền ghi KV hiện có. Chỉ tổng hợp các hostname trong `scripts/traffic.mjs`. Dữ liệu 24 giờ trong `portfolio-traffic-v1` chỉ được thay thế sau khi cả bốn truy vấn thành công. Khi bị gián đoạn, dashboard giữ mốc đo thật.
+- Cập nhật bản mô tả luồng trong `src/architecture.ts`, sau đó chạy `node --experimental-strip-types scripts/render-project-pages.mjs`. Liên kết draw.fyi chỉ chứa loại dịch vụ và kết nối. Tệp trong `public/diagrams/` giữ tên thành phần. Đây là sơ đồ logic chọn lọc. Không đưa tài khoản, khóa hoặc hạ tầng riêng vào dữ liệu công khai.

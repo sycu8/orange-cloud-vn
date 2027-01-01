@@ -1,0 +1,61 @@
+{
+  "title": "AppleTvHome",
+  "zone": "Orange Cloud",
+  "frame": false,
+  "prompt": "The TV launches a Tizen package. The home screen displays shortcuts for the viewer to select with the remote.",
+  "options": [],
+  "template": -1,
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "user",
+      "x": 100,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Samsung TV",
+      "desc": "Samsung TV",
+      "color": "#3072ca"
+    },
+    {
+      "id": "n1",
+      "type": "browser",
+      "x": 344,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Tizen web app",
+      "desc": "Tizen web app",
+      "color": "#f26619"
+    },
+    {
+      "id": "n2",
+      "type": "custom",
+      "x": 588,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "App shortcuts",
+      "desc": "App shortcuts",
+      "color": "#7859cc"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "a": "n0",
+      "b": "n1",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e1",
+      "a": "n1",
+      "b": "n2",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    }
+  ]
+}

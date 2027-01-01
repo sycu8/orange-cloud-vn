@@ -10,7 +10,13 @@ async function api(path, method = "GET", body) {
   });
   if (!response.ok) throw Error("Cloudflare " + method + " returned " + response.status);
   const result = await response.json();
-  if (result.success === false || result.errors?.length) throw Error("Check Cloudflare Analytics Read and KV access");
+  if (result.success === false || result.errors?.length) {
+    const message = result.errors?.[0]?.message || "";
+    const reason = /permission|forbidden|auth|access|not allowed/i.test(message) ? "permission denied"
+      : /limit|range|quota/i.test(message) ? "query limit"
+      : /invalid|unknown|syntax/i.test(message) ? "query validation" : "API response";
+    throw Error((path === "/graphql" ? "Cloudflare Analytics" : "Cloudflare API") + ": " + reason);
+  }
   return result;
 }
 const ids = {};
@@ -19,6 +25,9 @@ for (const name of Object.keys(domains)) {
   ids[name] = response.result.find(z => z.name === name)?.id;
 }
 const batch = queries(ids);
-const stats = totals(batch, await Promise.all(batch.queries.map(query => api("/graphql","POST",{query}))));
+const stats = totals(batch, await Promise.all(batch.queries.map(async (query, index) => {
+  try { return await api("/graphql","POST",{query}); }
+  catch (e) { throw Error(Object.keys(domains)[index] + " · " + e.message); }
+})));
 await api("/accounts/" + account + "/storage/kv/namespaces/0454ed7fa9174871b19fa7e1b79c6881/values/portfolio-traffic-v1", "PUT", stats);
 console.log("Public analytics updated through", stats.until);

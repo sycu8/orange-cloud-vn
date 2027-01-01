@@ -1,0 +1,80 @@
+{
+  "title": "DriveWave",
+  "zone": "Orange Cloud",
+  "frame": false,
+  "prompt": "The listener picks topics. The app compiles a briefing, prepares a script and plays audio in the selected language.",
+  "options": [],
+  "template": -1,
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "user",
+      "x": 100,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Topic selection",
+      "desc": "Topic selection",
+      "color": "#3072ca"
+    },
+    {
+      "id": "n1",
+      "type": "workers",
+      "x": 344,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "DriveWave",
+      "desc": "DriveWave",
+      "color": "#f26619"
+    },
+    {
+      "id": "n2",
+      "type": "model",
+      "x": 588,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Briefing",
+      "desc": "Briefing",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n3",
+      "type": "user",
+      "x": 832,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Audio player",
+      "desc": "Audio player",
+      "color": "#148477"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "a": "n0",
+      "b": "n1",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e1",
+      "a": "n1",
+      "b": "n2",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e2",
+      "a": "n2",
+      "b": "n3",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    }
+  ]
+}

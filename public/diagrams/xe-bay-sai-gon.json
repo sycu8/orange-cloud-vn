@@ -1,0 +1,80 @@
+{
+  "title": "Xe Bay Sài Gòn",
+  "zone": "Orange Cloud",
+  "frame": false,
+  "prompt": "A Worker delivers game files. Three.js renders the city on the device and updates the camera as the player steers.",
+  "options": [],
+  "template": -1,
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "browser",
+      "x": 100,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Browser",
+      "desc": "Browser",
+      "color": "#3072ca"
+    },
+    {
+      "id": "n1",
+      "type": "workers",
+      "x": 344,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Static assets",
+      "desc": "Static assets",
+      "color": "#f26619"
+    },
+    {
+      "id": "n2",
+      "type": "browser",
+      "x": 588,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Three.js",
+      "desc": "Three.js",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n3",
+      "type": "user",
+      "x": 832,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "3D scene",
+      "desc": "3D scene",
+      "color": "#148477"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "a": "n0",
+      "b": "n1",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e1",
+      "a": "n1",
+      "b": "n2",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e2",
+      "a": "n2",
+      "b": "n3",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    }
+  ]
+}

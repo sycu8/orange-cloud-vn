@@ -1,0 +1,80 @@
+{
+  "title": "draw.fyi · EdgeSketch",
+  "zone": "Orange Cloud",
+  "frame": false,
+  "prompt": "Describe the system. AI search matches the brief to a template, then you edit the diagram in the browser.",
+  "options": [],
+  "template": -1,
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "browser",
+      "x": 100,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Architecture brief",
+      "desc": "Architecture brief",
+      "color": "#3072ca"
+    },
+    {
+      "id": "n1",
+      "type": "workers",
+      "x": 344,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Template search",
+      "desc": "Template search",
+      "color": "#f26619"
+    },
+    {
+      "id": "n2",
+      "type": "ai",
+      "x": 588,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Workers AI",
+      "desc": "Workers AI",
+      "color": "#7859cc"
+    },
+    {
+      "id": "n3",
+      "type": "browser",
+      "x": 832,
+      "y": 180,
+      "w": 180,
+      "h": 110,
+      "name": "Diagram editor",
+      "desc": "Diagram editor",
+      "color": "#148477"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "a": "n0",
+      "b": "n1",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e1",
+      "a": "n1",
+      "b": "n2",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    },
+    {
+      "id": "e2",
+      "a": "n2",
+      "b": "n3",
+      "label": "",
+      "dash": false,
+      "color": "#64758c"
+    }
+  ]
+}
