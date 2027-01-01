@@ -105,6 +105,14 @@ export const MONITORS: readonly Monitor[] = [
     url: "https://stocknews.orangecloud.vn/",
     projectId: "market",
   },
+  { id: "draw-fyi", name: "EdgeSketch", nameEn: "EdgeSketch", url: "https://draw.fyi/", projectId: "draw-fyi" },
+  { id: "vnciv", name: "VNciv", nameEn: "VNciv", url: "https://vnciv.orangecloud.vn/", projectId: "vnciv" },
+  { id: "case", name: "Support Case Helper", nameEn: "Support Case Helper", url: "https://helpr.orangecloud.vn/", projectId: "case" },
+  { id: "cloudflare-f5", name: "Cloudflare + F5", nameEn: "Cloudflare + F5", url: "https://f5-n-cf.orangecloud.vn/", projectId: "cloudflare-f5" },
+  { id: "xe-bay-sai-gon", name: "Xe Bay Sài Gòn", nameEn: "Xe Bay Sài Gòn", url: "https://roadster.orangecloud.vn/", projectId: "xe-bay-sai-gon" },
+  { id: "thanh-bai", name: "Thánh Bài", nameEn: "Thánh Bài", url: "https://thanbai.orangecloud.vn/", projectId: "thanh-bai" },
+  { id: "drivewave", name: "DriveWave", nameEn: "DriveWave", url: "https://drivewave.sycu-lee.workers.dev/", projectId: "drivewave" },
+  { id: "edge", name: "Edge coverage", nameEn: "Edge coverage", url: "https://lookup.orangecloud.vn/", projectId: "edge" },
 ] as const;
 
 export const SNAPSHOT_KEY = "status:snapshot";

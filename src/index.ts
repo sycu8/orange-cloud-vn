@@ -1,3 +1,4 @@
+import { impact, refreshGithub } from "./impact.ts";
 import { adPage, privacyLink, privacyPage } from "./privacy.ts";
 import { revenue } from "./revenue.ts";
 import { handleEdgeCheck, handleEdgeContact } from "./edge-check.ts";
@@ -268,6 +269,11 @@ export default {
         );
       }
 
+      if (url.pathname === "/api/impact") {
+        if (method !== "GET" && method !== "HEAD") return methodNotAllowed("GET, HEAD", secure);
+        return withSecurity(await impact(env.STATUS_KV, method === "HEAD"), secure);
+      }
+
       if (url.pathname === "/api/status") {
         if (method !== "GET" && method !== "HEAD") {
           return methodNotAllowed("GET, HEAD", secure);
@@ -373,6 +379,9 @@ export default {
   },
 
   async scheduled(_controller, env, ctx): Promise<void> {
+    if (new Date(_controller.scheduledTime).getUTCMinutes() === 5) {
+      ctx.waitUntil(refreshGithub(env.STATUS_KV).catch(() => console.warn("GitHub refresh deferred")));
+    }
     ctx.waitUntil(
       runStatusChecks(env.STATUS_KV)
         .then((snapshot) => {
